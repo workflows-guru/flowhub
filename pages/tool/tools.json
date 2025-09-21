@@ -1,0 +1,407 @@
+[
+    {
+      "name": "Apache Airflow",
+      "slug": "airflow",
+      "description": "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows. It allows you to define workflows as code, making them more maintainable, versionable, testable, and collaborative.",
+      "longDescription": "Apache Airflow is a platform created by the community to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
+      "image": "/placeholder.svg?height=120&width=120",
+      "logo": "/placeholder.svg?height=80&width=80",
+      "tags": [
+            "Python",
+            "Open Source",
+            "Data Pipeline",
+            "ETL",
+            "Scheduling",
+            "Apache"
+        ],
+      "stars": 28500,
+      "forks": 12300,
+      "watchers": 1200,
+      "contributors": 2800,
+      "license": "Apache 2.0",
+      "language": "Python",
+      "firstRelease": "2015-06-17",
+      "latestRelease": "2.8.1",
+      "website": "https://airflow.apache.org",
+      "github": "https://github.com/apache/airflow",
+      "documentation": "https://airflow.apache.org/docs/",
+      "category": "Data Pipelines",
+      "trending": true,
+      "featured": true,
+      "maintainer": "Apache Software Foundation",
+      "usedBy": [
+            "Airbnb",
+            "Lyft",
+            "Twitter",
+            "Adobe",
+            "PayPal",
+            "Slack"
+        ],
+      "features": [
+            "Dynamic pipeline generation",
+            "Extensible through plugins",
+            "Elegant web UI",
+            "Scalable execution",
+            "Rich scheduling capabilities",
+            "Monitoring and alerting",
+        ],
+      "pros": [
+            "Mature and stable platform",
+            "Large community and ecosystem",
+            "Extensive plugin library",
+            "Rich web interface",
+            "Python-based configuration",
+            "Strong monitoring capabilities",
+        ],
+      "cons": [
+            "Steep learning curve",
+            "Resource intensive",
+            "Complex setup for beginners",
+            "Limited real-time processing",
+        ],
+      "alternatives": [
+            "Prefect",
+            "Dagster",
+            "Luigi",
+            "Argo Workflows"
+        ],
+      "installation": """# Install using pip
+pip install apache-airflow
+
+# Initialize the database
+airflow db init
+
+# Create a user
+airflow users create \\
+    --username admin \\
+    --firstname Peter \\
+    --lastname Parker \\
+    --role Admin \\
+    --email spiderman@superhero.org
+
+# Start the web server
+airflow webserver --port 8080
+
+# Start the scheduler
+airflow scheduler""",
+      "quickStart": "from datetime import datetime, timedelta
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+
+default_args = {
+    'owner': 'airflow',
+    'depends_on_past': False,
+    'start_date': datetime(2023,
+            1,
+            1),
+    'email_on_failure': False,
+    'email_on_retry': False,
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+        }
+
+dag = DAG(
+    'hello_world',
+    default_args=default_args,
+    description='A simple tutorial DAG',
+    schedule_interval=timedelta(days=1),
+    catchup=False,
+)
+
+t1 = BashOperator(
+    task_id='print_date',
+    bash_command='date',
+    dag=dag,
+)
+
+t2 = BashOperator(
+    task_id='sleep',
+    depends_on_past=False,
+    bash_command='sleep 5',
+    dag=dag,
+)
+
+t1 >> t2",
+    },
+{
+  "name": "Prefect",
+  "slug": "prefect",
+  "description": "Prefect is a Python-native workflow orchestration tool that transforms standard Python code into resilient, fault-tolerant dataflows with minimal overhead.",
+  "longDescription": "Prefect allows you to write workflows in pure Python—no DSLs or complex config files—while providing built-in state tracking, retries, scheduling, caching, and real-time monitoring. It supports deployments anywhere—local, Kubernetes, or cloud—and offers both a self-hosted Prefect Server and a managed Prefect Cloud. It emphasizes developer experience with Pythonic simplicity and observability." ,
+  "tags": ["Python", "Open Source", "Workflow", "ETL", "Scheduling", "Observability"],
+  "stars": 20000,
+  "forks": 1900,
+  "watchers": null,
+  "contributors": null,
+  "license": "Apache-2.0",
+  "language": "Python",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": "https://prefect.io",
+  "github": "https://github.com/PrefectHQ/prefect",
+  "documentation": "https://docs.prefect.io",
+  "category": "Data Pipelines",
+  "trending": true,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": null,
+  "features": [
+    "Native Python workflows",
+    "Automatic state management and retries",
+    "Flexible execution environment",
+    "Real-time UI monitoring"
+  ],
+  "pros": [
+    "Pythonic developer experience",
+    "Dynamic workflows and caching",
+    "Flexible deployment (local to Kubernetes)"
+  ],
+  "cons": [
+    "Growing community (smaller than Airflow)",
+    "Requires learning its API"
+  ],
+  "alternatives": [],
+  "installation": "pip install -U prefect",
+  "quickStart": "Use @flow and @task decorators in Python to define and run workflows locally or via Prefect Server/Cloud."
+},
+{
+  "name": "Dagster",
+  "slug": "dagster",
+  "description": "Dagster is an open-source, data-aware orchestration platform built for machine learning, analytics, and ETL pipelines.",
+  "longDescription": "Dagster offers an asset-centric approach to pipeline design, with strong metadata tracking, lineage, observability, and native dbt integration. It supports solid development practices including testing, versioning, and branch deployments for data workflows." ,
+  "tags": ["Python", "Open Source", "Data Engineering", "Asset-centric", "Observability"],
+  "stars": null,
+  "forks": null,
+  "watchers": null,
+  "contributors": null,
+  "license": null,
+  "language": "Python",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": null,
+  "github": null,
+  "documentation": null,
+  "category": "Data Pipelines",
+  "trending": false,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": null,
+  "features": [
+    "Asset-centric orchestration",
+    "Lineage and metadata tracking",
+    "Rich UI (Dagit)",
+    "Testing and branch deployments"
+  ],
+  "pros": [
+    "Strong observability and lineage",
+    "Modern development workflow"
+  ],
+  "cons": [
+    "Learning curve for abstract concepts (ops, assets, graphs)"
+  ],
+  "alternatives": [],
+  "installation": null,
+  "quickStart": null
+},
+{
+  "name": "Argo Workflows",
+  "slug": "argo-workflows",
+  "description": "Argo Workflows is a Kubernetes-native workflow engine for orchestrating parallel jobs using DAGs.",
+  "longDescription": "Part of the Argo ecosystem, Argo Workflows uses Kubernetes CRDs to define workflows via YAML or SDK and excels at high-parallelism, compute-intensive tasks such as ML training or CI/CD pipelines, with features including templating, artifact passing, conditional logic, and monitoring UI." ,
+  "tags": ["Kubernetes", "Open Source", "Workflow", "CI/CD", "Containers"],
+  "stars": null,
+  "forks": null,
+  "watchers": null,
+  "contributors": null,
+  "license": null,
+  "language": "YAML/Go/Python SDK",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": null,
+  "github": null,
+  "documentation": null,
+  "category": "Data Pipelines",
+  "trending": false,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": ["BlackRock", "Intuit", "Red Hat"],
+  "features": [
+    "Kubernetes-native execution",
+    "Parallel DAG orchestrator",
+    "Workflow templating",
+    "Artifact passing"
+  ],
+  "pros": [
+    "High-performance and scalable",
+    "Native K8s integration"
+  ],
+  "cons": [
+    "Requires Kubernetes expertise",
+    "Complexity for simpler workflows"
+  ],
+  "alternatives": [],
+  "installation": null,
+  "quickStart": null
+},
+{
+  "name": "Flyte",
+  "slug": "flyte",
+  "description": "Flyte is a Kubernetes-native orchestration platform focusing on scalable, reproducible ML and data pipelines with type safety.",
+  "longDescription": "Flyte provides strong type checking, immutable executions, automated lineage, GPU acceleration, container isolation, and dynamic branching—ideal for compute-intensive, reproducible workloads in ML and analytics." ,
+  "tags": ["Kubernetes", "Open Source", "ML", "Type Safety", "Data Engineering"],
+  "stars": null,
+  "forks": null,
+  "watchers": null,
+  "contributors": null,
+  "license": null,
+  "language": "Python/Kubernetes",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": null,
+  "github": null,
+  "documentation": null,
+  "category": "Data Pipelines",
+  "trending": false,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": null,
+  "features": [
+    "Strong type safety",
+    "Immutable workflow executions",
+    "GPU acceleration",
+    "Automated lineage"
+  ],
+  "pros": [
+    "Best for reproducibility",
+    "Scales GPU workloads well"
+  ],
+  "cons": [
+    "Greater setup complexity",
+    "Requires Kubernetes"
+  ],
+  "alternatives": [],
+  "installation": null,
+  "quickStart": null
+},
+{
+  "name": "Temporal",
+  "slug": "temporal",
+  "description": "Temporal is an open-source durable execution platform that enables developers to build scalable, fault-tolerant workflows with automatic state persistence.",
+  "longDescription": "Originating as a fork of Uber’s Cadence, Temporal ensures workflows automatically capture state at every step and can resume from failures. It provides SDKs for languages like Go, Java, and Python, supports retries, long-running tasks, event history, and governance via UI. It’s ideal for long-running, critical business logic workflows." ,
+  "tags": ["Workflow", "Durable", "Open Source", "Microservices", "Long-running"],
+  "stars": 15600,
+  "forks": 1100,
+  "watchers": null,
+  "contributors": 233,
+  "license": "MIT",
+  "language": "Go (Server)",
+  "firstRelease": null,
+  "latestRelease": "v1.28.1 (Aug 6, 2025)",
+  "website": "https://temporal.io",
+  "github": "https://github.com/temporalio/temporal",
+  "documentation": "https://docs.temporal.io",
+  "category": "Data Pipelines",
+  "trending": false,
+  "featured": false,
+  "maintainer": "Temporal Technologies",
+  "usedBy": null,
+  "features": [
+    "Durable execution and state persistence",
+    "Fault tolerance with retries",
+    "Long-running workflow support",
+    "Multi-language SDKs"
+  ],
+  "pros": [
+    "Highly reliable execution",
+    "Resilient to infrastructure failures"
+  ],
+  "cons": [
+    "Complex architecture",
+    "Steeper learning curve"
+  ],
+  "alternatives": [],
+  "installation": "Install server and use language SDKs (e.g., Go, Java)",
+  "quickStart": "Start server locally, write Workflow and Activity code using SDK, and run via Web UI."
+},
+{
+  "name": "n8n",
+  "slug": "n8n",
+  "description": "n8n is an open-source, fair-code workflow automation platform combining low-code visual builders with custom code capabilities.",
+  "longDescription": "Built in Node.js, n8n offers a drag-and-drop node-based interface and optional scripting (JavaScript/Python) for building event-triggered workflows. It integrates with 400+ services, supports AI agents, is self-hostable under a fair-code license, and also available in a managed cloud offering." ,
+  "tags": ["Workflow", "Automation", "Open Source", "Low-code", "AI"],
+  "stars": 136000,
+  "forks": null,
+  "watchers": null,
+  "contributors": null,
+  "license": "Fair-code",
+  "language": "JavaScript",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": "https://n8n.io",
+  "github": "https://github.com/n8n-io/n8n",
+  "documentation": null,
+  "category": "Data Pipelines",
+  "trending": true,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": null,
+  "features": [
+    "Visual node-based workflow builder",
+    "400+ integrations",
+    "Self-hostable fair-code platform",
+    "AI-native capabilities"
+  ],
+  "pros": [
+    "Highly flexible and extendable",
+    "No vendor lock-in",
+    "Great for non-dev and hybrid users"
+  ],
+  "cons": [
+    "May lack complex orchestration features",
+    "License is not fully open-source"
+  ],
+  "alternatives": [],
+  "installation": "Run via Docker or npx n8n",
+  "quickStart": "Launch n8n locally, open editor UI, drag-and-drop nodes to create workflows."
+},
+{
+  "name": "Luigi",
+  "slug": "luigi",
+  "description": "Luigi is a lightweight, open-source Python library for building complex batch job pipelines with dependency resolution.",
+  "longDescription": "Developed at Spotify, Luigi enables definition of tasks and dependencies, offers a scheduler, dependency resolution, visualization via web UI, error handling, and supports Hadoop/HDFS and external systems. Great for batch-oriented, complex pipelines." ,
+  "tags": ["Python", "Open Source", "Batch", "Pipelines", "Spotify"],
+  "stars": null,
+  "forks": null,
+  "watchers": null,
+  "contributors": null,
+  "license": null,
+  "language": "Python",
+  "firstRelease": null,
+  "latestRelease": null,
+  "website": null,
+  "github": null,
+  "documentation": null,
+  "category": "Data Pipelines",
+  "trending": false,
+  "featured": false,
+  "maintainer": null,
+  "usedBy": null,
+  "features": [
+    "Task dependency resolution",
+    "Central scheduler",
+    "Web visualization",
+    "Multi-user support"
+  ],
+  "pros": [
+    "Simple and lightweight",
+    "Good for batch workloads"
+  ],
+  "cons": [
+    "Less modern UI",
+    "No dynamic workflows"
+  ],
+  "alternatives": [],
+  "installation": null,
+  "quickStart": null
+}
+]
