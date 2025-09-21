@@ -26,7 +26,7 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
 
   return (
     <div
-      className="group relative rounded-xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300"
+      className="group relative rounded-xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -39,7 +39,7 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
         </div>
       )}
 
-      <div className="p-5">
+      <div className="p-5 flex-1">
         <div className="flex items-center gap-3 mb-4">
           <div className="relative h-12 w-12 overflow-hidden rounded-lg bg-gray-100 flex items-center justify-center">
             <Image src={image || "/placeholder.svg"} alt={name} width={48} height={48} className="object-cover" />
@@ -71,17 +71,17 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
       <div className="flex border-t border-gray-100">
         <Link
           href={`/tool/${slug}`}
-          className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors"
+          className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center"
         >
           Details
         </Link>
         <div className="w-px bg-gray-100" />
         <Link
           href="#"
-          className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center gap-1"
+          className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center gap-1.5"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          Visit
+          <span>Visit</span>
         </Link>
       </div>
 

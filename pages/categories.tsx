@@ -7,117 +7,9 @@ import { Search, ChevronRight, TrendingUp, Users, Star, ArrowLeft } from "lucide
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
+import { getAllCategories } from "@/utils/categories"
 
-const categories = [
-  {
-    name: "Data Pipelines",
-    icon: "📊",
-    count: 128,
-    description: "Tools for building, managing, and monitoring data processing workflows",
-    trending: true,
-    popularTools: ["Airflow", "Prefect", "Dagster"],
-    tags: ["ETL", "Data Processing", "Analytics"],
-  },
-  {
-    name: "Microservices",
-    icon: "🔄",
-    count: 95,
-    description: "Orchestration platforms for microservice architectures and distributed systems",
-    trending: true,
-    popularTools: ["Temporal", "Zeebe", "Conductor"],
-    tags: ["Distributed Systems", "Service Mesh", "API Gateway"],
-  },
-  {
-    name: "Machine Learning",
-    icon: "🧠",
-    count: 76,
-    description: "ML workflow orchestration and model deployment automation tools",
-    trending: true,
-    popularTools: ["Kubeflow", "MLflow", "Flyte"],
-    tags: ["MLOps", "Model Training", "Feature Engineering"],
-  },
-  {
-    name: "ETL Tools",
-    icon: "⚙️",
-    count: 112,
-    description: "Extract, Transform, Load tools for data integration and migration",
-    trending: false,
-    popularTools: ["Talend", "Pentaho", "Apache NiFi"],
-    tags: ["Data Integration", "Data Migration", "Batch Processing"],
-  },
-  {
-    name: "Kubernetes",
-    icon: "🚢",
-    count: 84,
-    description: "Container orchestration and Kubernetes-native workflow engines",
-    trending: true,
-    popularTools: ["Argo Workflows", "Tekton", "Flyte"],
-    tags: ["Container Orchestration", "Cloud Native", "DevOps"],
-  },
-  {
-    name: "Low-Code",
-    icon: "🧩",
-    count: 63,
-    description: "Visual workflow builders and no-code automation platforms",
-    trending: true,
-    popularTools: ["n8n", "Zapier", "Microsoft Power Automate"],
-    tags: ["Visual Builder", "Drag & Drop", "Business Process"],
-  },
-  {
-    name: "Cloud Native",
-    icon: "☁️",
-    count: 91,
-    description: "Cloud-first workflow orchestration and serverless automation tools",
-    trending: false,
-    popularTools: ["AWS Step Functions", "Azure Logic Apps", "Google Cloud Workflows"],
-    tags: ["Serverless", "Cloud Functions", "Event-Driven"],
-  },
-  {
-    name: "Automation",
-    icon: "🤖",
-    count: 147,
-    description: "Business process automation and robotic process automation tools",
-    trending: false,
-    popularTools: ["UiPath", "Automation Anywhere", "Blue Prism"],
-    tags: ["RPA", "Business Process", "Task Automation"],
-  },
-  {
-    name: "Real-time Processing",
-    icon: "⚡",
-    count: 52,
-    description: "Stream processing and real-time data workflow orchestration",
-    trending: true,
-    popularTools: ["Apache Kafka", "Apache Storm", "Apache Flink"],
-    tags: ["Stream Processing", "Event Streaming", "Real-time Analytics"],
-  },
-  {
-    name: "CI/CD",
-    icon: "🔧",
-    count: 89,
-    description: "Continuous integration and deployment workflow automation",
-    trending: false,
-    popularTools: ["Jenkins", "GitHub Actions", "GitLab CI"],
-    tags: ["DevOps", "Deployment", "Build Automation"],
-  },
-  {
-    name: "Batch Processing",
-    icon: "📦",
-    count: 67,
-    description: "Large-scale batch job processing and scheduling systems",
-    trending: false,
-    popularTools: ["Apache Spark", "Hadoop", "Luigi"],
-    tags: ["Big Data", "Job Scheduling", "Data Processing"],
-  },
-  {
-    name: "Event-Driven",
-    icon: "🎯",
-    count: 43,
-    description: "Event-driven architecture and reactive workflow systems",
-    trending: true,
-    popularTools: ["Apache Camel", "Spring Cloud Data Flow", "EventBridge"],
-    tags: ["Event Sourcing", "Reactive Systems", "Message Queues"],
-  },
-]
+const categories = getAllCategories()
 
 export default function Categories() {
   const [searchTerm, setSearchTerm] = useState("")
@@ -446,7 +338,7 @@ export default function Categories() {
                   </div>
                   <span className="font-medium">FlowHub</span>
                 </div>
-                <p className="text-sm text-gray-500">© {new Date().getFullYear()} FlowHub. All rights reserved.</p>
+                <p className="text-sm text-gray-500"> 2023 FlowHub. All rights reserved.</p>
               </div>
             </div>
           </div>

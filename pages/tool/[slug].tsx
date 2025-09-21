@@ -277,7 +277,7 @@ export default function ToolDetail() {
   return (
     <>
       <Head>
-        <title>{tool.name} - FlowHub</title>
+        <title>{`${tool.name} - FlowHub`}</title>
         <meta name="description" content={tool.description} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -874,7 +874,7 @@ export default function ToolDetail() {
                   </div>
                   <span className="font-medium">FlowHub</span>
                 </div>
-                <p className="text-sm text-gray-500">© {new Date().getFullYear()} FlowHub. All rights reserved.</p>
+                <p className="text-sm text-gray-500"> 2023 FlowHub. All rights reserved.</p>
               </div>
             </div>
           </div>
