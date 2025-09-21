@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
 import { getCategories } from "@/utils/categories"
+import { getTools } from "@/utils/tools"
 
 interface HomeProps {
   categories: Array<{
@@ -18,10 +19,26 @@ interface HomeProps {
     count: number
     slug: string
   }>
+  tools: Array<{
+    id: number
+    name: string
+    description: string
+    tags: string[]
+    stars: number
+    image: string
+    trending: boolean
+  }>
 }
 
-export default function Home({ categories }: HomeProps) {
+export default function Home({ categories, tools }: HomeProps) {
   const [activeTab, setActiveTab] = useState("featured")
+
+  // Filter tools based on active tab
+  const filteredTools = activeTab === "featured"
+    ? tools.filter(tool => tool.trending)
+    : activeTab === "trending"
+    ? tools.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+    : tools.sort((a, b) => b.stars - a.stars)
 
   return (
     <>
@@ -199,123 +216,72 @@ export default function Home({ categories }: HomeProps) {
             </div>
           </section>
 
-          <section className="mb-16">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold">
-                <span className="bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
-                  Discover Tools
-                </span>
-              </h2>
-              <div className="flex items-center gap-2">
+          <section className="py-12">
+            <div className="container">
+              <div className="flex justify-between items-center mb-8">
+                <h2 className="text-2xl font-bold">Discover Tools</h2>
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant={activeTab === "featured" ? "default" : "outline"}
+                    size="sm"
+                    className={`rounded-full ${activeTab === "featured" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
+                    onClick={() => setActiveTab("featured")}
+                  >
+                    <Star className="h-4 w-4 mr-1" /> Featured
+                  </Button>
+                  <Button
+                    variant={activeTab === "trending" ? "default" : "outline"}
+                    size="sm"
+                    className={`rounded-full ${activeTab === "trending" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
+                    onClick={() => setActiveTab("trending")}
+                  >
+                    <TrendingUp className="h-4 w-4 mr-1" /> Trending
+                  </Button>
+                  <Button
+                    variant={activeTab === "newest" ? "default" : "outline"}
+                    size="sm"
+                    className={`rounded-full ${activeTab === "newest" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
+                    onClick={() => setActiveTab("newest")}
+                  >
+                    <Clock className="h-4 w-4 mr-1" /> Newest
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6">
+                <div className="flex-1">
+                  <p className="text-gray-600">
+                    {activeTab === "featured" && "Curated selection of the most popular and reliable workflow tools."}
+                    {activeTab === "trending" && "Tools gaining popularity in the developer community right now."}
+                    {activeTab === "newest" && "Recently added workflow orchestration tools to our collection."}
+                  </p>
+                </div>
+                <TagFilter />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {tools.map((tool) => (
+                  <ToolCard
+                    key={tool.id}
+                    name={tool.name}
+                    description={tool.description}
+                    tags={tool.tags}
+                    stars={tool.stars}
+                    image={tool.image}
+                    trending={tool.trending}
+                  />
+                ))}
+              </div>
+
+              <div className="flex justify-center mt-10">
                 <Button
-                  variant={activeTab === "featured" ? "default" : "outline"}
-                  size="sm"
-                  className={`rounded-full ${activeTab === "featured" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                  onClick={() => setActiveTab("featured")}
+                  variant="outline"
+                  size="lg"
+                  className="rounded-full px-8 border-orange-200 hover:bg-orange-50 hover:border-orange-300 transition-all duration-300 group bg-transparent"
                 >
-                  <Star className="h-4 w-4 mr-1" /> Featured
-                </Button>
-                <Button
-                  variant={activeTab === "trending" ? "default" : "outline"}
-                  size="sm"
-                  className={`rounded-full ${activeTab === "trending" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                  onClick={() => setActiveTab("trending")}
-                >
-                  <TrendingUp className="h-4 w-4 mr-1" /> Trending
-                </Button>
-                <Button
-                  variant={activeTab === "newest" ? "default" : "outline"}
-                  size="sm"
-                  className={`rounded-full ${activeTab === "newest" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                  onClick={() => setActiveTab("newest")}
-                >
-                  <Clock className="h-4 w-4 mr-1" /> Newest
+                  Load More <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </div>
-            </div>
-
-            <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6">
-              <div className="flex-1">
-                <p className="text-gray-600">
-                  {activeTab === "featured" && "Curated selection of the most popular and reliable workflow tools."}
-                  {activeTab === "trending" && "Tools gaining popularity in the developer community right now."}
-                  {activeTab === "newest" && "Recently added workflow orchestration tools to our collection."}
-                </p>
-              </div>
-              <TagFilter />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              <ToolCard
-                name="Airflow"
-                description="Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows."
-                tags={["Python", "Open Source", "Data Pipeline"]}
-                stars={28500}
-                image="/placeholder.svg?height=80&width=80"
-                trending={true}
-              />
-              <ToolCard
-                name="Prefect"
-                description="Prefect is a workflow management system designed for modern data infrastructure."
-                tags={["Python", "Cloud", "Data Pipeline"]}
-                stars={11200}
-                image="/placeholder.svg?height=80&width=80"
-                trending={true}
-              />
-              <ToolCard
-                name="Dagster"
-                description="Dagster is a data orchestrator for machine learning, analytics, and ETL."
-                tags={["Python", "Data Pipeline", "ML"]}
-                stars={7800}
-                image="/placeholder.svg?height=80&width=80"
-              />
-              <ToolCard
-                name="Argo Workflows"
-                description="Container-native workflow engine for Kubernetes supporting both DAG and step-based workflows."
-                tags={["Kubernetes", "Container", "Cloud Native"]}
-                stars={12300}
-                image="/placeholder.svg?height=80&width=80"
-              />
-              <ToolCard
-                name="Temporal"
-                description="Temporal is a microservice orchestration platform which enables developers to build scalable applications."
-                tags={["Microservices", "Go", "Java"]}
-                stars={7500}
-                image="/placeholder.svg?height=80&width=80"
-                trending={true}
-              />
-              <ToolCard
-                name="n8n"
-                description="Workflow automation tool with a focus on providing a fair-code, self-hostable option."
-                tags={["Node.js", "Low-Code", "Automation"]}
-                stars={32100}
-                image="/placeholder.svg?height=80&width=80"
-              />
-              <ToolCard
-                name="Luigi"
-                description="Luigi is a Python package that helps you build complex pipelines of batch jobs."
-                tags={["Python", "Batch Processing", "Spotify"]}
-                stars={16200}
-                image="/placeholder.svg?height=80&width=80"
-              />
-              <ToolCard
-                name="Flyte"
-                description="Kubernetes-native workflow automation platform for complex, mission-critical data and ML processes."
-                tags={["Kubernetes", "ML", "Data Processing"]}
-                stars={3900}
-                image="/placeholder.svg?height=80&width=80"
-                trending={true}
-              />
-            </div>
-
-            <div className="flex justify-center mt-10">
-              <Button
-                variant="outline"
-                size="lg"
-                className="rounded-full px-8 border-orange-200 hover:bg-orange-50 hover:border-orange-300 transition-all duration-300 group bg-transparent"
-              >
-                Load More <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </Button>
             </div>
           </section>
 
@@ -490,10 +456,18 @@ export default function Home({ categories }: HomeProps) {
 
 export async function getServerSideProps() {
   const categories = getCategories()
+  const tools = await getTools()
+  
+  // Update category counts based on actual tools
+  const categoriesWithCounts = categories.map(category => ({
+    ...category,
+    count: tools.filter(tool => tool.category === category.slug).length
+  }))
   
   return {
     props: {
-      categories,
+      categories: categoriesWithCounts,
+      tools,
     },
   }
 }
