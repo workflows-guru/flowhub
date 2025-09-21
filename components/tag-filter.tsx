@@ -1,39 +1,49 @@
 "use client"
 
 import { useState } from "react"
-import { Check, ChevronDown, Filter } from "lucide-react"
+import { Check, ChevronDown, Filter, X } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
+// These tags should match the ones used in tools.json
 const tags = [
-  { value: "python", label: "Python" },
-  { value: "java", label: "Java" },
-  { value: "go", label: "Go" },
-  { value: "node-js", label: "Node.js" },
-  { value: "kubernetes", label: "Kubernetes" },
-  { value: "open-source", label: "Open Source" },
-  { value: "cloud", label: "Cloud" },
-  { value: "data-pipeline", label: "Data Pipeline" },
-  { value: "etl", label: "ETL" },
-  { value: "ml", label: "ML" },
-  { value: "microservices", label: "Microservices" },
-  { value: "container", label: "Container" },
-  { value: "low-code", label: "Low-Code" },
-  { value: "batch-processing", label: "Batch Processing" },
-  { value: "automation", label: "Automation" },
+  { value: "Python", label: "Python" },
+  { value: "Java", label: "Java" },
+  { value: "Go", label: "Go" },
+  { value: "Node.js", label: "Node.js" },
+  { value: "Kubernetes", label: "Kubernetes" },
+  { value: "Open Source", label: "Open Source" },
+  { value: "Cloud", label: "Cloud" },
+  { value: "Data Pipeline", label: "Data Pipeline" },
+  { value: "ETL", label: "ETL" },
+  { value: "ML", label: "ML" },
+  { value: "Microservices", label: "Microservices" },
+  { value: "Container", label: "Container" },
+  { value: "Low-Code", label: "Low-Code" },
+  { value: "Batch Processing", label: "Batch Processing" },
+  { value: "Automation", label: "Automation" },
 ]
 
-export default function TagFilter() {
+interface TagFilterProps {
+  selectedTags: string[]
+  onTagToggle: (tag: string) => void
+  onClearTags: () => void
+}
+
+export default function TagFilter({ selectedTags, onTagToggle, onClearTags }: TagFilterProps) {
   const [open, setOpen] = useState(false)
-  const [selectedTags, setSelectedTags] = useState<string[]>([])
+  const [searchQuery, setSearchQuery] = useState("")
 
-  const toggleTag = (value: string) => {
-    setSelectedTags((prev) => (prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]))
+  const filteredTags = tags.filter(tag => 
+    tag.label.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    tag.value.toLowerCase().includes(searchQuery.toLowerCase())
+  )
+
+  const handleTagClick = (tagValue: string) => {
+    onTagToggle(tagValue)
   }
-
-  const clearTags = () => setSelectedTags([])
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -42,67 +52,92 @@ export default function TagFilter() {
           <Button variant="outline" className="gap-1 border-gray-200 bg-white hover:bg-gray-50 rounded-full">
             <Filter className="h-4 w-4 mr-1 text-orange-500" />
             Filter by tags
+            {selectedTags.length > 0 && (
+              <span className="ml-1 bg-orange-100 text-orange-800 text-xs font-medium px-2 py-0.5 rounded-full">
+                {selectedTags.length}
+              </span>
+            )}
             <ChevronDown className="h-4 w-4 opacity-50 ml-1" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-[240px] p-0 rounded-xl border-gray-200 shadow-lg" align="end">
-          <Command>
-            <CommandInput placeholder="Search tags..." className="rounded-t-xl" />
-            <CommandList className="max-h-[300px]">
-              <CommandEmpty>No tags found.</CommandEmpty>
-              <CommandGroup>
-                {tags.map((tag) => (
-                  <CommandItem
-                    key={tag.value}
-                    onSelect={() => toggleTag(tag.value)}
-                    className="flex items-center gap-2 cursor-pointer"
-                  >
+        <PopoverContent className="w-[240px] p-0 rounded-xl border-gray-200 shadow-lg" align="end" sideOffset={8}>
+          <div className="p-2">
+            <input
+              type="text"
+              placeholder="Search tags..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full px-3 py-2 text-sm border rounded-lg mb-2 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            />
+          </div>
+          <div className="max-h-[200px] overflow-y-auto">
+            {filteredTags.length === 0 ? (
+              <div className="px-4 py-2 text-sm text-gray-500">No tags found</div>
+            ) : (
+              <div className="space-y-1 px-2 pb-2">
+                {filteredTags.map((tag) => {
+                  const isSelected = selectedTags.includes(tag.value)
+                  return (
                     <div
-                      className={`flex h-4 w-4 items-center justify-center rounded-sm ${
-                        selectedTags.includes(tag.value)
-                          ? "bg-gradient-to-r from-orange-500 to-pink-500 text-white"
-                          : "border border-gray-200"
-                      }`}
+                      key={tag.value}
+                      onClick={() => handleTagClick(tag.value)}
+                      className="flex items-center p-2 rounded-md hover:bg-gray-100 cursor-pointer"
                     >
-                      {selectedTags.includes(tag.value) && <Check className="h-3 w-3" />}
+                      <div className={`flex items-center justify-center h-4 w-4 rounded border mr-2 ${
+                        isSelected ? 'bg-orange-500 border-orange-500' : 'border-gray-300'
+                      }`}>
+                        {isSelected && <Check className="h-3 w-3 text-white" />}
+                      </div>
+                      <span className="text-sm">{tag.label}</span>
                     </div>
-                    <span>{tag.label}</span>
-                  </CommandItem>
-                ))}
-              </CommandGroup>
-            </CommandList>
-          </Command>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+          {selectedTags.length > 0 && (
+            <div className="border-t border-gray-100 p-2">
+              <button
+                onClick={(e) => {
+                  e.preventDefault()
+                  onClearTags()
+                  setSearchQuery("")
+                }}
+                className="w-full text-left px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded-md flex items-center"
+              >
+                <X className="h-4 w-4 mr-2" />
+                Clear all filters
+              </button>
+            </div>
+          )}
         </PopoverContent>
       </Popover>
 
       {selectedTags.length > 0 && (
-        <>
-          <div className="flex flex-wrap gap-1">
-            {selectedTags.map((tagValue) => (
-              <Badge
-                key={tagValue}
-                className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none gap-1 px-2 py-1 rounded-full"
+        <div className="flex flex-wrap items-center gap-2">
+          {selectedTags.map((tagValue) => {
+            const tag = tags.find(t => t.value === tagValue)
+            if (!tag) return null
+            return (
+              <div
+                key={tag.value}
+                className="flex items-center gap-1 bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100 px-2 py-1 rounded-full text-sm"
               >
-                {tags.find((t) => t.value === tagValue)?.label}
+                {tag.label}
                 <button
-                  className="ml-1 rounded-full outline-none focus:ring-2 focus:ring-orange-300 focus:ring-offset-2"
-                  onClick={() => toggleTag(tagValue)}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onTagToggle(tag.value)
+                  }}
+                  className="ml-1 rounded-full hover:bg-orange-200 p-0.5"
                 >
-                  <span className="sr-only">Remove</span>
-                  <span className="text-xs">✕</span>
+                  <X className="h-3 w-3" />
                 </button>
-              </Badge>
-            ))}
-          </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 px-2 text-xs text-orange-600 hover:text-orange-700 hover:bg-orange-50"
-            onClick={clearTags}
-          >
-            Clear
-          </Button>
-        </>
+              </div>
+            )
+          })}
+        </div>
       )}
     </div>
   )

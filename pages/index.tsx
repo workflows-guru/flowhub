@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
 import { getCategories } from "@/utils/categories"
-import { getTools } from "@/utils/tools"
+import { getTools, type Tool } from "@/utils/tools"
 
 interface HomeProps {
   categories: Array<{
@@ -19,35 +19,40 @@ interface HomeProps {
     count: number
     slug: string
   }>
-  tools: Array<{
-    id: number
-    name: string
-    description: string
-    tags: string[]
-    stars: number
-    image: string
-    trending: boolean
-  }>
+  tools: Tool[]
 }
 
-export default function Home({ categories, tools }: HomeProps) {
+export default function Home({ categories, tools: allTools }: HomeProps) {
   const [activeTab, setActiveTab] = useState("featured")
   const [visibleTools, setVisibleTools] = useState<Tool[]>([])
   const [page, setPage] = useState(1)
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
   const itemsPerPage = 8
 
-  // Filter tools based on active tab
+  // Filter tools based on active tab and selected tags
   const filteredTools = useMemo(() => {
+    let result = [...allTools]
+    
+    // Apply tab filter
     if (activeTab === "featured") {
-      return tools.filter(tool => tool.trending)
+      result = result.filter(tool => tool.trending)
     } else if (activeTab === "trending") {
-      return [...tools].filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+      result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
     } else {
-      return [...tools].sort((a, b) => b.stars - a.stars)
+      result = result.sort((a, b) => b.stars - a.stars)
     }
-  }, [tools, activeTab])
+    
+    // Apply tag filter if any tags are selected
+    if (selectedTags.length > 0) {
+      result = result.filter(tool => 
+        selectedTags.every(tag => tool.tags.includes(tag))
+      )
+    }
+    
+    return result
+  }, [allTools, activeTab, selectedTags])
 
-  // Load more tools when page changes
+  // Load more tools when filteredTools changes
   useEffect(() => {
     setPage(1)
     setVisibleTools(filteredTools.slice(0, itemsPerPage))
@@ -61,6 +66,16 @@ export default function Home({ categories, tools }: HomeProps) {
   }
 
   const hasMoreTools = visibleTools.length < filteredTools.length
+
+  const handleTagToggle = (tag: string) => {
+    setSelectedTags(prev => 
+      prev.includes(tag) 
+        ? prev.filter(t => t !== tag) 
+        : [...prev, tag]
+    )
+  }
+
+  const handleClearTags = () => setSelectedTags([])
 
   return (
     <>
@@ -278,7 +293,11 @@ export default function Home({ categories, tools }: HomeProps) {
                     {activeTab === "newest" && "Recently added workflow orchestration tools to our collection."}
                   </p>
                 </div>
-                <TagFilter />
+                <TagFilter 
+                  selectedTags={selectedTags} 
+                  onTagToggle={handleTagToggle} 
+                  onClearTags={handleClearTags} 
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
