@@ -9,8 +9,18 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
+import { getCategories } from "@/utils/categories"
 
-export default function Home() {
+interface HomeProps {
+  categories: Array<{
+    name: string
+    icon: string
+    count: number
+    slug: string
+  }>
+}
+
+export default function Home({ categories }: HomeProps) {
   const [activeTab, setActiveTab] = useState("featured")
 
   return (
@@ -169,21 +179,20 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {[
-                { name: "Data Pipelines", icon: "📊", count: 128 },
-                { name: "Microservices", icon: "🔄", count: 95 },
-                { name: "Machine Learning", icon: "🧠", count: 76 },
-                { name: "ETL Tools", icon: "⚙️", count: 112 },
-                { name: "Kubernetes", icon: "🚢", count: 84 },
-                { name: "Low-Code", icon: "🧩", count: 63 },
-                { name: "Cloud Native", icon: "☁️", count: 91 },
-                { name: "Automation", icon: "🤖", count: 147 },
-              ].map((category, index) => (
-                <Link href="#" key={index} className="group">
+              {categories.map((category, index) => (
+                <Link 
+                  href={`/categories/${category.slug}`} 
+                  key={index} 
+                  className="group"
+                >
                   <div className="h-full p-6 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm hover:bg-gradient-to-br hover:from-orange-50 hover:to-pink-50 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-md">
                     <div className="text-3xl mb-3">{category.icon}</div>
-                    <h3 className="font-medium mb-1 group-hover:text-orange-600 transition-colors">{category.name}</h3>
-                    <p className="text-sm text-gray-500">{category.count} tools</p>
+                    <h3 className="font-medium mb-1 group-hover:text-orange-600 transition-colors">
+                      {category.name}
+                    </h3>
+                    <p className="text-sm text-gray-500">
+                      {category.count} {category.count === 1 ? 'tool' : 'tools'}
+                    </p>
                   </div>
                 </Link>
               ))}
@@ -469,7 +478,7 @@ export default function Home() {
                   </div>
                   <span className="font-medium">FlowHub</span>
                 </div>
-                <p className="text-sm text-gray-500">© {new Date().getFullYear()} FlowHub. All rights reserved.</p>
+                <p className="text-sm text-gray-500"> 2023 FlowHub. All rights reserved.</p>
               </div>
             </div>
           </div>
@@ -477,4 +486,14 @@ export default function Home() {
       </div>
     </>
   )
+}
+
+export async function getServerSideProps() {
+  const categories = getCategories()
+  
+  return {
+    props: {
+      categories,
+    },
+  }
 }

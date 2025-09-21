@@ -138,6 +138,111 @@ t2 = BashOperator(
 
 t1 >> t2`,
     },
+    luigi: {
+      name: "Apache Luigi",
+      slug: "luigi",
+      description:
+        "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows. It allows you to define workflows as code, making them more maintainable, versionable, testable, and collaborative.",
+      longDescription:
+        "Apache Airflow is a platform created by the community to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
+      image: "/placeholder.svg?height=120&width=120",
+      logo: "/placeholder.svg?height=80&width=80",
+      tags: ["Python", "Open Source", "Data Pipeline", "ETL", "Scheduling", "Apache"],
+      stars: 28500,
+      forks: 12300,
+      watchers: 1200,
+      contributors: 2800,
+      license: "Apache 2.0",
+      language: "Python",
+      firstRelease: "2015-06-17",
+      latestRelease: "2.8.1",
+      website: "https://airflow.apache.org",
+      github: "https://github.com/apache/airflow",
+      documentation: "https://airflow.apache.org/docs/",
+      category: "Data Pipelines",
+      trending: true,
+      featured: true,
+      maintainer: "Apache Software Foundation",
+      usedBy: ["Airbnb", "Lyft", "Twitter", "Adobe", "PayPal", "Slack"],
+      features: [
+        "Dynamic pipeline generation",
+        "Extensible through plugins",
+        "Elegant web UI",
+        "Scalable execution",
+        "Rich scheduling capabilities",
+        "Monitoring and alerting",
+      ],
+      pros: [
+        "Mature and stable platform",
+        "Large community and ecosystem",
+        "Extensive plugin library",
+        "Rich web interface",
+        "Python-based configuration",
+        "Strong monitoring capabilities",
+      ],
+      cons: [
+        "Steep learning curve",
+        "Resource intensive",
+        "Complex setup for beginners",
+        "Limited real-time processing",
+      ],
+      alternatives: ["Prefect", "Dagster", "Luigi", "Argo Workflows"],
+      installation: `# Install using pip
+pip install apache-airflow
+
+# Initialize the database
+airflow db init
+
+# Create a user
+airflow users create \\
+    --username admin \\
+    --firstname Peter \\
+    --lastname Parker \\
+    --role Admin \\
+    --email spiderman@superhero.org
+
+# Start the web server
+airflow webserver --port 8080
+
+# Start the scheduler
+airflow scheduler`,
+      quickStart: `from datetime import datetime, timedelta
+from airflow import DAG
+from airflow.operators.bash import BashOperator
+
+default_args = {
+    'owner': 'airflow',
+    'depends_on_past': False,
+    'start_date': datetime(2023, 1, 1),
+    'email_on_failure': False,
+    'email_on_retry': False,
+    'retries': 1,
+    'retry_delay': timedelta(minutes=5),
+}
+
+dag = DAG(
+    'hello_world',
+    default_args=default_args,
+    description='A simple tutorial DAG',
+    schedule_interval=timedelta(days=1),
+    catchup=False,
+)
+
+t1 = BashOperator(
+    task_id='print_date',
+    bash_command='date',
+    dag=dag,
+)
+
+t2 = BashOperator(
+    task_id='sleep',
+    depends_on_past=False,
+    bash_command='sleep 5',
+    dag=dag,
+)
+
+t1 >> t2`,
+    },
     // Add more tools here...
   }
 
