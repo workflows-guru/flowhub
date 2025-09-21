@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect, useMemo } from "react"
 import Head from "next/head"
 import Link from "next/link"
 import { Search, Star, ChevronRight, TrendingUp, Clock, ArrowRight } from "lucide-react"
@@ -32,13 +32,35 @@ interface HomeProps {
 
 export default function Home({ categories, tools }: HomeProps) {
   const [activeTab, setActiveTab] = useState("featured")
+  const [visibleTools, setVisibleTools] = useState<Tool[]>([])
+  const [page, setPage] = useState(1)
+  const itemsPerPage = 8
 
   // Filter tools based on active tab
-  const filteredTools = activeTab === "featured"
-    ? tools.filter(tool => tool.trending)
-    : activeTab === "trending"
-    ? tools.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
-    : tools.sort((a, b) => b.stars - a.stars)
+  const filteredTools = useMemo(() => {
+    if (activeTab === "featured") {
+      return tools.filter(tool => tool.trending)
+    } else if (activeTab === "trending") {
+      return [...tools].filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+    } else {
+      return [...tools].sort((a, b) => b.stars - a.stars)
+    }
+  }, [tools, activeTab])
+
+  // Load more tools when page changes
+  useEffect(() => {
+    setPage(1)
+    setVisibleTools(filteredTools.slice(0, itemsPerPage))
+  }, [filteredTools])
+
+  const loadMoreTools = () => {
+    const nextPage = page + 1
+    const nextTools = filteredTools.slice(0, nextPage * itemsPerPage)
+    setVisibleTools(nextTools)
+    setPage(nextPage)
+  }
+
+  const hasMoreTools = visibleTools.length < filteredTools.length
 
   return (
     <>
@@ -260,7 +282,7 @@ export default function Home({ categories, tools }: HomeProps) {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {tools.map((tool) => (
+                {visibleTools.map((tool) => (
                   <ToolCard
                     key={tool.id}
                     name={tool.name}
@@ -273,15 +295,18 @@ export default function Home({ categories, tools }: HomeProps) {
                 ))}
               </div>
 
-              <div className="flex justify-center mt-10">
-                <Button
-                  variant="outline"
-                  size="lg"
-                  className="rounded-full px-8 border-orange-200 hover:bg-orange-50 hover:border-orange-300 transition-all duration-300 group bg-transparent"
-                >
-                  Load More <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </div>
+              {hasMoreTools && (
+                <div className="flex justify-center mt-10">
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    onClick={loadMoreTools}
+                    className="rounded-full px-8 border-orange-200 hover:bg-orange-50 hover:border-orange-300 transition-all duration-300 group bg-transparent"
+                  >
+                    Load More <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </div>
+              )}
             </div>
           </section>
 
