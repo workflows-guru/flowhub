@@ -1,3 +1,5 @@
+import { getTools } from './tools';
+
 export type Category = {
   name: string;
   icon: string;
@@ -16,26 +18,35 @@ export type DetailedCategory = {
   tags: string[];
 };
 
-export function getCategories(): Category[] {
-  return [
-    { name: "Data Pipelines", icon: "📊", count: 3, slug: "data-pipelines" },
-    { name: "Microservices", icon: "🔄", count: 1, slug: "microservices" },
-    { name: "Machine Learning", icon: "🧠", count: 0, slug: "machine-learning" },
-    { name: "ETL Tools", icon: "⚙️", count: 3, slug: "etl-tools" },
-    { name: "Kubernetes", icon: "🚢", count: 2, slug: "kubernetes" },
-    { name: "Low-Code", icon: "🧩", count: 1, slug: "low-code" },
-    { name: "Cloud Native", icon: "☁️", count: 2, slug: "cloud-native" },
-    { name: "AI Agents ", icon: "🤖", count: 1, slug: "agents" },
+export async function getCategories(): Promise<Category[]> {
+  const tools = await getTools();
+  const categories = [
+    { name: "Data Pipelines", icon: "📊", slug: "data-pipelines" },
+    { name: "Microservices", icon: "🔄", slug: "microservices" },
+    { name: "Machine Learning", icon: "🧠", slug: "machine-learning" },
+    { name: "ETL Tools", icon: "⚙️", slug: "etl-tools" },
+    { name: "Kubernetes", icon: "🚢", slug: "kubernetes" },
+    { name: "Low-Code", icon: "🧩", slug: "low-code" },
+    { name: "Cloud Native", icon: "☁️", slug: "cloud-native" },
+    { name: "Automation", icon: "🤖", slug: "automation" },
+    { name: "Real-time Processing", icon: "⚡", slug: "real-time-processing" },
+    { name: "CI/CD", icon: "🔧", slug: "ci-cd" },
+    { name: "Batch Processing", icon: "📦", slug: "batch-processing" },
+    { name: "Event-Driven", icon: "🎯", slug: "event-driven" },
   ];
+
+  return categories.map((category) => ({
+    ...category,
+    count: tools.filter((tool) => tool.category === category.slug).length,
+  }));
 }
 
-
-export function getAllCategories(): DetailedCategory[] {
-  return [
+export async function getAllCategories(): Promise<DetailedCategory[]> {
+  const tools = await getTools();
+  const categories = [
     {
       name: "Data Pipelines",
       icon: "📊",
-      count: 128,
       slug: "data-pipelines",
       description: "Tools for building, managing, and monitoring data processing workflows",
       trending: true,
@@ -45,7 +56,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Microservices",
       icon: "🔄",
-      count: 95,
       slug: "microservices",
       description: "Orchestration platforms for microservice architectures and distributed systems",
       trending: true,
@@ -55,7 +65,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Machine Learning",
       icon: "🧠",
-      count: 76,
       slug: "machine-learning",
       description: "ML workflow orchestration and model deployment automation tools",
       trending: true,
@@ -65,7 +74,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "ETL Tools",
       icon: "⚙️",
-      count: 112,
       slug: "etl-tools",
       description: "Extract, Transform, Load tools for data integration and migration",
       trending: false,
@@ -75,7 +83,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Kubernetes",
       icon: "🚢",
-      count: 84,
       slug: "kubernetes",
       description: "Container orchestration and Kubernetes-native workflow engines",
       trending: true,
@@ -85,7 +92,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Low-Code",
       icon: "🧩",
-      count: 63,
       slug: "low-code",
       description: "Visual workflow builders and no-code automation platforms",
       trending: true,
@@ -95,7 +101,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Cloud Native",
       icon: "☁️",
-      count: 91,
       slug: "cloud-native",
       description: "Cloud-first workflow orchestration and serverless automation tools",
       trending: false,
@@ -105,7 +110,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Automation",
       icon: "🤖",
-      count: 147,
       slug: "automation",
       description: "Business process automation and robotic process automation tools",
       trending: false,
@@ -115,7 +119,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Real-time Processing",
       icon: "⚡",
-      count: 52,
       slug: "real-time-processing",
       description: "Stream processing and real-time data workflow orchestration",
       trending: true,
@@ -125,7 +128,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "CI/CD",
       icon: "🔧",
-      count: 89,
       slug: "ci-cd",
       description: "Continuous integration and deployment workflow automation",
       trending: false,
@@ -135,7 +137,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Batch Processing",
       icon: "📦",
-      count: 67,
       slug: "batch-processing",
       description: "Large-scale batch job processing and scheduling systems",
       trending: false,
@@ -145,7 +146,6 @@ export function getAllCategories(): DetailedCategory[] {
     {
       name: "Event-Driven",
       icon: "🎯",
-      count: 43,
       slug: "event-driven",
       description: "Event-driven architecture and reactive workflow systems",
       trending: true,
@@ -153,4 +153,9 @@ export function getAllCategories(): DetailedCategory[] {
       tags: ["Event Sourcing", "Reactive Systems", "Message Queues"],
     },
   ];
+
+  return categories.map((category) => ({
+    ...category,
+    count: tools.filter((tool) => tool.category === category.slug).length,
+  }));
 }

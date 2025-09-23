@@ -7,11 +7,9 @@ import { Search, ChevronRight, TrendingUp, Users, Star, ArrowLeft } from "lucide
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { getAllCategories } from "@/utils/categories"
+import { getAllCategories, type DetailedCategory } from "@/utils/categories"
 
-const categories = getAllCategories()
-
-export default function Categories() {
+export default function Categories({ categories }: { categories: DetailedCategory[] }) {
   const [searchTerm, setSearchTerm] = useState("")
   const [selectedFilter, setSelectedFilter] = useState("all")
 
@@ -346,6 +344,15 @@ export default function Categories() {
       </div>
     </>
   )
+}
+
+export async function getServerSideProps() {
+  const categories = await getAllCategories()
+  return {
+    props: {
+      categories,
+    },
+  }
 }
 
 function CategoryCard({ category }) {

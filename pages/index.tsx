@@ -499,18 +499,12 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
 }
 
 export async function getServerSideProps() {
-  const categories = getCategories()
+  const categories = await getCategories()
   const tools = await getTools()
-  
-  // Update category counts based on actual tools
-  const categoriesWithCounts = categories.map(category => ({
-    ...category,
-    count: tools.filter(tool => tool.category === category.slug).length
-  }))
   
   return {
     props: {
-      categories: categoriesWithCounts,
+      categories,
       tools,
     },
   }
