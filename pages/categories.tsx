@@ -357,7 +357,7 @@ export async function getServerSideProps() {
 
 function CategoryCard({ category }) {
   return (
-    <Link href={`/category/${category.name.toLowerCase().replace(/\s+/g, "-")}`} className="group">
+    <Link href={`/categories/${category.slug}`} className="group">
       <div className="h-full rounded-xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group-hover:border-orange-200">
         <div className="p-6">
           <div className="flex items-start justify-between mb-4">
