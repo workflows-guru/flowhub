@@ -29,17 +29,24 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const itemsPerPage = 8
 
+  const [searchQuery, setSearchQuery] = useState("")
+  const [searchResults, setSearchResults] = useState<Tool[] | null>(null)
+  const [searchLoading, setSearchLoading] = useState(false)
+
   // Filter tools based on active tab and selected tags
   const filteredTools = useMemo(() => {
-    let result = [...allTools]
+    const hasQuery = searchQuery.trim().length > 0
+    let result = hasQuery ? (searchResults ?? []) : [...allTools]
     
-    // Apply tab filter
-    if (activeTab === "featured") {
-      result = result.filter(tool => tool.trending)
-    } else if (activeTab === "trending") {
-      result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
-    } else {
-      result = result.sort((a, b) => b.stars - a.stars)
+    // Apply tab filter only when not in search mode
+    if (!hasQuery) {
+      if (activeTab === "featured") {
+        result = result.filter(tool => tool.trending)
+      } else if (activeTab === "trending") {
+        result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+      } else {
+        result = result.sort((a, b) => b.stars - a.stars)
+      }
     }
     
     // Apply tag filter if any tags are selected
@@ -50,7 +57,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
     }
     
     return result
-  }, [allTools, activeTab, selectedTags])
+  }, [allTools, activeTab, selectedTags, searchQuery, searchResults])
 
   // Load more tools when filteredTools changes
   useEffect(() => {
@@ -58,6 +65,45 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
     setVisibleTools(filteredTools.slice(0, itemsPerPage))
   }, [filteredTools])
 
+  useEffect(() => {
+    const q = searchQuery.trim()
+    if (!q) {
+      setSearchResults(null)
+      return
+    }
+  
+    const controller = new AbortController()
+    const timeout = setTimeout(async () => {
+      try {
+        setSearchLoading(true)
+        const res = await fetch(`/api/search-tools?q=${encodeURIComponent(q)}`, { signal: controller.signal })
+        const data = await res.json()
+        const mapped: Tool[] = (Array.isArray(data) ? data : []).map((d: any, idx: number) => ({
+          id: idx + 1,
+          name: d?.name ?? "",
+          description: d?.description ?? "",
+          tags: d?.tags ?? [],
+          stars: d?.stars ?? 0,
+          image: d?.logo || d?.image || "/placeholder.svg",
+          trending: Boolean(d?.trending),
+          category: d?.category || "",
+        }))
+        setSearchResults(mapped)
+      } catch (e: any) {
+        if (e?.name !== 'AbortError') {
+          console.error('Search fetch error:', e)
+        }
+      } finally {
+        setSearchLoading(false)
+      }
+    }, 300)
+  
+    return () => {
+      controller.abort()
+      clearTimeout(timeout)
+    }
+  }, [searchQuery])
+  
   const loadMoreTools = () => {
     const nextPage = page + 1
     const nextTools = filteredTools.slice(0, nextPage * itemsPerPage)
@@ -148,6 +194,8 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
                 <Input
                   type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search workflow tools..."
                   className="w-full rounded-full border border-gray-200 bg-white/70 pl-10 pr-4 h-10 backdrop-blur-sm focus:border-orange-300 focus:ring focus:ring-orange-200 transition-all"
                 />
@@ -203,6 +251,8 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                         <Input
                           type="search"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder="Search for workflow tools, languages, or features..."
                           className="border-0 h-14 pl-12 focus:ring-0 rounded-none"
                         />
