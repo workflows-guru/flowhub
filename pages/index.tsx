@@ -205,7 +205,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                 size="sm"
                 className="hidden md:flex rounded-full px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
               >
-                Sign In
+                Sign In with Google
               </Button>
             </div>
           </div>

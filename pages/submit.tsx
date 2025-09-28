@@ -25,7 +25,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
-import { useSession, signIn } from "next-auth/react"
+import { useSession, signIn, signOut } from "next-auth/react"
 
 const categories = [
   "Data Pipelines",
@@ -233,12 +233,14 @@ export default function Submit() {
             </h1>
             <p className="text-gray-600">You need to sign in before submitting a tool.</p>
             <div>
+
               <Button
                 className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
                 onClick={() => signIn("google", { callbackUrl: "/submit" })}
               >
                 Sign in with Google
               </Button>
+
             </div>
           </div>
         </div>
@@ -451,13 +453,30 @@ export default function Submit() {
                   className="w-full rounded-full border border-gray-200 bg-white/70 pl-10 pr-4 h-10 backdrop-blur-sm focus:border-orange-300 focus:ring focus:ring-orange-200 transition-all"
                 />
               </div>
-              <Button
-                variant="default"
-                size="sm"
-                className="hidden md:flex rounded-full px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
-              >
-                Sign In
-              </Button>
+
+              {status === "authenticated" ? (
+                <div className="hidden md:flex items-center gap-3">
+                  <span className="text-sm text-gray-700">{session?.user?.email}</span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="rounded-full"
+                    onClick={() => signOut({ callbackUrl: "/" })}
+                  >
+                    Sign out
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="hidden md:flex rounded-full px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
+                  onClick={() => signIn("google", { callbackUrl: "/submit" })}
+                >
+                  Sign In with Google
+                </Button>
+              )}
+
             </div>
           </div>
         </header>
@@ -506,8 +525,8 @@ export default function Submit() {
                 <div key={step} className="flex items-center">
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${step <= currentStep
-                        ? "bg-gradient-to-r from-orange-500 to-pink-500 text-white"
-                        : "bg-gray-200 text-gray-500"
+                      ? "bg-gradient-to-r from-orange-500 to-pink-500 text-white"
+                      : "bg-gray-200 text-gray-500"
                       }`}
                   >
                     {step}
