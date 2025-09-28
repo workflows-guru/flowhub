@@ -37,7 +37,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
   const filteredTools = useMemo(() => {
     const hasQuery = searchQuery.trim().length > 0
     let result = hasQuery ? (searchResults ?? []) : [...allTools]
-    
+
     // Apply tab filter only when not in search mode
     if (!hasQuery) {
       if (activeTab === "featured") {
@@ -48,14 +48,14 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
         result = result.sort((a, b) => b.stars - a.stars)
       }
     }
-    
+
     // Apply tag filter if any tags are selected
     if (selectedTags.length > 0) {
-      result = result.filter(tool => 
+      result = result.filter(tool =>
         selectedTags.every(tag => tool.tags.includes(tag))
       )
     }
-    
+
     return result
   }, [allTools, activeTab, selectedTags, searchQuery, searchResults])
 
@@ -71,7 +71,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
       setSearchResults(null)
       return
     }
-  
+
     const controller = new AbortController()
     const timeout = setTimeout(async () => {
       try {
@@ -97,13 +97,13 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
         setSearchLoading(false)
       }
     }, 300)
-  
+
     return () => {
       controller.abort()
       clearTimeout(timeout)
     }
   }, [searchQuery])
-  
+
   const loadMoreTools = () => {
     const nextPage = page + 1
     const nextTools = filteredTools.slice(0, nextPage * itemsPerPage)
@@ -114,9 +114,9 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
   const hasMoreTools = visibleTools.length < filteredTools.length
 
   const handleTagToggle = (tag: string) => {
-    setSelectedTags(prev => 
-      prev.includes(tag) 
-        ? prev.filter(t => t !== tag) 
+    setSelectedTags(prev =>
+      prev.includes(tag)
+        ? prev.filter(t => t !== tag)
         : [...prev, tag]
     )
   }
@@ -267,41 +267,43 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
             </div>
           </section>
 
-          <section className="mb-16">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold">
-                <span className="bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
-                  Browse by Category
-                </span>
-              </h2>
-              <Link
-                href="/categories"
-                className="text-orange-500 hover:text-orange-600 flex items-center text-sm font-medium transition-colors"
-              >
-                View All Categories <ChevronRight className="h-4 w-4 ml-1" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {categories.map((category, index) => (
-                <Link 
-                  href={`/categories/${category.slug}`} 
-                  key={index} 
-                  className="group"
+          {!searchQuery.trim() && (
+            <section className="mb-16">
+              <div className="flex items-center justify-between mb-8">
+                <h2 className="text-2xl font-bold">
+                  <span className="bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
+                    Browse by Category
+                  </span>
+                </h2>
+                <Link
+                  href="/categories"
+                  className="text-orange-500 hover:text-orange-600 flex items-center text-sm font-medium transition-colors"
                 >
-                  <div className="h-full p-6 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm hover:bg-gradient-to-br hover:from-orange-50 hover:to-pink-50 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-md">
-                    <div className="text-3xl mb-3">{category.icon}</div>
-                    <h3 className="font-medium mb-1 group-hover:text-orange-600 transition-colors">
-                      {category.name}
-                    </h3>
-                    <p className="text-sm text-gray-500">
-                      {category.count} {category.count === 1 ? 'tool' : 'tools'}
-                    </p>
-                  </div>
+                  View All Categories <ChevronRight className="h-4 w-4 ml-1" />
                 </Link>
-              ))}
-            </div>
-          </section>
+              </div>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {categories.map((category, index) => (
+                  <Link
+                    href={`/categories/${category.slug}`}
+                    key={index}
+                    className="group"
+                  >
+                    <div className="h-full p-6 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm hover:bg-gradient-to-br hover:from-orange-50 hover:to-pink-50 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-md">
+                      <div className="text-3xl mb-3">{category.icon}</div>
+                      <h3 className="font-medium mb-1 group-hover:text-orange-600 transition-colors">
+                        {category.name}
+                      </h3>
+                      <p className="text-sm text-gray-500">
+                        {category.count} {category.count === 1 ? 'tool' : 'tools'}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           <section className="py-12">
             <div className="container">
@@ -343,10 +345,10 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     {activeTab === "newest" && "Recently added workflow orchestration tools to our collection."}
                   </p>
                 </div>
-                <TagFilter 
-                  selectedTags={selectedTags} 
-                  onTagToggle={handleTagToggle} 
-                  onClearTags={handleClearTags} 
+                <TagFilter
+                  selectedTags={selectedTags}
+                  onTagToggle={handleTagToggle}
+                  onClearTags={handleClearTags}
                 />
               </div>
 
@@ -551,7 +553,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
 export async function getServerSideProps() {
   const categories = await getCategories()
   const tools = await getTools()
-  
+
   return {
     props: {
       categories,
