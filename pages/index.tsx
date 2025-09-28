@@ -11,6 +11,7 @@ import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
 import { getCategories } from "@/utils/categories"
 import { getTools, type Tool } from "@/utils/tools"
+import { useSession, signIn, signOut } from "next-auth/react"
 
 interface HomeProps {
   categories: Array<{
@@ -204,6 +205,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                 variant="default"
                 size="sm"
                 className="hidden md:flex rounded-full px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
+                onClick={() => signIn("google", { callbackUrl: "/submit" })}
               >
                 Sign In with Google
               </Button>
