@@ -25,6 +25,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { useSession, signIn } from "next-auth/react"
 
 const categories = [
   "Data Pipelines",
@@ -73,6 +74,7 @@ const licenses = [
 
 export default function Submit() {
   const router = useRouter()
+  const { data: session, status } = useSession()
   const [currentStep, setCurrentStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
@@ -212,6 +214,40 @@ export default function Submit() {
 
     setIsSubmitting(false)
     setSubmitSuccess(true)
+  }
+
+  // If not authenticated, show sign-in prompt
+  if (status !== "loading" && !session) {
+    return (
+      <>
+        <Head>
+          <title>Sign In - FlowHub</title>
+          <meta name="description" content="Sign in to FlowHub to submit a tool" />
+          <link rel="icon" href="/favicon.ico" />
+        </Head>
+
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center space-y-6">
+            <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
+              Sign in to continue
+            </h1>
+            <p className="text-gray-600">You need to sign in before submitting a tool.</p>
+            <div>
+              <Button
+                className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
+                onClick={() => signIn("google", { callbackUrl: "/submit" })}
+              >
+                Sign in with Google
+              </Button>
+            </div>
+          </div>
+        </div>
+      </>
+    )
+  }
+
+  if (status === "loading") {
+    return <div className="min-h-screen flex items-center justify-center">Loading...</div>
   }
 
   if (submitSuccess) {
@@ -469,19 +505,17 @@ export default function Submit() {
               {[1, 2, 3, 4].map((step) => (
                 <div key={step} className="flex items-center">
                   <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${
-                      step <= currentStep
+                    className={`w-10 h-10 rounded-full flex items-center justify-center font-medium transition-all ${step <= currentStep
                         ? "bg-gradient-to-r from-orange-500 to-pink-500 text-white"
                         : "bg-gray-200 text-gray-500"
-                    }`}
+                      }`}
                   >
                     {step}
                   </div>
                   {step < 4 && (
                     <div
-                      className={`w-full h-1 mx-4 transition-all ${
-                        step < currentStep ? "bg-gradient-to-r from-orange-500 to-pink-500" : "bg-gray-200"
-                      }`}
+                      className={`w-full h-1 mx-4 transition-all ${step < currentStep ? "bg-gradient-to-r from-orange-500 to-pink-500" : "bg-gray-200"
+                        }`}
                     />
                   )}
                 </div>
