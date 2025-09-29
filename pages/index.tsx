@@ -142,6 +142,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
         <div className="fixed top-1/3 -left-24 w-72 h-72 bg-gradient-to-tr from-blue-200 to-teal-200 rounded-full blur-3xl opacity-20 z-0"></div>
 
         <AppHeader
+          showSearch
           searchValue={searchQuery}
           onSearchChange={(v) => setSearchQuery(v)}
         />

@@ -9,9 +9,10 @@ import { useSession, signIn, signOut } from "next-auth/react"
 type AppHeaderProps = {
   searchValue?: string
   onSearchChange?: (value: string) => void
+  showSearch?: boolean
 }
 
-export default function AppHeader({ searchValue, onSearchChange }: AppHeaderProps) {
+export default function AppHeader({ searchValue, onSearchChange, showSearch = false }: AppHeaderProps) {
   const { data: session, status } = useSession()
 
   return (
@@ -51,16 +52,18 @@ export default function AppHeader({ searchValue, onSearchChange }: AppHeaderProp
           </nav>
         </div>
         <div className="flex items-center gap-4">
-          <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <Input
-              type="search"
-              placeholder="Search workflow tools..."
-              className="w-full rounded-full border border-gray-200 bg-white/70 pl-10 pr-4 h-10 backdrop-blur-sm focus:border-orange-300 focus:ring focus:ring-orange-200 transition-all"
-              value={searchValue ?? ""}
-              onChange={(e) => onSearchChange?.(e.target.value)}
-            />
-          </div>
+          {showSearch && (
+            <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Input
+                type="search"
+                placeholder="Search workflow tools..."
+                className="w-full rounded-full border border-gray-200 bg-white/70 pl-10 pr-4 h-10 backdrop-blur-sm focus:border-orange-300 focus:ring focus:ring-orange-200 transition-all"
+                value={searchValue ?? ""}
+                onChange={(e) => onSearchChange?.(e.target.value)}
+              />
+            </div>
+          )}
           {status === "authenticated" ? (
             <div className="hidden md:flex items-center gap-3">
               <span className="text-sm text-gray-700">{session?.user?.email}</span>
