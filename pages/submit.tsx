@@ -97,7 +97,7 @@ export default function Submit() {
     // Technical Details
     language: "",
     license: "",
-    firstRelease: "",
+    firstRelease: null,
     latestVersion: "",
 
     // Features and Details
@@ -209,12 +209,27 @@ export default function Submit() {
     if (!validateStep(4)) return
 
     setIsSubmitting(true)
+    try {
+      const res = await fetch("/api/submit-tool", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
 
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}))
+        throw new Error(err?.error || "Submission failed")
+      }
 
-    setIsSubmitting(false)
-    setSubmitSuccess(true)
+      // Success
+      setSubmitSuccess(true)
+    } catch (err: any) {
+      console.error("Submit failed:", err)
+      // You can render a nicer UI error; keeping it simple for now:
+      alert(err?.message || "Failed to submit. Please try again.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   // If not authenticated, show sign-in prompt
@@ -355,7 +370,7 @@ export default function Submit() {
                       documentation: "",
                       language: "",
                       license: "",
-                      firstRelease: "",
+                      firstRelease: null,
                       latestVersion: "",
                       features: [""],
                       useCases: [""],
