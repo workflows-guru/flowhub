@@ -22,9 +22,17 @@ export async function getCategories(): Promise<Category[]> {
   const tools = await getTools();
   const categories = [
     { name: "Data Pipelines", icon: "📊", slug: "data-pipelines" },
+    { name: "Microservices", icon: "🔄", slug: "microservices" },
     { name: "Machine Learning", icon: "🧠", slug: "machine-learning" },
+    { name: "ETL Tools", icon: "⚙️", slug: "etl-tools" },
+    { name: "Kubernetes", icon: "🚢", slug: "kubernetes" },
     { name: "Low-Code", icon: "🧩", slug: "low-code" },
+    { name: "Cloud Native", icon: "☁️", slug: "cloud-native" },
     { name: "Automation", icon: "🤖", slug: "automation" },
+    { name: "Real-time Processing", icon: "⚡", slug: "real-time-processing" },
+    { name: "CI/CD", icon: "🔧", slug: "ci-cd" },
+    { name: "Batch Processing", icon: "📦", slug: "batch-processing" },
+    { name: "Event-Driven", icon: "🎯", slug: "event-driven" },
   ];
 
   return categories.map((category) => ({
