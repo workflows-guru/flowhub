@@ -322,7 +322,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
               <div className="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
                 <div className="flex-1">
                   <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-3 py-1 rounded-full mb-4">
-                    New Feature
+                    Coming Soon
                   </Badge>
                   <h2 className="text-3xl font-bold mb-4">Compare Workflow Tools Side by Side</h2>
                   <p className="text-gray-600 mb-6">
