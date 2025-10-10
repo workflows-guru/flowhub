@@ -88,5 +88,35 @@
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
     "category": "kubernetes"
+  },
+  {
+    "id": 10,
+    "name": "Kestra",
+    "description": "Kubernetes-native workflow automation platform for complex, mission-critical data and ML processes.",
+    "tags": ["Kubernetes", "ML", "Data Processing"],
+    "stars": 3900,
+    "image": "/placeholder.svg?height=80&width=80",
+    "trending": true,
+    "category": "kubernetes"
+  },
+  {
+    "id": 11,
+    "name": "Langgraph",
+    "description": "Kubernetes-native workflow automation platform for complex, mission-critical data and ML processes.",
+    "tags": ["Kubernetes", "ML", "Data Processing"],
+    "stars": 3900,
+    "image": "/placeholder.svg?height=80&width=80",
+    "trending": true,
+    "category": "kubernetes"
+  },
+  {
+    "id": 12,
+    "name": "Pipedream",
+    "description": "Kubernetes-native workflow automation platform for complex, mission-critical data and ML processes.",
+    "tags": ["Kubernetes", "ML", "Data Processing"],
+    "stars": 3900,
+    "image": "/placeholder.svg?height=80&width=80",
+    "trending": true,
+    "category": "kubernetes"
   }
 ]
