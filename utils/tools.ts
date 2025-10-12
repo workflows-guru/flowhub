@@ -8,6 +8,7 @@ export type Tool = {
   tags: string[];
   stars: number;
   image: string;
+  featured: boolean;
   trending: boolean;
   category: string;
 };

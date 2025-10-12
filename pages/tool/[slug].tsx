@@ -160,7 +160,7 @@ export default function ToolDetail() {
             </Link>
             <ChevronRight className="h-4 w-4 text-gray-400" />
             <Link
-              href={`/category/${tool.category.toLowerCase().replace(/\s+/g, "-")}`}
+              href={`/categories/${tool.category.toLowerCase().replace(/\s+/g, "-")}`}
               className="text-gray-500 hover:text-orange-600 transition-colors"
             >
               {tool.category}

@@ -4,9 +4,11 @@
     "name": "Airflow",
     "description": "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows.",
     "tags": ["Python", "Open Source", "Data Pipeline"],
-    "stars": 28500,
-    "image": "/placeholder.svg?height=80&width=80",
-    "trending": true,
+    "stars": 42800,
+    "image": "/apache-airflow.svg?height=80&width=80",
+    "logo": "/apache-airflow.svg?height=80&width=80",
+    "trending": false,
+    "featured": true,
     "category": "data-pipelines"
   },
   {
@@ -15,8 +17,9 @@
     "description": "Prefect is a workflow management system designed for modern data infrastructure.",
     "tags": ["Python", "Cloud", "Data Pipeline"],
     "stars": 11200,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/prefect.svg?height=80&width=80",
     "trending": true,
+    "featured": true,
     "category": "data-pipelines"
   },
   {
@@ -27,6 +30,7 @@
     "stars": 7800,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
+    "featured": true,
     "category": "data-pipelines"
   },
   {
@@ -37,6 +41,7 @@
     "stars": 12300,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
+    "featured": true,
     "category": "kubernetes"
   },
   {
@@ -47,6 +52,7 @@
     "stars": 7500,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
+    "featured": true,
     "category": "microservices"
   },
   {
@@ -57,6 +63,7 @@
     "stars": 32100,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
+    "featured": true,
     "category": "low-code"
   },
   {
@@ -67,6 +74,7 @@
     "stars": 16200,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
+    "featured": true,
     "category": "data-pipelines"
   },
   {
@@ -77,7 +85,8 @@
     "stars": 3900,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
-    "category": "kubernetes"
+    "featured": true,
+    "category": "machine-learning"
   },
   {
     "id": 9,
@@ -87,6 +96,7 @@
     "stars": 3900,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
+    "featured": true,
     "category": "kubernetes"
   },
   {
@@ -97,6 +107,7 @@
     "stars": 3900,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
+    "featured": false ,
     "category": "kubernetes"
   },
   {
@@ -107,6 +118,7 @@
     "stars": 3900,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
+    "featured": false,
     "category": "kubernetes"
   },
   {
@@ -117,6 +129,7 @@
     "stars": 3900,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": true,
-    "category": "kubernetes"
+    "featured": false,
+    "category": "low-code"
   }
 ]

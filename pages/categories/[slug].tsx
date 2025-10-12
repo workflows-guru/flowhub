@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
-import { getCategories, type Category } from "@/utils/categories"
+import { getAllCategories, type Category } from "@/utils/categories"
 import { getToolsByCategory, type Tool } from "@/utils/tools"
 
 interface CategoryPageProps {
@@ -378,7 +378,7 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
 export async function getServerSideProps(context) {
   const { slug } = context.params as { slug: string }
 
-  const categories = await getCategories()
+  const categories = await getAllCategories()
   const category = categories.find((c) => c.slug === slug)
 
   if (!category) {

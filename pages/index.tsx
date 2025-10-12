@@ -43,7 +43,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
     // Apply tab filter only when not in search mode
     if (!hasQuery) {
       if (activeTab === "featured") {
-        result = result.filter(tool => tool.trending)
+        result = result.filter(tool => tool.featured)
       } else if (activeTab === "trending") {
         result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
       } else {
@@ -88,6 +88,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
           stars: d?.stars ?? 0,
           image: d?.logo || d?.image || "/placeholder.svg",
           trending: Boolean(d?.trending),
+          featured: Boolean(d?.featured),
           category: d?.category || "",
         }))
         setSearchResults(mapped)
@@ -298,6 +299,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     stars={tool.stars}
                     image={tool.image}
                     trending={tool.trending}
+                    featured={tool.featured}
                   />
                 ))}
               </div>

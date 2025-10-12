@@ -40,13 +40,13 @@ const getToolData = () => {
         "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows. It allows you to define workflows as code, making them more maintainable, versionable, testable, and collaborative.",
       longDescription:
         "Apache Airflow is a platform created by the community to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
-      image: "/placeholder.svg?height=120&width=120",
-      logo: "/placeholder.svg?height=80&width=80",
+      image: "/apache-airflow.svg?height=120&width=120",
+      logo: "/apache-airflow.svg?height=80&width=80",
       tags: ["Python", "Open Source", "Data Pipeline", "ETL", "Scheduling", "Apache"],
-      stars: 28500,
-      forks: 12300,
-      watchers: 1200,
-      contributors: 2800,
+      stars: 42800,
+      forks: 15800,
+      watchers: 764,
+      contributors: 3486,
       license: "Apache 2.0",
       language: "Python",
       firstRelease: "2015-06-17",
@@ -55,14 +55,13 @@ const getToolData = () => {
       github: "https://github.com/apache/airflow",
       documentation: "https://airflow.apache.org/docs/",
       category: "Data Pipelines",
-      trending: true,
+      trending: false,
       featured: true,
       maintainer: "Apache Software Foundation",
       usedBy: ["Airbnb", "Lyft", "Twitter", "Adobe", "PayPal", "Slack"],
       features: [
         "Dynamic pipeline generation",
         "Extensible through plugins",
-        "Elegant web UI",
         "Scalable execution",
         "Rich scheduling capabilities",
         "Monitoring and alerting",
@@ -80,8 +79,9 @@ const getToolData = () => {
         "Resource intensive",
         "Complex setup for beginners",
         "Limited real-time processing",
+        "HITL workflows are not supported out of the box"
       ],
-      alternatives: ["Prefect", "Dagster", "Luigi", "Argo Workflows"],
+      alternatives: ["Prefect", "Dagster", "Luigi", "Kestra"],
       installation: `# Install using pip
 pip install apache-airflow
 
@@ -336,12 +336,17 @@ export default function ToolDetail() {
 
                     <div className="flex flex-wrap gap-4">
                       <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        Visit Website
+                        
+                          <ExternalLink className="h-4 w-4 mr-2" />
+                          <Link target="_blank" href={tool.website}>
+                          Visit Website
+                        </Link>
                       </Button>
                       <Button variant="outline" className="rounded-full px-6 bg-transparent">
                         <Github className="h-4 w-4 mr-2" />
+                        <Link target="_blank" href={tool.github}>
                         View on GitHub
+                        </Link>
                       </Button>
                       <Button
                         variant="outline"
@@ -528,21 +533,21 @@ export default function ToolDetail() {
                         <CardTitle>Quick Links</CardTitle>
                       </CardHeader>
                       <CardContent className="space-y-3">
-                        <Link
+                        <Link target="_blank"
                           href={tool.website}
                           className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
                         >
                           <ExternalLink className="h-4 w-4 text-gray-500" />
                           <span>Official Website</span>
                         </Link>
-                        <Link
+                        <Link target="_blank"
                           href={tool.github}
                           className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
                         >
                           <Github className="h-4 w-4 text-gray-500" />
                           <span>GitHub Repository</span>
                         </Link>
-                        <Link
+                        <Link target="_blank"
                           href={tool.documentation}
                           className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
                         >

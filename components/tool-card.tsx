@@ -13,9 +13,10 @@ interface ToolCardProps {
   stars: number
   image: string
   trending?: boolean
+  featured?: boolean
 }
 
-export default function ToolCard({ name, description, tags, stars, image, trending = false }: ToolCardProps) {
+export default function ToolCard({ name, description, tags, stars, image, trending = false, featured = false }: ToolCardProps) {
   const [isHovered, setIsHovered] = useState(false)
 
   // Convert name to slug for URL
@@ -35,6 +36,15 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
           <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-2 py-0.5 rounded-full">
             <TrendingUp className="h-3 w-3 mr-1" />
             Trending
+          </Badge>
+        </div>
+      )}
+
+      {featured && (
+        <div className="absolute top-3 right-3 z-10">
+          <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-2 py-0.5 rounded-full">
+            <Star className="h-3 w-3 mr-1" />
+            Featured
           </Badge>
         </div>
       )}
@@ -81,7 +91,9 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
           className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center gap-1.5"
         >
           <ExternalLink className="h-3.5 w-3.5" />
+          <Link href={`/tool/${slug}`} target="_blank">
           <span>Visit</span>
+          </Link>
         </Link>
       </div>
 
