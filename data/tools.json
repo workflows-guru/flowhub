@@ -16,7 +16,7 @@
     "name": "Prefect",
     "description": "Prefect is a workflow management system designed for modern data infrastructure.",
     "tags": ["Python", "Cloud", "Data Pipeline"],
-    "stars": 11200,
+    "stars": 20600,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": true,

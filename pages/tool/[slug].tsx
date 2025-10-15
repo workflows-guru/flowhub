@@ -234,11 +234,15 @@ export default function ToolDetail() {
                     <div className="flex flex-wrap gap-4">
                       <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
                         <ExternalLink className="h-4 w-4 mr-2" />
+                        <Link target="_blank" href={tool.website}>
                         Visit Website
+                        </Link>
                       </Button>
                       <Button variant="outline" className="rounded-full px-6 bg-transparent">
                         <Github className="h-4 w-4 mr-2" />
+                        <Link target="_blank" href={tool.github}>
                         View on GitHub
+                        </Link>
                       </Button>
                       <Button
                         variant="outline"
