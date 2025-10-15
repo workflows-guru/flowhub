@@ -28,7 +28,7 @@
     "description": "Dagster is a data orchestrator for machine learning, analytics, and ETL.",
     "tags": ["Python", "Data Pipeline", "ML"],
     "stars": 7800,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": true,
     "category": "data-pipelines"
@@ -39,7 +39,7 @@
     "description": "Container-native workflow engine for Kubernetes supporting both DAG and step-based workflows.",
     "tags": ["Kubernetes", "Container", "Cloud Native"],
     "stars": 12300,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": true,
     "category": "kubernetes"
@@ -50,7 +50,7 @@
     "description": "Temporal is a microservice orchestration platform which enables developers to build scalable applications.",
     "tags": ["Microservices", "Go", "Java"],
     "stars": 7500,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/temporal.svg?height=80&width=80",
     "trending": true,
     "featured": true,
     "category": "microservices"
@@ -61,7 +61,7 @@
     "description": "Workflow automation tool with a focus on providing a fair-code, self-hostable option.",
     "tags": ["Node.js", "Low-Code", "Automation"],
     "stars": 32100,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
     "category": "low-code"
@@ -72,10 +72,10 @@
     "description": "Luigi is a Python package that helps you build complex pipelines of batch jobs.",
     "tags": ["Python", "Batch Processing", "ETL"],
     "stars": 16200,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/luigi.png?height=80&width=80",
     "trending": false,
     "featured": true,
-    "category": "data-pipelines"
+    "category": "batch-processing"
   },
   {
     "id": 8,
@@ -83,7 +83,7 @@
     "description": "Kubernetes-native workflow automation platform for complex, mission-critical data and ML processes.",
     "tags": ["Kubernetes", "ML", "Data Processing"],
     "stars": 3900,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/flyte.png?height=80&width=80",
     "trending": true,
     "featured": true,
     "category": "machine-learning"
