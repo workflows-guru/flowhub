@@ -87,7 +87,7 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
         </Link>
         <div className="w-px bg-gray-100" />
         <Link
-          href="#"
+          href={`/tool/${slug}`}
           className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center gap-1.5"
         >
           <ExternalLink className="h-3.5 w-3.5" />
