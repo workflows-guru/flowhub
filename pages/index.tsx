@@ -478,7 +478,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                   </div>
                   <span className="font-medium">FlowHub</span>
                 </div>
-                <p className="text-sm text-gray-500"> 2023 FlowHub. All rights reserved.</p>
+                <p className="text-sm text-gray-500"> 2025 FlowHub. All rights reserved.</p>
               </div>
             </div>
           </div>
