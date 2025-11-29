@@ -68,7 +68,7 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
   return (
     <>
       <Head>
-        <title>{category.name} Tools - FlowHub</title>
+        <title>{`${category.name} - Tools - FlowHub`}</title>
         <meta
           name="description"
           content={`Browse all ${category.name} tools and discover the best options for your projects.`}
