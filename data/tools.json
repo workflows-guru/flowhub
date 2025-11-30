@@ -30,7 +30,7 @@
     "stars": 7800,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
-    "featured": true,
+    "featured": false,
     "category": "data-pipelines"
   },
   {
@@ -41,7 +41,7 @@
     "stars": 12300,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
-    "featured": true,
+    "featured": false,
     "category": "kubernetes"
   },
   {
@@ -51,8 +51,8 @@
     "tags": ["Microservices", "Go", "Java"],
     "stars": 7500,
     "image": "/temporal.svg?height=80&width=80",
-    "trending": true,
-    "featured": true,
+    "trending": false,
+    "featured": false,
     "category": "microservices"
   },
   {
@@ -74,7 +74,7 @@
     "stars": 16200,
     "image": "/luigi.png?height=80&width=80",
     "trending": false,
-    "featured": true,
+    "featured": false,
     "category": "batch-processing"
   },
   {
@@ -84,7 +84,7 @@
     "tags": ["Kubernetes", "ML", "Data Processing"],
     "stars": 6600,
     "image": "/flyte.png?height=80&width=80",
-    "trending": true,
+    "trending": false,
     "featured": true,
     "category": "machine-learning"
   },
@@ -95,8 +95,8 @@
     "tags": ["AI Agents", "Multi-Agent", "Python"],
     "stars": 41000,
     "image": "/crewai.svg?height=80&width=80",
-    "trending": true,
-    "featured": true,
+    "trending": false,
+    "featured": false,
     "category": "Automation"
   },
   {
@@ -106,7 +106,7 @@
     "tags": ["YAML", "Open Source", "Orchestration", "Event Driven"],
     "stars": 23800,
     "image": "/kestra.svg?height=80&width=80",
-    "trending": true,
+    "trending": false,
     "featured": false ,
     "category": "data-pipelines"
   },
@@ -117,7 +117,7 @@
     "tags": ["AI Agents", "Orchestration", "Graph", "Stateful", "LangChain"],
     "stars": 21600,
     "image": "/placeholder.svg?height=80&width=80",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "category": "low-code"
   },
@@ -128,7 +128,7 @@
     "tags": ["Serverless", "Workflows", "Integration", "Automation", "API"],
     "stars": 10800,
     "image": "/placeholder.svg?height=80&width=80",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "category": "low-code"
   }

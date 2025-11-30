@@ -18,7 +18,6 @@ interface CategoryPageProps {
 }
 
 export default function CategoryPage({ category, tools: allTools }: CategoryPageProps) {
-  const [activeTab, setActiveTab] = useState("featured")
   const [visibleTools, setVisibleTools] = useState<Tool[]>([])
   const [page, setPage] = useState(1)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -27,14 +26,8 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
   const filteredTools = useMemo(() => {
     let result = [...allTools]
 
-    // Apply tab filter
-    if (activeTab === "featured") {
-      result = result.filter((tool) => tool.trending)
-    } else if (activeTab === "trending") {
-      result = result.filter((tool) => tool.trending).sort((a, b) => b.stars - a.stars)
-    } else {
-      result = result.sort((a, b) => b.stars - a.stars)
-    }
+    // Show all tools for the category, sorted by stars desc
+    result = result.sort((a, b) => b.stars - a.stars)
 
     // Apply tag filter if any tags are selected
     if (selectedTags.length > 0) {
@@ -42,7 +35,7 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
     }
 
     return result
-  }, [allTools, activeTab, selectedTags])
+  }, [allTools, selectedTags])
 
   // Load more tools when filteredTools changes
   useEffect(() => {
@@ -183,41 +176,12 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
             <div className="container px-0">
               <div className="flex justify-between items-center mb-8">
                 <h2 className="text-2xl font-bold">Discover {category.name} Tools</h2>
-                <div className="flex items-center gap-2">
-                  <Button
-                    variant={activeTab === "featured" ? "default" : "outline"}
-                    size="sm"
-                    className={`rounded-full ${activeTab === "featured" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                    onClick={() => setActiveTab("featured")}
-                  >
-                    <Star className="h-4 w-4 mr-1" /> Featured
-                  </Button>
-                  <Button
-                    variant={activeTab === "trending" ? "default" : "outline"}
-                    size="sm"
-                    className={`rounded-full ${activeTab === "trending" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                    onClick={() => setActiveTab("trending")}
-                  >
-                    <TrendingUp className="h-4 w-4 mr-1" /> Trending
-                  </Button>
-                  <Button
-                    variant={activeTab === "newest" ? "default" : "outline"}
-                    size="sm"
-                    className={`rounded-full ${activeTab === "newest" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                    onClick={() => setActiveTab("newest")}
-                  >
-                    <Clock className="h-4 w-4 mr-1" /> Newest
-                  </Button>
-                </div>
+                <div className="flex items-center gap-2" />
               </div>
 
               <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6">
                 <div className="flex-1">
-                  <p className="text-gray-600">
-                    {activeTab === "featured" && `Curated selection of popular ${category.name} tools.`}
-                    {activeTab === "trending" && `Tools gaining popularity in ${category.name}.`}
-                    {activeTab === "newest" && `Recently added tools in ${category.name}.`}
-                  </p>
+                  <p className="text-gray-600">All {category.name} tools.</p>
                 </div>
                 <TagFilter selectedTags={selectedTags} onTagToggle={handleTagToggle} onClearTags={handleClearTags} />
               </div>

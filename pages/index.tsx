@@ -25,7 +25,7 @@ interface HomeProps {
 }
 
 export default function Home({ categories, tools: allTools }: HomeProps) {
-  const [activeTab, setActiveTab] = useState("featured")
+  const [activeTab, setActiveTab] = useState("all")
   const [visibleTools, setVisibleTools] = useState<Tool[]>([])
   const [page, setPage] = useState(1)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
@@ -43,9 +43,16 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
     // Apply tab filter only when not in search mode
     if (!hasQuery) {
       if (activeTab === "featured") {
-        result = result.filter(tool => tool.featured)
+        result = result.filter(tool => tool.featured).sort((a, b) => b.stars - a.stars)
       } else if (activeTab === "trending") {
         result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+      } else if (activeTab === "all") {
+        // Show featured tools first, then others, each group sorted by stars desc
+        result = result.sort((a, b) => {
+          const byFeatured = Number(b.featured) - Number(a.featured)
+          if (byFeatured !== 0) return byFeatured
+          return b.stars - a.stars
+        })
       } else {
         result = result.sort((a, b) => b.stars - a.stars)
       }
@@ -264,12 +271,12 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     <TrendingUp className="h-4 w-4 mr-1" /> Trending
                   </Button>
                   <Button
-                    variant={activeTab === "newest" ? "default" : "outline"}
+                    variant={activeTab === "all" ? "default" : "outline"}
                     size="sm"
-                    className={`rounded-full ${activeTab === "newest" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                    onClick={() => setActiveTab("newest")}
+                    className={`rounded-full ${activeTab === "all" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
+                    onClick={() => setActiveTab("all")}
                   >
-                    <Clock className="h-4 w-4 mr-1" /> Newest
+                    All
                   </Button>
                 </div>
               </div>
@@ -279,7 +286,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                   <p className="text-gray-600">
                     {activeTab === "featured" && "Curated selection of the most popular and reliable workflow tools."}
                     {activeTab === "trending" && "Tools gaining popularity in the developer community right now."}
-                    {activeTab === "newest" && "Recently added workflow orchestration tools to our collection."}
+                    {activeTab === "all" && "All available workflow orchestration tools."}
                   </p>
                 </div>
                 <TagFilter
