@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import Head from "next/head"
 import Link from "next/link"
-import { Search, Star, ChevronRight, TrendingUp, Clock, ArrowRight, ArrowLeft } from "lucide-react"
+import { Search, TrendingUp, ChevronRight, ArrowRight, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -11,6 +11,7 @@ import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
 import { getAllCategories, type Category } from "@/utils/categories"
 import { getToolsByCategory, type Tool } from "@/utils/tools"
+import AppHeader from "@/components/app-header"
 
 interface CategoryPageProps {
   category: Category
@@ -74,60 +75,7 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
         <div className="fixed -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full blur-3xl opacity-30 z-0"></div>
         <div className="fixed top-1/3 -left-24 w-72 h-72 bg-gradient-to-tr from-blue-200 to-teal-200 rounded-full blur-3xl opacity-20 z-0"></div>
 
-        <header className="sticky top-0 z-40 w-full border-b bg-white/80 backdrop-blur-md">
-          <div className="container flex h-16 items-center justify-between">
-            <div className="flex items-center gap-6">
-              <Link href="/" className="flex items-center space-x-2">
-                <div className="relative w-8 h-8 bg-gradient-to-r from-orange-500 to-pink-500 rounded-lg flex items-center justify-center shadow-lg">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-5 w-5"
-                  >
-                    <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                    <path d="M13 5v14" />
-                  </svg>
-                </div>
-                <span className="inline-block font-bold text-xl bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  FlowHub
-                </span>
-              </Link>
-              <nav className="hidden md:flex gap-6">
-                <Link href="/" className="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
-                  Home
-                </Link>
-                <Link
-                  href="/categories"
-                  className="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
-                >
-                  Categories
-                </Link>
-              </nav>
-            </div>
-            <div className="flex items-center gap-4">
-              <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                <Input
-                  type="search"
-                  placeholder={`Search ${category.name} tools...`}
-                  className="w-full rounded-full border border-gray-200 bg-white/70 pl-10 pr-4 h-10 backdrop-blur-sm focus:border-orange-300 focus:ring focus:ring-orange-200 transition-all"
-                />
-              </div>
-              <Button
-                variant="default"
-                size="sm"
-                className="hidden md:flex rounded-full px-4 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg"
-              >
-                Sign In
-              </Button>
-            </div>
-          </div>
-        </header>
+        <AppHeader />
 
         <main className="container py-10 relative z-10">
           {/* Breadcrumb */}

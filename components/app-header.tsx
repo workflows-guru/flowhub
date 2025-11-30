@@ -1,10 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { Search } from "lucide-react"
+import { Search, Menu } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useSession, signIn, signOut } from "next-auth/react"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 type AppHeaderProps = {
   searchValue?: string
@@ -52,6 +53,50 @@ export default function AppHeader({ searchValue, onSearchChange, showSearch = fa
           </nav>
         </div>
         <div className="flex items-center gap-4">
+          {/* Mobile menu */}
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-72">
+              <SheetHeader>
+                <SheetTitle>FlowHub</SheetTitle>
+              </SheetHeader>
+              <nav className="mt-6 grid gap-3">
+                <Link href="/" className="text-sm font-medium text-gray-700 hover:text-gray-900">Home</Link>
+                <Link href="/categories" className="text-sm font-medium text-gray-700 hover:text-gray-900">Categories</Link>
+                <Link href="/submit" className="text-sm font-medium text-gray-700 hover:text-gray-900">Submit</Link>
+              </nav>
+              <div className="mt-6 border-t pt-4">
+                {status === "authenticated" ? (
+                  <div className="grid gap-2">
+                    <span className="text-xs text-gray-600 truncate">{session?.user?.email}</span>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="justify-start"
+                      onClick={() => signOut({ callbackUrl: "/" })}
+                    >
+                      Sign out
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="default"
+                    size="sm"
+                    className="w-full bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600"
+                    onClick={() => signIn("google", { callbackUrl: "/submit" })}
+                  >
+                    Sign In with Google
+                  </Button>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+
           {showSearch && (
             <div className="relative w-full max-w-sm md:max-w-md lg:max-w-lg">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
