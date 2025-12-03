@@ -171,7 +171,7 @@ export default function ToolDetail() {
   return (
     <>
       <Head>
-        <title>{tool.name} - FlowHub</title>
+        <title>{`${tool.name} - FlowHub`}</title>
         <meta name="description" content={tool.description} />
         <link rel="icon" href="/favicon.ico" />
       </Head>

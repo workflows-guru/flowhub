@@ -45,7 +45,7 @@
       "Complex setup for beginners",
       "Limited real-time processing"
     ],
-    "alternatives": ["Prefect", "Dagster", "Luigi", "Argo Workflows"],
+    "alternatives": ["Prefect", "Dagster", "Luigi"],
     "installation": "# Install using pip\npip install apache-airflow\n\n# Initialize the database\nairflow db init\n\n# Create a user\nairflow users create \\\n    --username admin \\\n    --firstname Peter \\\n    --lastname Parker \\\n    --role Admin \\\n    --email spiderman@superhero.org\n\n# Start the web server\nairflow webserver --port 8080\n\n# Start the scheduler\nairflow scheduler",
     "quickStart": "from datetime import datetime, timedelta\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'depends_on_past': False,\n    'start_date': datetime(2023, 1, 1),\n    'email_on_failure': False,\n    'email_on_retry': False,\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndag = DAG(\n    'hello_world',\n    default_args=default_args,\n    description='A simple tutorial DAG',\n    schedule_interval=timedelta(days=1),\n    catchup=False,\n)\n\nt1 = BashOperator(\n    task_id='print_date',\n    bash_command='date',\n    dag=dag,\n)\n\nt2 = BashOperator(\n    task_id='sleep',\n    depends_on_past=False,\n    bash_command='sleep 5',\n    dag=dag,\n)\n\nt1 >> t2"
   },
