@@ -62,22 +62,15 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
   return (
     <>
       <Head>
-        <title>{`${category.name} Tools and Platforms | Top ${category.count} ${category.name} Solutions | FlowHub`}</title>
+        <title>{`${category.name} Workflow Orchestration Tools and Platforms | FlowHub`}</title>
         <meta
           name="description"
-          content={`${category.description} Compare ${category.count} ${category.name} tools to find the best fit for your workflows.`}
+          content={`${category.description}, Explore all tools in the ${category.name} category. Compare and find the best fit for your workflows.`}
         />
         <meta
           name="keywords"
           content={[category.name, ...category.tags].join(", ")}
         />
-        <meta property="og:title" content={`${category.name} Tools and Platforms | FlowHub`} />
-        <meta property="og:description" content={`${category.description}`} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content="/og-default.png" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${category.name} Tools and Platforms | FlowHub`} />
-        <meta name="twitter:description" content={`${category.description}`} />
         <link rel="canonical" href={`/categories/${category.slug}`} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
