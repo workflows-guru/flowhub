@@ -31,7 +31,7 @@ export default function Categories({ categories }: { categories: DetailedCategor
   return (
     <>
       <Head>
-        <title>All Categories - FlowHub</title>
+        <title>Categories of Workflow Orchestration Tools - FlowHub</title>
         <meta
           name="description"
           content="Browse all workflow orchestration tool categories and find the perfect tools for your specific use case"

@@ -9,12 +9,12 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import TagFilter from "@/components/tag-filter"
 import ToolCard from "@/components/tool-card"
-import { getAllCategories, type Category } from "@/utils/categories"
+import { getAllCategories, type DetailedCategory } from "@/utils/categories"
 import { getToolsByCategory, type Tool } from "@/utils/tools"
 import AppHeader from "@/components/app-header"
 
 interface CategoryPageProps {
-  category: Category
+  category: DetailedCategory
   tools: Tool[]
 }
 
@@ -62,11 +62,23 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
   return (
     <>
       <Head>
-        <title>{`${category.name} - Tools - FlowHub`}</title>
+        <title>{`${category.name} Tools and Platforms | Top ${category.count} ${category.name} Solutions | FlowHub`}</title>
         <meta
           name="description"
-          content={`Browse all ${category.name} tools and discover the best options for your projects.`}
+          content={`${category.description} Compare ${category.count} ${category.name} tools to find the best fit for your workflows.`}
         />
+        <meta
+          name="keywords"
+          content={[category.name, ...category.tags].join(", ")}
+        />
+        <meta property="og:title" content={`${category.name} Tools and Platforms | FlowHub`} />
+        <meta property="og:description" content={`${category.description}`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content="/og-default.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${category.name} Tools and Platforms | FlowHub`} />
+        <meta name="twitter:description" content={`${category.description}`} />
+        <link rel="canonical" href={`/categories/${category.slug}`} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
 
