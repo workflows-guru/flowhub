@@ -163,18 +163,8 @@ export default function Categories({ categories }: { categories: DetailedCategor
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
+                    <Link href="/mission" className="text-gray-500 hover:text-orange-600 transition-colors">
                       Our Mission
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Team
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Careers
                     </Link>
                   </li>
                 </ul>
@@ -185,18 +175,8 @@ export default function Categories({ categories }: { categories: DetailedCategor
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Documentation
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
+                    <Link href="https://www.workflows.guru/tutorials" className="text-gray-500 hover:text-orange-600 transition-colors">
                       Guides
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Blog
                     </Link>
                   </li>
                 </ul>
@@ -207,18 +187,13 @@ export default function Categories({ categories }: { categories: DetailedCategor
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
+                    <Link href="https://github.com/workflows-guru" className="text-gray-500 hover:text-orange-600 transition-colors">
                       GitHub
                     </Link>
                   </li>
                   <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Discord
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Twitter
+                    <Link href="https://bsky.app/profile/workflows.guru" className="text-gray-500 hover:text-orange-600 transition-colors">
+                      Bluesky
                     </Link>
                   </li>
                 </ul>
@@ -229,18 +204,8 @@ export default function Categories({ categories }: { categories: DetailedCategor
                 </h3>
                 <ul className="space-y-3 text-sm">
                   <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
+                    <Link href="/privacy" className="text-gray-500 hover:text-orange-600 transition-colors">
                       Privacy Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Terms of Service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Cookie Policy
                     </Link>
                   </li>
                 </ul>

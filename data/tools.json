@@ -27,7 +27,7 @@
     "stars": 21029,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
-    "featured": true,
+    "featured": false,
     "category": "data-pipelines"
   },
   {
@@ -117,7 +117,7 @@
     "stars": 6626,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
-    "featured": true,
+    "featured": false,
     "category": "machine-learning"
   },
   {
