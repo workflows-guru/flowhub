@@ -6,11 +6,18 @@
     "longDescription": "Apache Airflow is used to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
     "image": "/apache-airflow.svg?height=120&width=120",
     "logo": "/apache-airflow.svg?height=80&width=80",
-    "tags": ["Python", "Open Source", "Data Pipeline", "ETL", "Scheduling", "Apache"],
-    "stars": 42800,
-    "forks": 15800,
-    "watchers": 764,
-    "contributors": 3486,
+    "tags": [
+      "Python",
+      "Open Source",
+      "Data Pipeline",
+      "ETL",
+      "Scheduling",
+      "Apache"
+    ],
+    "stars": 43448,
+    "forks": 16065,
+    "watchers": 43448,
+    "contributors": 4020,
     "license": "Apache 2.0",
     "language": "Python",
     "firstRelease": "2015-06-17",
@@ -22,7 +29,14 @@
     "trending": false,
     "featured": true,
     "maintainer": "Apache Software Foundation",
-    "usedBy": ["Airbnb", "Lyft", "Twitter", "Adobe", "PayPal", "Slack"],
+    "usedBy": [
+      "Airbnb",
+      "Lyft",
+      "Twitter",
+      "Adobe",
+      "PayPal",
+      "Slack"
+    ],
     "features": [
       "Dynamic pipeline generation",
       "Extensible through plugins",
@@ -45,7 +59,11 @@
       "Complex setup for beginners",
       "Limited real-time processing"
     ],
-    "alternatives": ["Prefect", "Dagster", "Luigi"],
+    "alternatives": [
+      "Prefect",
+      "Dagster",
+      "Luigi"
+    ],
     "installation": "# Install using pip\npip install apache-airflow\n\n# Initialize the database\nairflow db init\n\n# Create a user\nairflow users create \\\n    --username admin \\\n    --firstname Peter \\\n    --lastname Parker \\\n    --role Admin \\\n    --email spiderman@superhero.org\n\n# Start the web server\nairflow webserver --port 8080\n\n# Start the scheduler\nairflow scheduler",
     "quickStart": "from datetime import datetime, timedelta\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'depends_on_past': False,\n    'start_date': datetime(2023, 1, 1),\n    'email_on_failure': False,\n    'email_on_retry': False,\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndag = DAG(\n    'hello_world',\n    default_args=default_args,\n    description='A simple tutorial DAG',\n    schedule_interval=timedelta(days=1),\n    catchup=False,\n)\n\nt1 = BashOperator(\n    task_id='print_date',\n    bash_command='date',\n    dag=dag,\n)\n\nt2 = BashOperator(\n    task_id='sleep',\n    depends_on_past=False,\n    bash_command='sleep 5',\n    dag=dag,\n)\n\nt1 >> t2"
   },
@@ -56,11 +74,18 @@
     "longDescription": "Apache Airflow is a platform created by the community to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
     "image": "/luigi.png?height=120&width=120",
     "logo": "/luigi.png?height=80&width=80",
-    "tags": ["Python", "Open Source", "Data Pipeline", "ETL", "Scheduling", "Apache"],
-    "stars": 28500,
-    "forks": 12300,
-    "watchers": 1200,
-    "contributors": 2800,
+    "tags": [
+      "Python",
+      "Open Source",
+      "Data Pipeline",
+      "ETL",
+      "Scheduling",
+      "Apache"
+    ],
+    "stars": 43448,
+    "forks": 16065,
+    "watchers": 43448,
+    "contributors": 4020,
     "license": "Apache 2.0",
     "language": "Python",
     "firstRelease": "2015-06-17",
@@ -72,7 +97,14 @@
     "trending": true,
     "featured": true,
     "maintainer": "Apache Software Foundation",
-    "usedBy": ["Airbnb", "Lyft", "Twitter", "Adobe", "PayPal", "Slack"],
+    "usedBy": [
+      "Airbnb",
+      "Lyft",
+      "Twitter",
+      "Adobe",
+      "PayPal",
+      "Slack"
+    ],
     "features": [
       "Dynamic pipeline generation",
       "Extensible through plugins",
@@ -95,7 +127,12 @@
       "Complex setup for beginners",
       "Limited real-time processing"
     ],
-    "alternatives": ["Prefect", "Dagster", "Luigi", "Argo Workflows"],
+    "alternatives": [
+      "Prefect",
+      "Dagster",
+      "Luigi",
+      "Argo Workflows"
+    ],
     "installation": "# Install using pip\npip install apache-airflow\n\n# Initialize the database\nairflow db init\n\n# Create a user\nairflow users create \\\n    --username admin \\\n    --firstname Peter \\\n    --lastname Parker \\\n    --role Admin \\\n    --email spiderman@superhero.org\n\n# Start the web server\nairflow webserver --port 8080\n\n# Start the scheduler\nairflow scheduler",
     "quickStart": "from datetime import datetime, timedelta\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'depends_on_past': False,\n    'start_date': datetime(2023, 1, 1),\n    'email_on_failure': False,\n    'email_on_retry': False,\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndag = DAG(\n    'hello_world',\n    default_args=default_args,\n    description='A simple tutorial DAG',\n    schedule_interval=timedelta(days=1),\n    catchup=False,\n)\n\nt1 = BashOperator(\n    task_id='print_date',\n    bash_command='date',\n    dag=dag,\n)\n\nt2 = BashOperator(\n    task_id='sleep',\n    depends_on_past=False,\n    bash_command='sleep 5',\n    dag=dag,\n)\n\nt1 >> t2"
   },
@@ -106,11 +143,19 @@
     "longDescription": "Prefect is a modern orchestration and observability platform for workflows written in Python. It lets you transform ordinary Python functions into robust, automated, monitored pipelines with features like retries, caching, scheduling, and dynamic branching, all while providing a dashboard and execution engine (either self-hosted or via Prefect Cloud). Prefect’s design emphasizes flexibility and resilience, letting engineers build workflows that react to external signals, recover from failures, and adapt over time.",
     "image": "/prefect.svg?height=120&width=120",
     "logo": "/prefect.svg?height=80&width=80",
-    "tags": ["Python", "Open Source", "Data Pipeline", "Workflow", "Orchestration", "Scheduling", "Observability"],
-    "stars": 20600,
-    "forks": 2000,
-    "watchers": 163,
-    "contributors": 368,
+    "tags": [
+      "Python",
+      "Open Source",
+      "Data Pipeline",
+      "Workflow",
+      "Orchestration",
+      "Scheduling",
+      "Observability"
+    ],
+    "stars": 21029,
+    "forks": 2027,
+    "watchers": 21029,
+    "contributors": 382,
     "license": "Apache-2.0",
     "language": "Python",
     "firstRelease": "-",
@@ -122,7 +167,13 @@
     "trending": true,
     "featured": true,
     "maintainer": "PrefectHQ / community",
-    "usedBy": ["Microsoft", "Kaggle", "ClearCover", "Slate", "PositiveSum"],
+    "usedBy": [
+      "Microsoft",
+      "Kaggle",
+      "ClearCover",
+      "Slate",
+      "PositiveSum"
+    ],
     "features": [
       "Python-native flows & tasks",
       "Dynamic branching & mapping",
@@ -149,7 +200,11 @@
       "Some advanced orchestration features locked to Prefect Cloud / enterprise tier",
       "You may need to adapt existing non-Python pipelines to integrate well"
     ],
-    "alternatives": ["Apache Airflow", "Dagster", "Luigi"],
+    "alternatives": [
+      "Apache Airflow",
+      "Dagster",
+      "Luigi"
+    ],
     "installation": "# install via pip\npip install -U prefect\n\n# (for latest version) or from GitHub\ngit clone https://github.com/PrefectHQ/prefect && cd prefect && pip install -e .\n",
     "quickStart": "from prefect import flow, task\n\n@task\ndef say_hello(name: str):\n    print(f\"Hello, {name}!\")\n\n@flow\ndef hello_flow(names: list[str]):\n    for n in names:\n        say_hello(n)\n\nif __name__ == \"__main__\":\n    hello_flow([\"Alice\", \"Bob\"]);\n",
     "deploymentExample": "hello_flow.serve(name=\"hello_deployment\", cron=\"0 * * * *\")"
@@ -161,11 +216,21 @@
     "longDescription": "Temporal is a durable execution and orchestration platform designed to let you write long-running, stateful workflows in code (in languages like Go, Java, TypeScript, Python, .NET, etc.) while the platform ensures resilience, state persistence, automatic retries, and failure recovery. Workflows persist their state and can be resumed or replayed transparently, which frees developers from boilerplate around state management, timeouts, timers, and retries. The Temporal Service can be self-hosted or consumed via Temporal Cloud, providing observability, scalability, and a robust foundation for orchestrating distributed systems.",
     "image": "/temporal.svg?height=120&width=120",
     "logo": "/temporal.svg?height=80&width=80",
-    "tags": ["Go", "Java", "TypeScript", "Python", "Open Source", "Workflow", "Orchestration", "Durable Execution", "Stateful"],
-    "stars": 1200,
-    "forks": 300,
-    "watchers": 200,
-    "contributors": 200,
+    "tags": [
+      "Go",
+      "Java",
+      "TypeScript",
+      "Python",
+      "Open Source",
+      "Workflow",
+      "Orchestration",
+      "Durable Execution",
+      "Stateful"
+    ],
+    "stars": 16955,
+    "forks": 1216,
+    "watchers": 16955,
+    "contributors": 251,
     "license": "MIT",
     "language": "Polyglot (Go, Java, TypeScript, Python, .NET, Ruby, etc.)",
     "firstRelease": "2018 (as successor/fork of Cadence)",
@@ -177,7 +242,15 @@
     "trending": true,
     "featured": false,
     "maintainer": "Temporal Technologies / community",
-    "usedBy": ["Stripe", "Netflix", "Datadog", "HashiCorp", "Box", "Snap", "Twilio"],  
+    "usedBy": [
+      "Stripe",
+      "Netflix",
+      "Datadog",
+      "HashiCorp",
+      "Box",
+      "Snap",
+      "Twilio"
+    ],
     "features": [
       "Durable stateful workflows (persisted execution history)",
       "Automatic retries, timeouts, and failure handling",
@@ -207,7 +280,11 @@
       "Some advanced or convenience features might be Cloud-only",
       "Debugging issues due to replay logic or complex state transitions can be subtle"
     ],
-    "alternatives": ["Prefect", "Airflow", "Dagster"],
+    "alternatives": [
+      "Prefect",
+      "Airflow",
+      "Dagster"
+    ],
     "installation": "# Quick start (self-hosted development)\n# Using Docker / prebuilt dev image:\n# (assumes Docker installed)\n\ntemporal server start-dev\n\n# Then in your application, install the relevant SDK (e.g. Python, Java, Go) and connect your Worker and Workflow code to the Temporal service\n",
     "quickStart": "from temporal.workflow import workflow_method, signal_method, WorkflowClient\n\nclass MyWorkflow:\n    @workflow_method\n    async def run(self, name: str) -> str:\n        return f\"Hello, {name}!\"\n\nasync def main():\n    client = WorkflowClient.new_client()\n    handle = await client.new_workflow_stub(MyWorkflow)\n    result = await handle.run(\"Alice\")\n    print(result)\n\nif __name__ == \"__main__\":\n    import asyncio; asyncio.run(main())",
     "deploymentExample": "Use Temporal Cloud or self-host in Kubernetes; define a Workflow deployment, configure task queues, and run Workers that poll those queues to execute Activities and progress workflows."
@@ -219,11 +296,19 @@
     "longDescription": "Dagster is a cloud-native orchestration and observability tool for data engineering, built with a focus on data assets, type safety, testing, lineage, and developer productivity. You author pipelines (or “jobs/assets”) in Python using constructs like ops, graphs, and software-defined assets (SDAs), and Dagster provides execution backends, scheduling, observability via its UI (Dagit), and integration with many data systems. It unifies development, testing, and production in a consistent model, exposing metadata about data assets (freshness, lineage, partitions) and enabling workflows that are data-aware and introspective.",
     "image": "/dagster.svg?height=120&width=120",
     "logo": "/dagster.svg?height=80&width=80",
-    "tags": ["Python", "Open Source", "Data Pipeline", "Orchestration", "Observability", "Assets", "Lineage"],
-    "stars": 14200,
-    "forks": 1900,
-    "watchers": 123,
-    "contributors": 594,
+    "tags": [
+      "Python",
+      "Open Source",
+      "Data Pipeline",
+      "Orchestration",
+      "Observability",
+      "Assets",
+      "Lineage"
+    ],
+    "stars": 14551,
+    "forks": 1903,
+    "watchers": 14551,
+    "contributors": 630,
     "license": "Apache-2.0",
     "language": "Python",
     "firstRelease": "2019 (approx)",
@@ -235,7 +320,13 @@
     "trending": true,
     "featured": true,
     "maintainer": "Dagster (Elementl) / community",
-    "usedBy": ["VMware", "Mapbox", "Doordash", "LINE", "Good Eggs"],
+    "usedBy": [
+      "VMware",
+      "Mapbox",
+      "Doordash",
+      "LINE",
+      "Good Eggs"
+    ],
     "features": [
       "Software-defined assets (SDAs) and declarative asset modeling",
       "Ops, graphs, jobs for flexible pipeline definitions",
@@ -263,7 +354,12 @@
       "UI (Dagit) in open-source mode lacks built-in authentication / access control in some scenarios (users proxy or build around it)",
       "Ecosystem still maturing (some integrations or edge cases may require custom code)"
     ],
-    "alternatives": ["Airflow", "Prefect", "Temporal", "Luigi"],
+    "alternatives": [
+      "Airflow",
+      "Prefect",
+      "Temporal",
+      "Luigi"
+    ],
     "installation": "# Install via pip\npip install dagster dagster-webserver\n\n# To start the UI (Dagit):\ndagster dev\n",
     "quickStart": "from dagster import op, job\n\n@op\ndef hello_op(name: str) -> str:\n    return f\"Hello, {name}!\"\n\n@job\ndef hello_job():\n    hello_op(\"Dagster\")\n\nif __name__ == \"__main__\":\n    result = hello_job.execute_in_process()\n    print(result)\n",
     "deploymentExample": "# For more production deployments, use Dagster OSS deployment architecture with components like:\n# - Storage (run storage, event log storage, schedule storage)\n# - Executors / compute (e.g. local, Kubernetes, Celery)\n# - Run launchers, sensors, schedules, APIs\n# You may deploy core services in containers or Kubernetes following the open-source architecture guide"
@@ -275,11 +371,18 @@
     "longDescription": "Argo Workflows is a workflow engine built to run in Kubernetes by using custom resources (CRDs). Each step in a workflow is executed as a container in a pod, and workflows can be described either as DAGs (directed acyclic graphs) or in sequential steps. Because it's container-native and Kubernetes-aware, it integrates deeply with the Kubernetes ecosystem—allowing you to run CI/CD, ML, ETL, batch jobs, or any containerized workload orchestration efficiently and at scale.",
     "image": "/argo.svg?height=120&width=120",
     "logo": "/argo.svg?height=80&width=80",
-    "tags": ["Kubernetes", "Open Source", "Workflow", "Container Native", "CI/CD", "Data Pipelines"],
-    "stars": 5200,
-    "forks": 1500,
-    "watchers": 900,
-    "contributors": 300,
+    "tags": [
+      "Kubernetes",
+      "Open Source",
+      "Workflow",
+      "Container Native",
+      "CI/CD",
+      "Data Pipelines"
+    ],
+    "stars": 16238,
+    "forks": 3426,
+    "watchers": 16238,
+    "contributors": 988,
     "license": "Apache-2.0",
     "language": "YAML / Kubernetes CRD + Go controller",
     "firstRelease": "2018 (approx)",
@@ -291,7 +394,13 @@
     "trending": true,
     "featured": false,
     "maintainer": "Argo Project / community",
-    "usedBy": ["Adobe", "CERN", "Intuit", "Ticketmaster", "Netflix (for Kubernetes workflows)"],
+    "usedBy": [
+      "Adobe",
+      "CERN",
+      "Intuit",
+      "Ticketmaster",
+      "Netflix (for Kubernetes workflows)"
+    ],
     "features": [
       "Define workflows as Kubernetes CRDs (Workflows, WorkflowTemplates, CronWorkflows)",
       "Support for DAG and step-based workflows",
@@ -320,7 +429,12 @@
       "Operational overhead: you need to manage the Kubernetes cluster, Argo controller, and storage/cleanup.",
       "Some advanced orchestration features (e.g. triggering on external events) may require additional components (e.g. Argo Events)"
     ],
-    "alternatives": ["Airflow", "Prefect", "Dagster", "Temporal"],
+    "alternatives": [
+      "Airflow",
+      "Prefect",
+      "Dagster",
+      "Temporal"
+    ],
     "installation": "# Quick start in Kubernetes\nkubectl create namespace argo\nkubectl apply -n argo -f https://raw.githubusercontent.com/argoproj/argo-workflows/master/manifests/quick-start-postgres.yaml\n\n# Install Argo CLI\n# Download the latest CLI binary, make it executable, move it into your PATH",
     "quickStart": "apiVersion: argoproj.io/v1alpha1\nkind: Workflow\nmetadata:\n  generateName: hello-world-\nspec:\n  entrypoint: whalesay\n  templates:\n  - name: whalesay\n    container:\n      image: docker/whalesay\n      command: [cowsay]\n      args: [\"hello world\"]\n\n# Submit using CLI:\n# argo submit --watch hello-world.yaml",
     "deploymentExample": "# In production, deploy Argo controller and server in your Kubernetes cluster, with supporting infrastructure:\n# - Persistent storage for workflow metadata\n# - Metrics & monitoring stack (e.g. Prometheus)\n# - RBAC, multi-namespace workflows, security setup\n# - Use WorkflowTemplates and CronWorkflows for recurring tasks\n# - Use Argo Events to trigger based on external events (webhooks, object storage changes, messages)"
@@ -332,11 +446,20 @@
     "longDescription": "Flyte is designed to let teams author workflows as code (in Python, Java/Scala, etc.), iterate locally, and deploy seamlessly to production on Kubernetes. It emphasizes strong typing, versioning, caching, reproducibility, lineage, and dynamic resource allocation, making it particularly suited for data and ML workloads. Flyte decouples the definition of workflows from execution, and its architecture supports multi-tenant, scalable operation with minimal intrusion to business logic.",
     "image": "/flyte.png?height=120&width=120",
     "logo": "/flyte.png?height=80&width=80",
-    "tags": ["Kubernetes", "Python", "Open Source", "Data Pipeline", "ML", "Workflow", "Type Safety", "Lineage"],
-    "stars": 6600,
-    "forks": 760,
-    "watchers": 400,
-    "contributors": 300,
+    "tags": [
+      "Kubernetes",
+      "Python",
+      "Open Source",
+      "Data Pipeline",
+      "ML",
+      "Workflow",
+      "Type Safety",
+      "Lineage"
+    ],
+    "stars": 6626,
+    "forks": 763,
+    "watchers": 6626,
+    "contributors": 318,
     "license": "Apache-2.0",
     "language": "Polyglot (Python, Java, Scala, etc.)",
     "firstRelease": "2020 (open-sourced) or earlier in Lyft",
@@ -348,7 +471,13 @@
     "trending": true,
     "featured": false,
     "maintainer": "Flyte Project / community (Union.ai)",
-    "usedBy": ["Lyft", "Spotify", "Freenome", "Gojek", "LatchBio"] ,
+    "usedBy": [
+      "Lyft",
+      "Spotify",
+      "Freenome",
+      "Gojek",
+      "LatchBio"
+    ],
     "features": [
       "Kubernetes-native execution (tasks run in containers / pods)",
       "Strongly typed interfaces and validation of inputs/outputs",
@@ -376,7 +505,12 @@
       "Some features (e.g. advanced autoscaling, certain integrations) may require deeper configuration or custom plugins",
       "Community and ecosystem smaller compared to very mature tools like Airflow"
     ],
-    "alternatives": ["Airflow", "Prefect", "Dagster", "Temporal"],
+    "alternatives": [
+      "Airflow",
+      "Prefect",
+      "Dagster",
+      "Temporal"
+    ],
     "installation": "# Example (with local sandbox)\n# Use Flyte sandbox or minimal deployment\n# Example using Lite mode or Docker-based setup (see docs)\n\n# Install the SDK\npip install flytekit\n\n# Install flytectl (CLI) for interacting with Flyte cluster\n# Download binary or use go install etc.\n",
     "quickStart": "from flytekit import task, workflow\n\n@task\ndef say_hello(name: str) -> str:\n    return f\"Hello, {name}!\"\n\n@workflow\ndef hello_wf(name: str) -> str:\n    greeting = say_hello(name=name)\n    return greeting\n\nif __name__ == '__main__':\n    # Local execution\n    print(hello_wf(name=\"World\"))\n",
     "deploymentExample": "# In production, deploy Flyte control plane (e.g. FlyteAdmin, FlytePropeller, schedulers, etc.) on Kubernetes\n# Use object storage (S3, GCS) for artifacts, metadata store (e.g. RDS / DB), execution database, etc.\n# Define tasks and workflows, deploy LaunchPlans, schedule workflows, monitor through Flyte UI\n"
@@ -388,12 +522,20 @@
     "longDescription": "n8n (pronounced “n-eight-n”) is a low-code / visual workflow automation platform that lets you connect multiple apps, services, and APIs via nodes, triggers, and actions. You can self-host it or use their managed service, add custom code (JavaScript, TypeScript, HTTP requests) where needed, and build complex branching logic, loops, and integrations. Its “fair-code” license lets internal use be open, while commercial redistribution is restricted.",
     "image": "/n8n.svg?height=120&width=120",
     "logo": "/n8n.svg?height=80&width=80",
-    "tags": ["Low Code", "Automation", "Visual Workflows", "Integrations", "APIs", "Self-hosted", "Fair Code"],
-    "stars":  "-", 
-    "forks": "-",
-    "watchers": "-",
-    "contributors": "-",
-    "license": "Fair-Code / Sustainable Use License (SUL) for commercial use, open for internal use", 
+    "tags": [
+      "Low Code",
+      "Automation",
+      "Visual Workflows",
+      "Integrations",
+      "APIs",
+      "Self-hosted",
+      "Fair Code"
+    ],
+    "stars": 161131,
+    "forks": 51603,
+    "watchers": 161131,
+    "contributors": 519,
+    "license": "Fair-Code / Sustainable Use License (SUL) for commercial use, open for internal use",
     "language": "TypeScript / JavaScript (Node.js backend + UI)",
     "firstRelease": "-",
     "latestRelease": "-",
@@ -431,7 +573,13 @@
       "License is not fully “open source” in the sense of unrestricted commercial use (fair-code / SUL)",
       "Debugging in some edge cases of custom code nodes or API integrations can get tricky"
     ],
-    "alternatives": ["Apache Airflow", "Prefect", "Dagster", "Temporal", "Argo Workflows"],
+    "alternatives": [
+      "Apache Airflow",
+      "Prefect",
+      "Dagster",
+      "Temporal",
+      "Argo Workflows"
+    ],
     "installation": "# Example (self host) via Docker / npm\ngit clone https://github.com/n8n-io/n8n.git\ncd n8n\nnpm install\ndocker-compose up -d  # or other deployment method\n",
     "quickStart": "1. Launch n8n (locally or cloud)\n2. Open the UI, create a new workflow\n3. Add a **Trigger** node (e.g. Webhook or Cron)\n4. Add action nodes (HTTP request, integrations, JavaScript node, etc.)\n5. Connect nodes, set logic, test, and activate\n",
     "deploymentExample": "# In production setups, use queue / worker mode, scale horizontally, use a message broker, and manage persistence. Use monitoring, backups, authentication, and environment isolation."
@@ -443,11 +591,18 @@
     "longDescription": "CrewAI is a lean, high-performance open-source framework for coordinating autonomous AI agents (called a “crew”) and orchestrating workflows (flows) among them. Agents are assigned roles, goals, and can use tools (pre-built or custom) to act, delegate, and coordinate. CrewAI enables you to structure multi-agent workflows (Crews) with detailed control and is decoupled from frameworks like LangChain. It supports event-driven flows, collaboration between agents, and dynamic tool usage.",
     "image": "/crewai.svg?height=120&width=120",
     "logo": "/crewai.svg?height=80&width=80",
-    "tags": ["AI Agents", "Multi-Agent", "Autonomous", "Python", "Workflow Orchestration", "Tool Integration"],
-    "stars": 41000,
-    "forks": 5500,
-    "watchers": "-",
-    "contributors": "-",
+    "tags": [
+      "AI Agents",
+      "Multi-Agent",
+      "Autonomous",
+      "Python",
+      "Workflow Orchestration",
+      "Tool Integration"
+    ],
+    "stars": 41124,
+    "forks": 5506,
+    "watchers": 41124,
+    "contributors": 268,
     "license": "MIT",
     "language": "Python",
     "firstRelease": "-",
@@ -484,7 +639,14 @@
       "Observability / debugging in multi-agent runs can be nontrivial",
       "Some advanced features (e.g. enterprise control plane) may be proprietary or require deeper setup"
     ],
-    "alternatives": ["LangChain (multi-agent setups)", "AutoGen", "HuggingFace Agents", "Voyager", "ReAct systems", "Custom orchestration with Prefect / Temporal + agent logic"],
+    "alternatives": [
+      "LangChain (multi-agent setups)",
+      "AutoGen",
+      "HuggingFace Agents",
+      "Voyager",
+      "ReAct systems",
+      "Custom orchestration with Prefect / Temporal + agent logic"
+    ],
     "installation": "# Install via pip\npip install crewai\n# To get tools\npip install 'crewai[tools]'\n",
     "quickStart": "from crewai import Agent, Crew, Task, Process\nfrom crewai.tools import tool\n\n@tool(\"EchoTool\")\ndef echo_tool(text: str) -> str:\n    return text\n\nagent = Agent(\n    role=\"Echo Agent\",\n    goal=\"Echo back the input\",\n    tools=[echo_tool]\n)\n\ntask = Task(description=\"Echo this: {input_text}\")\ncrew = Crew(agents=[agent], tasks=[task], process=Process.sequential)\ncrew.kickoff(input_text=\"Hello CrewAI\")\n",
     "deploymentExample": "# In production, use the Crew Control Plane for observability, manage agent lifecycle, integrate traces and metrics, and scale your Crews and tools across infrastructure."
@@ -496,12 +658,20 @@
     "longDescription": "Kestra is a declarative orchestration and automation engine built to unify data, process, and infrastructure workflows. Workflows are defined in YAML (or via UI) and can react to time-based schedules, external events, API/webhook triggers, or manual invocations. Kestra emphasizes “everything as code” (with Git integration), strong plugin extensibility (hundreds of built-in plugins), multi-language task execution, and observability through a UI with execution logs, topology views, and metrics. Because Kestra is event-driven and scalable, it’s suited for modern use cases blending batch, streaming, infra, and business logic orchestration.",
     "image": "/kestra.svg?height=120&width=120",
     "logo": "/kestra.svg?height=80&width=80",
-    "tags": ["YAML", "Open Source", "Orchestration", "Event Driven", "Scheduling", "Declarative", "Plugin Ecosystem"],
-    "stars": 23800,
-    "forks": 2300,
-    "watchers": "-",
-    "contributors": "-",
-    "license": "Apache-2.0", 
+    "tags": [
+      "YAML",
+      "Open Source",
+      "Orchestration",
+      "Event Driven",
+      "Scheduling",
+      "Declarative",
+      "Plugin Ecosystem"
+    ],
+    "stars": 25444,
+    "forks": 2332,
+    "watchers": 25444,
+    "contributors": 345,
+    "license": "Apache-2.0",
     "language": "YAML + multi-language task execution",
     "firstRelease": "≈ 2021",
     "latestRelease": "1.x (active development)",
@@ -512,7 +682,13 @@
     "trending": true,
     "featured": false,
     "maintainer": "Kestra community / Kestra.io",
-    "usedBy": ["Leroy Merlin", "Huawei", "Acxiom", "Gorgias", "Decathlon"] , 
+    "usedBy": [
+      "Leroy Merlin",
+      "Huawei",
+      "Acxiom",
+      "Gorgias",
+      "Decathlon"
+    ],
     "features": [
       "Declarative YAML workflow definitions with UI/editor support",
       "Event-driven triggers, schedule triggers, webhook/API triggers",
@@ -540,7 +716,13 @@
       "Debugging flows spanning many plugin tasks and languages can be intricate",
       "Relative maturity and ecosystem size is smaller compared to legacy tools (Airflow, etc.)"
     ],
-    "alternatives": ["Airflow", "Prefect", "Dagster", "Temporal", "Flyte"],
+    "alternatives": [
+      "Airflow",
+      "Prefect",
+      "Dagster",
+      "Temporal",
+      "Flyte"
+    ],
     "installation": "# Quick start (local / Docker)\n\n# Using Docker to spin up a local server:\n```\ndocker run --pull=always --rm -it -p 8080:8080 --user=root \\\n  -v /var/run/docker.sock:/var/run/docker.sock \\\n  -v /tmp:/tmp kestra/kestra:latest server local\n```\n\n# Other deployment options: Docker Compose, Kubernetes, Helm charts, cloud deployments",
     "quickStart": "id: hello_world\nnamespace: dev\n\ntasks:\n  - id: say_hello\n    type: io.kestra.plugin.core.log.Log\n    message: \"Hello, World!\"\n\ntriggers:\n  - id: daily\n    type: io.kestra.plugin.core.trigger.Schedule\n    cron: \"0 0 * * *\"\n",
     "deploymentExample": "# In production, deploy Kestra with these considerations:\n- Use a high-availability cluster (multiple Kestra nodes) and durable storage for metadata and logs\n- Deploy with Kubernetes / Helm or Docker Swarm, with load balancing and scaling\n- Integrate with secrets management, authentication / RBAC (especially in enterprise mode)\n- Use GitOps / CI/CD to manage workflow definitions and versions\n- Monitor using the built-in UI, metrics, and external metrics systems (e.g. Prometheus)\n- Manage plugin services and infrastructure dependencies (databases, cloud systems, storage) carefully"
@@ -552,12 +734,20 @@
     "longDescription": "LangGraph is built by the LangChain team as a low-level orchestration foundation for agentic systems. It provides primitives to define nodes, edges, and shared state; supports persistent execution (checkpointing), streaming outputs, human-in-the-loop integration, branching, loops, and multi-agent architectures. Unlike purely linear chains, LangGraph enables complex control flows in AI agent workflows and is designed for production reliability, context persistence, and observability.",
     "image": "/langgraph.svg?height=120&width=120",
     "logo": "/langgraph.svg?height=80&width=80",
-    "tags": ["AI Agents", "Orchestration", "Graph", "Stateful", "LangChain", "LLM", "Agentic Workflows"],
+    "tags": [
+      "AI Agents",
+      "Orchestration",
+      "Graph",
+      "Stateful",
+      "LangChain",
+      "LLM",
+      "Agentic Workflows"
+    ],
     "stars": 21600,
     "forks": 3800,
     "watchers": "-",
     "contributors": "-",
-    "license": "MIT",  
+    "license": "MIT",
     "language": "Python / JavaScript (APIs for both)",
     "firstRelease": "-",
     "latestRelease": "-",
@@ -568,7 +758,12 @@
     "trending": true,
     "featured": false,
     "maintainer": "LangChain / community",
-    "usedBy": ["Replit", "Klarna", "Elastic", "Qualtrics"],
+    "usedBy": [
+      "Replit",
+      "Klarna",
+      "Elastic",
+      "Qualtrics"
+    ],
     "features": [
       "Graph of nodes / edges (directed, conditional, loops)",
       "Shared state (typed, persistent) across nodes and graph execution",
@@ -595,7 +790,9 @@
       "Operational overhead for self-hosting before using the Platform: managing infrastructure, persistence, scaling",
       "Some features (like those in LangGraph Platform) may be behind managed / paid offerings"
     ],
-    "alternatives": ["CrewAI"],
+    "alternatives": [
+      "CrewAI"
+    ],
     "installation": "# Install via pip\npip install -U langgraph\n",
     "quickStart": "from langgraph.prebuilt import create_react_agent\n\ndef get_weather(city: str) -> str:\n    return f\"It's always sunny in {city}!\"\n\nagent = create_react_agent(\n    model = \"anthropic:claude-3-7-sonnet-latest\",\n    tools = [get_weather],\n    prompt = \"You are a helpful assistant\"\n)\n\nresult = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"What is the weather in SF?\"}]})\nprint(result)\n  \n# For more advanced usage, build graphs with nodes, edges, and state schemas.",
     "deploymentExample": "# The LangGraph Platform allows deploying agentic workflows in production via three modes: cloud, hybrid, or fully self-hosted.\n# Use the platform registry to version agents, manage updates, scale execution, and integrate observability tooling."
@@ -607,15 +804,23 @@
     "longDescription": "Pipedream is an integration and automation platform built for developers, combining event-driven workflows with the flexibility to insert custom code (JavaScript, Python, Go, Bash) when needed. It offers a library of prebuilt triggers and actions across thousands of applications, a serverless runtime, and built-in support for secrets, authentication, scheduling, and observability. Workflows are defined in projects, versioned (Git sync support), and can respond to various triggers (webhooks, schedules, external events) to orchestrate integrations, processing, and routing of data.",
     "image": "/placeholder.svg?height=120&width=120",
     "logo": "/placeholder.svg?height=80&width=80",
-    "tags": ["Serverless", "Workflows", "Integration", "Automation", "API", "Developer Tooling", "Event-Driven"],
-    "stars": 10800,
-    "forks": 5500,
-    "watchers": "-",
-    "contributors": 223,
-    "license": "Source-available (components) / mixed licensing",  
-    "language": "JavaScript / TypeScript (core), also supports Python, Go, Bash in workflows",  
+    "tags": [
+      "Serverless",
+      "Workflows",
+      "Integration",
+      "Automation",
+      "API",
+      "Developer Tooling",
+      "Event-Driven"
+    ],
+    "stars": 10868,
+    "forks": 5552,
+    "watchers": 10868,
+    "contributors": 221,
+    "license": "Source-available (components) / mixed licensing",
+    "language": "JavaScript / TypeScript (core), also supports Python, Go, Bash in workflows",
     "firstRelease": "≈ 2019-2020",
-    "latestRelease": "actively maintained",  
+    "latestRelease": "actively maintained",
     "website": "https://pipedream.com",
     "github": "https://github.com/PipedreamHQ/pipedream",
     "documentation": "https://pipedream.com/docs",
@@ -623,7 +828,10 @@
     "trending": true,
     "featured": false,
     "maintainer": "PipedreamHQ / community",
-    "usedBy": ["Startups and developers globally", "Enterprises via internal automation"],
+    "usedBy": [
+      "Startups and developers globally",
+      "Enterprises via internal automation"
+    ],
     "features": [
       "Prebuilt triggers and actions across 2,800+ apps/integrations",
       "Support for writing custom logic in JavaScript, Python, Go, or Bash within workflows",
@@ -651,103 +859,127 @@
       "Debugging cross-workflow dependencies or very large orchestrations can be tougher",
       "Some integrations or features may be gated behind paid plans or premium tiers"
     ],
-    "alternatives": ["Zapier (for simple automations)", "Make (Integromat)", "n8n", "Prefect (for data workflows)", "Temporal (for durable orchestration)"],
+    "alternatives": [
+      "Zapier (for simple automations)",
+      "Make (Integromat)",
+      "n8n",
+      "Prefect (for data workflows)",
+      "Temporal (for durable orchestration)"
+    ],
     "installation": "# No installation required for Pipedream service\n# You sign up on platform and build workflows online or via CLI / SDK\n",
     "quickStart": "1. Create a Project in Pipedream.\n2. Add a new Workflow.\n3. Add a trigger (e.g. HTTP / Webhook). Pipedream will generate a unique URL to receive events.\n4. Add a custom code step (e.g. in Node.js) to process the incoming event.\n5. Add output steps (e.g. sending data to Google Sheets, HTTP endpoint) via prebuilt actions.\n6. Deploy the workflow. It will run whenever the trigger fires.",
     "deploymentExample": "# Use Pipedream's managed infrastructure; workflows run in Pipedream's serverless environment.\n# For team / production use, enable Git sync, environment control, monitoring, alerts, and scaling.\n# Use secrets / environment variables to manage credentials.\n# Use retries, error handling, and step timeouts to make your workflows resilient.\n# Monitor usage to optimize plan and cost."
   },
-"gitlabci": {
-  "name": "GitLabCI",
-  "slug": "gitlabci",
-  "description": "GitLab's integrated CI/CD platform for building, testing, and deploying code with YAML pipelines and runners.",
-  "longDescription": "GitLab CI/CD is built into GitLab and enables teams to define pipelines in code via .gitlab-ci.yml, run jobs on GitLab Runners (shared or self-hosted), and automate builds, tests, security scans, and deployments. It integrates tightly with Merge Requests, environments, and releases, supporting multi-stage pipelines, caching, artifacts, and advanced deployment strategies.",
-  "image": "/gitlab.svg?height=120&width=120",
-  "logo": "/gitlab.svg?height=80&width=80",
-  "tags": ["CI/CD", "DevOps", "Pipelines", "YAML", "Runners", "Kubernetes", "Security Scans"],
-  "stars": "-",
-  "forks": "-",
-  "watchers": "-",
-  "contributors": "-",
-  "license": "Proprietary + open-source components",
-  "language": "YAML pipelines (GitLab platform: Ruby/Go)",
-  "firstRelease": "-",
-  "latestRelease": "-",
-  "website": "https://about.gitlab.com",
-  "github": "",
-  "documentation": "https://docs.gitlab.com/ee/ci/",
-  "category": "ci-cd",
-  "trending": false,
-  "featured": false,
-  "maintainer": "GitLab Inc.",
-  "usedBy": [],
-  "features": [
-    "Pipelines as code via .gitlab-ci.yml",
-    "GitLab Runners (shared/self-hosted)",
-    "Caching, artifacts, and environments",
-    "Merge Request integration and approvals",
-    "Auto DevOps and templates",
-    "Security testing (SAST/DAST/Dependency Scanning)",
-    "Kubernetes and cloud deployment support"
-  ],
-  "pros": [
-    "Deep integration with GitLab repos and MRs",
-    "Scales with self-hosted runners",
-    "Rich ecosystem of templates and examples",
-    "Strong security scanning integrations"
-  ],
-  "cons": [
-    "Best experience requires GitLab ecosystem",
-    "Complex enterprise configs may need admin effort"
-  ],
-  "alternatives": ["Jenkins"],
-  "installation": "# Self-hosted runner example\n# 1) Install GitLab Runner (on Linux/macOS/Windows)\n# 2) Register it with your GitLab instance\n# 3) Configure executor (shell, Docker, Kubernetes)\n# 4) Add .gitlab-ci.yml to your repo to define jobs/stages",
-  "quickStart": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  script:\n    - echo \"Building...\"\n\ntest:\n  stage: test\n  script:\n    - echo \"Running tests...\""
-},
-"jenkins": {
-  "name": "Jenkins",
-  "slug": "jenkins",
-  "description": "Open-source automation server for CI/CD with pipelines (declarative/scripted) and extensive plugins.",
-  "longDescription": "Jenkins is a widely-used, open-source automation server that enables teams to build, test, and deploy software through pipelines and jobs. It supports declarative and scripted pipelines (Jenkinsfile), integrates with a broad ecosystem via plugins, and can run agents across diverse environments. Jenkins is highly extensible and suitable for on-prem or cloud setups.",
-  "image": "/jenkins.svg?height=120&width=120",
-  "logo": "/jenkins.svg?height=80&width=80",
-  "tags": ["CI/CD", "Pipelines", "Automation", "Plugins", "DevOps"],
-  "stars": "-",
-  "forks": "-",
-  "watchers": "-",
-  "contributors": "-",
-  "license": "MIT-like (Jenkins project)",
-  "language": "Pipelines (Groovy DSL); server written in Java",
-  "firstRelease": "-",
-  "latestRelease": "-",
-  "website": "https://www.jenkins.io",
-  "github": "https://github.com/jenkinsci/jenkins",
-  "documentation": "https://www.jenkins.io/doc/",
-  "category": "ci-cd",
-  "trending": false,
-  "featured": false,
-  "maintainer": "Jenkins project / community",
-  "usedBy": [],
-  "features": [
-    "Declarative & Scripted Pipelines (Jenkinsfile)",
-    "Large plugin ecosystem",
-    "Distributed builds with agents",
-    "Credentials management and secrets",
-    "Extensive integrations (SCM, artifact repos, clouds)",
-    "Parameterized builds, input steps, and approvals"
-  ],
-  "pros": [
-    "Highly extensible via plugins",
-    "Mature and widely adopted community",
-    "Flexible deployment (on-prem, VM, container, Kubernetes)",
-    "Rich pipeline capabilities (multi-stage, parallel)"
-  ],
-  "cons": [
-    "Managing plugins and upgrades can be complex",
-    "Operational overhead compared to managed CI services",
-    "UI/UX less modern versus newer hosted offerings"
-  ],
-  "alternatives": ["GitLabCI"],
-  "installation": "# Docker example\n# Start Jenkins LTS\ndocker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts\n# Then access http://localhost:8080 and follow setup wizard\n",
-  "quickStart": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps { echo 'Building...' }\n    }\n    stage('Test') {\n      steps { echo 'Testing...' }\n    }\n    stage('Deploy') {\n      steps { echo 'Deploying...' }\n    }\n  }\n}"
-}
+  "gitlabci": {
+    "name": "GitLabCI",
+    "slug": "gitlabci",
+    "description": "GitLab's integrated CI/CD platform for building, testing, and deploying code with YAML pipelines and runners.",
+    "longDescription": "GitLab CI/CD is built into GitLab and enables teams to define pipelines in code via .gitlab-ci.yml, run jobs on GitLab Runners (shared or self-hosted), and automate builds, tests, security scans, and deployments. It integrates tightly with Merge Requests, environments, and releases, supporting multi-stage pipelines, caching, artifacts, and advanced deployment strategies.",
+    "image": "/gitlab.svg?height=120&width=120",
+    "logo": "/gitlab.svg?height=80&width=80",
+    "tags": [
+      "CI/CD",
+      "DevOps",
+      "Pipelines",
+      "YAML",
+      "Runners",
+      "Kubernetes",
+      "Security Scans"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary + open-source components",
+    "language": "YAML pipelines (GitLab platform: Ruby/Go)",
+    "firstRelease": "-",
+    "latestRelease": "-",
+    "website": "https://about.gitlab.com",
+    "github": "",
+    "documentation": "https://docs.gitlab.com/ee/ci/",
+    "category": "ci-cd",
+    "trending": false,
+    "featured": false,
+    "maintainer": "GitLab Inc.",
+    "usedBy": [],
+    "features": [
+      "Pipelines as code via .gitlab-ci.yml",
+      "GitLab Runners (shared/self-hosted)",
+      "Caching, artifacts, and environments",
+      "Merge Request integration and approvals",
+      "Auto DevOps and templates",
+      "Security testing (SAST/DAST/Dependency Scanning)",
+      "Kubernetes and cloud deployment support"
+    ],
+    "pros": [
+      "Deep integration with GitLab repos and MRs",
+      "Scales with self-hosted runners",
+      "Rich ecosystem of templates and examples",
+      "Strong security scanning integrations"
+    ],
+    "cons": [
+      "Best experience requires GitLab ecosystem",
+      "Complex enterprise configs may need admin effort"
+    ],
+    "alternatives": [
+      "Jenkins"
+    ],
+    "installation": "# Self-hosted runner example\n# 1) Install GitLab Runner (on Linux/macOS/Windows)\n# 2) Register it with your GitLab instance\n# 3) Configure executor (shell, Docker, Kubernetes)\n# 4) Add .gitlab-ci.yml to your repo to define jobs/stages",
+    "quickStart": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  script:\n    - echo \"Building...\"\n\ntest:\n  stage: test\n  script:\n    - echo \"Running tests...\""
+  },
+  "jenkins": {
+    "name": "Jenkins",
+    "slug": "jenkins",
+    "description": "Open-source automation server for CI/CD with pipelines (declarative/scripted) and extensive plugins.",
+    "longDescription": "Jenkins is a widely-used, open-source automation server that enables teams to build, test, and deploy software through pipelines and jobs. It supports declarative and scripted pipelines (Jenkinsfile), integrates with a broad ecosystem via plugins, and can run agents across diverse environments. Jenkins is highly extensible and suitable for on-prem or cloud setups.",
+    "image": "/jenkins.svg?height=120&width=120",
+    "logo": "/jenkins.svg?height=80&width=80",
+    "tags": [
+      "CI/CD",
+      "Pipelines",
+      "Automation",
+      "Plugins",
+      "DevOps"
+    ],
+    "stars": 24745,
+    "forks": 9229,
+    "watchers": 24745,
+    "contributors": 1162,
+    "license": "MIT-like (Jenkins project)",
+    "language": "Pipelines (Groovy DSL); server written in Java",
+    "firstRelease": "-",
+    "latestRelease": "-",
+    "website": "https://www.jenkins.io",
+    "github": "https://github.com/jenkinsci/jenkins",
+    "documentation": "https://www.jenkins.io/doc/",
+    "category": "ci-cd",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Jenkins project / community",
+    "usedBy": [],
+    "features": [
+      "Declarative & Scripted Pipelines (Jenkinsfile)",
+      "Large plugin ecosystem",
+      "Distributed builds with agents",
+      "Credentials management and secrets",
+      "Extensive integrations (SCM, artifact repos, clouds)",
+      "Parameterized builds, input steps, and approvals"
+    ],
+    "pros": [
+      "Highly extensible via plugins",
+      "Mature and widely adopted community",
+      "Flexible deployment (on-prem, VM, container, Kubernetes)",
+      "Rich pipeline capabilities (multi-stage, parallel)"
+    ],
+    "cons": [
+      "Managing plugins and upgrades can be complex",
+      "Operational overhead compared to managed CI services",
+      "UI/UX less modern versus newer hosted offerings"
+    ],
+    "alternatives": [
+      "GitLabCI"
+    ],
+    "installation": "# Docker example\n# Start Jenkins LTS\ndocker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts\n# Then access http://localhost:8080 and follow setup wizard\n",
+    "quickStart": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps { echo 'Building...' }\n    }\n    stage('Test') {\n      steps { echo 'Testing...' }\n    }\n    stage('Deploy') {\n      steps { echo 'Deploying...' }\n    }\n  }\n}"
+  }
 }
