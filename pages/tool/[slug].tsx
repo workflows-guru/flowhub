@@ -39,6 +39,7 @@ const getToolData = (slug: string) => {
   return tool
 }
 
+
 export default function ToolDetail() {
   const router = useRouter()
   const { slug } = router.query
@@ -59,6 +60,9 @@ export default function ToolDetail() {
       </div>
     )
   }
+
+  const isValidUrl = (url?: string) => typeof url === "string" && /^https?:\/\//i.test(url)
+  const hasGithub = isValidUrl(tool.github)
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text)
@@ -166,15 +170,19 @@ export default function ToolDetail() {
                       <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
                         <ExternalLink className="h-4 w-4 mr-2" />
                         <Link target="_blank" href={tool.website}>
-                        Visit Website
+                          Visit Website
                         </Link>
                       </Button>
-                      <Button variant="outline" className="rounded-full px-6 bg-transparent">
-                        <Github className="h-4 w-4 mr-2" />
-                        <Link target="_blank" href={tool.github}>
-                        View on GitHub
-                        </Link>
-                      </Button>
+
+                      {hasGithub && (
+                        <Button variant="outline" className="rounded-full px-6 bg-transparent">
+                          <Github className="h-4 w-4 mr-2" />
+                          <Link target="_blank" href={tool.github!}>
+                            View on GitHub
+                          </Link>
+                        </Button>
+                      )}
+
                       <Button
                         variant="outline"
                         className={`rounded-full px-6 ${isBookmarked ? "bg-red-50 border-red-200 text-red-600" : ""}`}
@@ -367,13 +375,19 @@ export default function ToolDetail() {
                           <ExternalLink className="h-4 w-4 text-gray-500" />
                           <span>Official Website</span>
                         </Link>
-                        <Link
-                          href={tool.github}
-                          className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                        >
-                          <Github className="h-4 w-4 text-gray-500" />
-                          <span>GitHub Repository</span>
-                        </Link>
+
+
+                        {hasGithub && (
+                          <Link
+                            href={tool.github!}
+                            className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
+                          >
+                            <Github className="h-4 w-4 text-gray-500" />
+                            <span>GitHub Repository</span>
+                          </Link>
+                        )}
+
+
                         <Link
                           href={tool.documentation}
                           className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"

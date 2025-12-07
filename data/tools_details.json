@@ -550,8 +550,8 @@
     "slug": "langgraph",
     "description": "LangGraph is a stateful, graph-based orchestration framework for building, managing, and deploying long-running agentic LLM applications and workflows.",
     "longDescription": "LangGraph is built by the LangChain team as a low-level orchestration foundation for agentic systems. It provides primitives to define nodes, edges, and shared state; supports persistent execution (checkpointing), streaming outputs, human-in-the-loop integration, branching, loops, and multi-agent architectures. Unlike purely linear chains, LangGraph enables complex control flows in AI agent workflows and is designed for production reliability, context persistence, and observability.",
-    "image": "/placeholder.svg?height=120&width=120",
-    "logo": "/placeholder.svg?height=80&width=80",
+    "image": "/Langgraph.svg?height=120&width=120",
+    "logo": "/Langgraph.svg?height=80&width=80",
     "tags": ["AI Agents", "Orchestration", "Graph", "Stateful", "LangChain", "LLM", "Agentic Workflows"],
     "stars": 21600,
     "forks": 3800,
@@ -655,5 +655,99 @@
     "installation": "# No installation required for Pipedream service\n# You sign up on platform and build workflows online or via CLI / SDK\n",
     "quickStart": "1. Create a Project in Pipedream.\n2. Add a new Workflow.\n3. Add a trigger (e.g. HTTP / Webhook). Pipedream will generate a unique URL to receive events.\n4. Add a custom code step (e.g. in Node.js) to process the incoming event.\n5. Add output steps (e.g. sending data to Google Sheets, HTTP endpoint) via prebuilt actions.\n6. Deploy the workflow. It will run whenever the trigger fires.",
     "deploymentExample": "# Use Pipedream's managed infrastructure; workflows run in Pipedream's serverless environment.\n# For team / production use, enable Git sync, environment control, monitoring, alerts, and scaling.\n# Use secrets / environment variables to manage credentials.\n# Use retries, error handling, and step timeouts to make your workflows resilient.\n# Monitor usage to optimize plan and cost."
-  }
+  },
+"gitlabci": {
+  "name": "GitLabCI",
+  "slug": "gitlabci",
+  "description": "GitLab's integrated CI/CD platform for building, testing, and deploying code with YAML pipelines and runners.",
+  "longDescription": "GitLab CI/CD is built into GitLab and enables teams to define pipelines in code via .gitlab-ci.yml, run jobs on GitLab Runners (shared or self-hosted), and automate builds, tests, security scans, and deployments. It integrates tightly with Merge Requests, environments, and releases, supporting multi-stage pipelines, caching, artifacts, and advanced deployment strategies.",
+  "image": "/gitlab.svg?height=120&width=120",
+  "logo": "/gitlab.svg?height=80&width=80",
+  "tags": ["CI/CD", "DevOps", "Pipelines", "YAML", "Runners", "Kubernetes", "Security Scans"],
+  "stars": "-",
+  "forks": "-",
+  "watchers": "-",
+  "contributors": "-",
+  "license": "Proprietary + open-source components",
+  "language": "YAML pipelines (GitLab platform: Ruby/Go)",
+  "firstRelease": "-",
+  "latestRelease": "-",
+  "website": "https://about.gitlab.com",
+  "github": "",
+  "documentation": "https://docs.gitlab.com/ee/ci/",
+  "category": "ci-cd",
+  "trending": false,
+  "featured": false,
+  "maintainer": "GitLab Inc.",
+  "usedBy": [],
+  "features": [
+    "Pipelines as code via .gitlab-ci.yml",
+    "GitLab Runners (shared/self-hosted)",
+    "Caching, artifacts, and environments",
+    "Merge Request integration and approvals",
+    "Auto DevOps and templates",
+    "Security testing (SAST/DAST/Dependency Scanning)",
+    "Kubernetes and cloud deployment support"
+  ],
+  "pros": [
+    "Deep integration with GitLab repos and MRs",
+    "Scales with self-hosted runners",
+    "Rich ecosystem of templates and examples",
+    "Strong security scanning integrations"
+  ],
+  "cons": [
+    "Best experience requires GitLab ecosystem",
+    "Complex enterprise configs may need admin effort"
+  ],
+  "alternatives": ["Jenkins"],
+  "installation": "# Self-hosted runner example\n# 1) Install GitLab Runner (on Linux/macOS/Windows)\n# 2) Register it with your GitLab instance\n# 3) Configure executor (shell, Docker, Kubernetes)\n# 4) Add .gitlab-ci.yml to your repo to define jobs/stages",
+  "quickStart": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  script:\n    - echo \"Building...\"\n\ntest:\n  stage: test\n  script:\n    - echo \"Running tests...\""
+},
+"jenkins": {
+  "name": "Jenkins",
+  "slug": "jenkins",
+  "description": "Open-source automation server for CI/CD with pipelines (declarative/scripted) and extensive plugins.",
+  "longDescription": "Jenkins is a widely-used, open-source automation server that enables teams to build, test, and deploy software through pipelines and jobs. It supports declarative and scripted pipelines (Jenkinsfile), integrates with a broad ecosystem via plugins, and can run agents across diverse environments. Jenkins is highly extensible and suitable for on-prem or cloud setups.",
+  "image": "/jenkins.svg?height=120&width=120",
+  "logo": "/jenkins.svg?height=80&width=80",
+  "tags": ["CI/CD", "Pipelines", "Automation", "Plugins", "DevOps"],
+  "stars": "-",
+  "forks": "-",
+  "watchers": "-",
+  "contributors": "-",
+  "license": "MIT-like (Jenkins project)",
+  "language": "Pipelines (Groovy DSL); server written in Java",
+  "firstRelease": "-",
+  "latestRelease": "-",
+  "website": "https://www.jenkins.io",
+  "github": "https://github.com/jenkinsci/jenkins",
+  "documentation": "https://www.jenkins.io/doc/",
+  "category": "ci-cd",
+  "trending": false,
+  "featured": false,
+  "maintainer": "Jenkins project / community",
+  "usedBy": [],
+  "features": [
+    "Declarative & Scripted Pipelines (Jenkinsfile)",
+    "Large plugin ecosystem",
+    "Distributed builds with agents",
+    "Credentials management and secrets",
+    "Extensive integrations (SCM, artifact repos, clouds)",
+    "Parameterized builds, input steps, and approvals"
+  ],
+  "pros": [
+    "Highly extensible via plugins",
+    "Mature and widely adopted community",
+    "Flexible deployment (on-prem, VM, container, Kubernetes)",
+    "Rich pipeline capabilities (multi-stage, parallel)"
+  ],
+  "cons": [
+    "Managing plugins and upgrades can be complex",
+    "Operational overhead compared to managed CI services",
+    "UI/UX less modern versus newer hosted offerings"
+  ],
+  "alternatives": ["GitLabCI"],
+  "installation": "# Docker example\n# Start Jenkins LTS\ndocker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts\n# Then access http://localhost:8080 and follow setup wizard\n",
+  "quickStart": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps { echo 'Building...' }\n    }\n    stage('Test') {\n      steps { echo 'Testing...' }\n    }\n    stage('Deploy') {\n      steps { echo 'Deploying...' }\n    }\n  }\n}"
+}
 }
