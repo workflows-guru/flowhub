@@ -24,7 +24,7 @@
       "Cloud",
       "Data Pipeline"
     ],
-    "stars": 21029,
+    "stars": 21059,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": false,
@@ -39,7 +39,7 @@
       "Data Pipeline",
       "ML"
     ],
-    "stars": 14551,
+    "stars": 14570,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -54,7 +54,7 @@
       "Container",
       "Cloud Native"
     ],
-    "stars": 16238,
+    "stars": 16243,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -69,7 +69,7 @@
       "Go",
       "Java"
     ],
-    "stars": 16955,
+    "stars": 17019,
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -84,7 +84,7 @@
       "Low-Code",
       "Automation"
     ],
-    "stars": 161131,
+    "stars": 161818,
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
@@ -114,7 +114,7 @@
       "ML",
       "Data Processing"
     ],
-    "stars": 6626,
+    "stars": 6627,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -129,7 +129,7 @@
       "Multi-Agent",
       "Python"
     ],
-    "stars": 41124,
+    "stars": 41226,
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -145,7 +145,7 @@
       "Orchestration",
       "Event Driven"
     ],
-    "stars": 25444,
+    "stars": 26011,
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -179,7 +179,7 @@
       "Automation",
       "API"
     ],
-    "stars": 10868,
+    "stars": 10875,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -212,7 +212,7 @@
       "Automation",
       "Plugins"
     ],
-    "stars": 24745,
+    "stars": 24762,
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
