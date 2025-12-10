@@ -981,5 +981,56 @@
     ],
     "installation": "# Docker example\n# Start Jenkins LTS\ndocker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts\n# Then access http://localhost:8080 and follow setup wizard\n",
     "quickStart": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps { echo 'Building...' }\n    }\n    stage('Test') {\n      steps { echo 'Testing...' }\n    }\n    stage('Deploy') {\n      steps { echo 'Deploying...' }\n    }\n  }\n}"
+  },
+  "workato": {
+    "name": "Workato",
+    "slug": "workato",
+    "description": "Workato is an enterprise iPaaS for low-code automation and integrations across SaaS apps, databases, and APIs.",
+    "longDescription": "Workato enables teams to build secure, scalable automations and integrations using a low-code approach. It supports event-driven workflows, rich connectors, custom API steps, governance, and enterprise features across apps and data systems.",
+    "image": "/workato.svg?height=120&width=120",
+    "logo": "/workato.svg?height=80&width=80",
+    "tags": [
+      "Low Code",
+      "Automation",
+      "Integration",
+      "iPaaS",
+      "APIs"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "-",
+    "language": "-",
+    "firstRelease": "-",
+    "latestRelease": "-",
+    "website": "https://www.workato.com",
+    "github": "-",
+    "documentation": "https://docs.workato.com",
+    "category": "low-code",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Workato",
+    "usedBy": [],
+    "features": [
+      "Hundreds of prebuilt connectors",
+      "Event-driven and scheduled automations",
+      "Custom API steps and data transformations",
+      "Low-code builder with governance and lifecycle",
+      "On-prem and cloud connectivity options"
+    ],
+    "pros": [
+      "Enterprise-grade governance and security",
+      "Rich catalog of connectors",
+      "Low-code accelerates development"
+    ],
+    "cons": [
+      "Commercial product (licensing required)",
+      "Complex enterprise setups may require admin effort"
+    ],
+    "alternatives": [
+      "Pipedream",
+      "n8n"
+    ]
   }
 }

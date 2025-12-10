@@ -217,5 +217,22 @@
     "trending": false,
     "featured": false,
     "category": "ci-cd"
+  },
+  {
+    "id": 15,
+    "name": "Workato",
+    "description": "Workato is an enterprise iPaaS for workflow automation and integrations across apps, databases, and APIs.",
+    "tags": [
+      "Low-Code",
+      "Automation",
+      "Integration",
+      "iPaaS",
+      "APIs"
+    ],
+    "stars": "-",
+    "image": "/workato.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "low-code"
   }
 ]
