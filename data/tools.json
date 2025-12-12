@@ -24,7 +24,7 @@
       "Cloud",
       "Data Pipeline"
     ],
-    "stars": 21059,
+    "stars": 21073,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": false,
@@ -39,7 +39,7 @@
       "Data Pipeline",
       "ML"
     ],
-    "stars": 14570,
+    "stars": 14582,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -54,7 +54,7 @@
       "Container",
       "Cloud Native"
     ],
-    "stars": 16243,
+    "stars": 16250,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -69,7 +69,7 @@
       "Go",
       "Java"
     ],
-    "stars": 17019,
+    "stars": 17047,
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -84,7 +84,7 @@
       "Low-Code",
       "Automation"
     ],
-    "stars": 161818,
+    "stars": 162204,
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
@@ -114,7 +114,7 @@
       "ML",
       "Data Processing"
     ],
-    "stars": 6627,
+    "stars": 6631,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -129,7 +129,7 @@
       "Multi-Agent",
       "Python"
     ],
-    "stars": 41226,
+    "stars": 41297,
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -145,7 +145,7 @@
       "Orchestration",
       "Event Driven"
     ],
-    "stars": 26011,
+    "stars": 26062,
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -179,7 +179,7 @@
       "Automation",
       "API"
     ],
-    "stars": 10875,
+    "stars": 10882,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -212,7 +212,7 @@
       "Automation",
       "Plugins"
     ],
-    "stars": 24762,
+    "stars": 24767,
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -234,5 +234,20 @@
     "trending": false,
     "featured": false,
     "category": "low-code"
+  },
+  {
+    "id": 16,
+    "name": "Cadence",
+    "description": "Cadence is a fault-tolerant, stateful workflow orchestration service for building scalable microservices and long-running processes.",
+    "tags": [
+      "Microservices",
+      "Go",
+      "Java"
+    ],
+    "stars": 9037,
+    "image": "/cadence.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "microservices"
   }
 ]
