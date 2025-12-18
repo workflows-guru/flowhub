@@ -24,7 +24,7 @@
       "Cloud",
       "Data Pipeline"
     ],
-    "stars": 21073,
+    "stars": 21127,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": false,
@@ -39,7 +39,7 @@
       "Data Pipeline",
       "ML"
     ],
-    "stars": 14582,
+    "stars": 14616,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -54,7 +54,7 @@
       "Container",
       "Cloud Native"
     ],
-    "stars": 16250,
+    "stars": 16294,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -69,7 +69,7 @@
       "Go",
       "Java"
     ],
-    "stars": 17047,
+    "stars": 17148,
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -84,7 +84,7 @@
       "Low-Code",
       "Automation"
     ],
-    "stars": 162204,
+    "stars": 163543,
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
@@ -114,7 +114,7 @@
       "ML",
       "Data Processing"
     ],
-    "stars": 6631,
+    "stars": 6638,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -129,7 +129,7 @@
       "Multi-Agent",
       "Python"
     ],
-    "stars": 41297,
+    "stars": 41527,
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -145,7 +145,7 @@
       "Orchestration",
       "Event Driven"
     ],
-    "stars": 26062,
+    "stars": 26150,
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -179,7 +179,7 @@
       "Automation",
       "API"
     ],
-    "stars": 10882,
+    "stars": 10898,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -212,7 +212,7 @@
       "Automation",
       "Plugins"
     ],
-    "stars": 24767,
+    "stars": 24793,
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -244,10 +244,40 @@
       "Go",
       "Java"
     ],
-    "stars": 9037,
+    "stars": 9046,
     "image": "/cadence.svg?height=80&width=80",
     "trending": false,
     "featured": false,
     "category": "microservices"
+  },
+  {
+    "id": 17,
+    "name": "Elsa-Workflows",
+    "description": "Elsa-Workflows is a workflow engine for .NET applications.",
+    "tags": [
+      "Workflow",
+      "Orchestration",
+      "Workflow Engine",
+      "Workflow Orchestration",
+      "Workflow Management"
+    ],
+    "stars": 9037,
+    "image": "/elsa.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "microservices"
+  },
+  {
+    "id": 18,
+    "name": "Camunda",
+    "description": "Camunda is an open-source workflow and business process management (BPM) platform.",
+    "tags": [
+      "BPM"
+    ],
+    "stars": 3939,
+    "image": "/camunda.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "low-code"
   }
 ]
