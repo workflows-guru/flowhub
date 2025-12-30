@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Search, Menu } from "lucide-react"
+import { Search, Menu, GitCompare } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useSession, signIn, signOut } from "next-auth/react"
@@ -47,6 +47,10 @@ export default function AppHeader({ searchValue, onSearchChange, showSearch = fa
             <Link href="/categories" className="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Categories
             </Link>
+            <Link href="/compare" className="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              <GitCompare className="h-4 w-4 mr-1" />
+              Compare
+            </Link>
             <Link href="/submit" className="flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
               Submit
             </Link>
@@ -68,6 +72,7 @@ export default function AppHeader({ searchValue, onSearchChange, showSearch = fa
               <nav className="mt-6 grid gap-3">
                 <Link href="/" className="text-sm font-medium text-gray-700 hover:text-gray-900">Home</Link>
                 <Link href="/categories" className="text-sm font-medium text-gray-700 hover:text-gray-900">Categories</Link>
+                <Link href="/compare" className="text-sm font-medium text-gray-700 hover:text-gray-900">Compare</Link>
                 <Link href="/submit" className="text-sm font-medium text-gray-700 hover:text-gray-900">Submit</Link>
               </nav>
               <div className="mt-6 border-t pt-4">

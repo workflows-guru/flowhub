@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react"
 import Head from "next/head"
 import Link from "next/link"
-import { Search, Star, ChevronRight, TrendingUp, Clock, ArrowRight } from "lucide-react"
+import { Search, Star, ChevronRight, TrendingUp, Clock, ArrowRight, GitCompare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
@@ -205,6 +205,20 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                         Search
                       </Button>
                     </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-4 mt-6">
+                    <Link href="/compare">
+                      <Button variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 border-gray-200 hover:border-blue-300 transition-all duration-300">
+                        <GitCompare className="h-4 w-4 mr-2" />
+                        Compare Tools
+                      </Button>
+                    </Link>
+                    <Link href="/categories">
+                      <Button variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-pink-50 border-gray-200 hover:border-orange-300 transition-all duration-300">
+                        Browse Categories
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>

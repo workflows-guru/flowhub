@@ -1,6 +1,7 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 import { getAllCategories } from "@/utils/categories"
 import { getToolsDetails } from "@/utils/toolsDetails"
+import tools from "@/data/tools.json"
 
 function xmlEscape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -28,6 +29,7 @@ export async function getServerSideProps(context: any) {
   const staticUrls = [
     { loc: `${baseUrl}/`, priority: "1.0" },
     { loc: `${baseUrl}/categories`, priority: "0.8" },
+    { loc: `${baseUrl}/compare`, priority: "0.8" },
     { loc: `${baseUrl}/submit`, priority: "0.4" },
   ]
 
@@ -39,13 +41,33 @@ export async function getServerSideProps(context: any) {
   }))
 
   // Tools (from detailed slugs)
-  const tools = await getToolsDetails()
-  const toolUrls = tools.map((t) => ({
+  const toolsData = await getToolsDetails()
+  const toolUrls = toolsData.map((t) => ({
     loc: `${baseUrl}/tool/${t.slug}`,
     priority: "0.7",
   }))
 
-  const all = [...staticUrls, ...categoryUrls, ...toolUrls]
+  // Compare pages - generate all possible tool combinations
+  const toolSlugs = tools
+    .filter(tool => tool.allow_compare !== false)
+    .map(tool => tool.name.toLowerCase().replace(/\s+/g, '-'))
+  const compareUrls: Array<{ loc: string; priority: string }> = []
+  
+  // Generate all unique combinations of tools for comparison
+  for (let i = 0; i < toolSlugs.length; i++) {
+    for (let j = i + 1; j < toolSlugs.length; j++) {
+      compareUrls.push({
+        loc: `${baseUrl}/compare/${toolSlugs[i]}-vs-${toolSlugs[j]}`,
+        priority: "0.6"
+      })
+      compareUrls.push({
+        loc: `${baseUrl}/compare/${toolSlugs[j]}-vs-${toolSlugs[i]}`,
+        priority: "0.6"
+      })
+    }
+  }
+
+  const all = [...staticUrls, ...categoryUrls, ...toolUrls, ...compareUrls]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

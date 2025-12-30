@@ -13,7 +13,8 @@
     "logo": "/apache-airflow.svg?height=80&width=80",
     "trending": false,
     "featured": true,
-    "category": "data-pipelines"
+    "category": "data-pipelines",
+    "allow_compare": true
   },
   {
     "id": 2,
@@ -28,7 +29,8 @@
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": false,
-    "category": "data-pipelines"
+    "category": "data-pipelines",
+    "allow_compare": true
   },
   {
     "id": 3,
@@ -43,7 +45,8 @@
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "data-pipelines"
+    "category": "data-pipelines",
+    "allow_compare": true
   },
   {
     "id": 4,
@@ -58,7 +61,8 @@
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "kubernetes"
+    "category": "kubernetes",
+    "allow_compare": true
   },
   {
     "id": 5,
@@ -73,7 +77,8 @@
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "microservices"
+    "category": "microservices",
+    "allow_compare": true
   },
   {
     "id": 6,
@@ -88,7 +93,8 @@
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
-    "category": "low-code"
+    "category": "low-code",
+    "allow_compare": true
   },
   {
     "id": 7,
@@ -103,7 +109,8 @@
     "image": "/luigi.png?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "batch-processing"
+    "category": "batch-processing",
+    "allow_compare": true
   },
   {
     "id": 8,
@@ -118,7 +125,8 @@
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "machine-learning"
+    "category": "machine-learning",
+    "allow_compare": true
   },
   {
     "id": 9,
@@ -133,7 +141,8 @@
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "Automation"
+    "category": "Automation",
+    "allow_compare": true
   },
   {
     "id": 10,
@@ -149,7 +158,8 @@
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "data-pipelines"
+    "category": "data-pipelines",
+    "allow_compare": true
   },
   {
     "id": 11,
@@ -166,7 +176,8 @@
     "image": "/langgraph.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "low-code"
+    "category": "low-code",
+    "allow_compare": true
   },
   {
     "id": 12,
@@ -183,7 +194,8 @@
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "low-code"
+    "category": "low-code",
+    "allow_compare": true
   },
   {
     "id": 13,
@@ -199,7 +211,8 @@
     "image": "/gitlab.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "ci-cd"
+    "category": "ci-cd",
+    "allow_compare": false
   },
   {
     "id": 14,
@@ -216,7 +229,8 @@
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "ci-cd"
+    "category": "ci-cd",
+    "allow_compare": false
   },
   {
     "id": 15,
@@ -233,7 +247,8 @@
     "image": "/workato.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "low-code"
+    "category": "low-code",
+    "allow_compare": true
   },
   {
     "id": 16,
@@ -248,7 +263,8 @@
     "image": "/cadence.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "microservices"
+    "category": "microservices",
+    "allow_compare": true
   },
   {
     "id": 17,
@@ -265,7 +281,8 @@
     "image": "/elsa.png?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "microservices"
+    "category": "microservices",
+    "allow_compare": true
   },
   {
     "id": 18,
@@ -278,6 +295,7 @@
     "image": "/camunda.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "low-code"
+    "category": "low-code",
+    "allow_compare": true
   }
 ]
