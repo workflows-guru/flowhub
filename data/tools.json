@@ -25,7 +25,7 @@
       "Cloud",
       "Data Pipeline"
     ],
-    "stars": 21165,
+    "stars": 21550,
     "image": "/prefect.svg?height=80&width=80",
     "trending": true,
     "featured": false,
@@ -41,7 +41,7 @@
       "Data Pipeline",
       "ML"
     ],
-    "stars": 14642,
+    "stars": 14902,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -57,7 +57,7 @@
       "Container",
       "Cloud Native"
     ],
-    "stars": 16311,
+    "stars": 16433,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -73,7 +73,7 @@
       "Go",
       "Java"
     ],
-    "stars": 17248,
+    "stars": 18154,
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -89,7 +89,7 @@
       "Low-Code",
       "Automation"
     ],
-    "stars": 164688,
+    "stars": 173202,
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
@@ -121,7 +121,7 @@
       "ML",
       "Data Processing"
     ],
-    "stars": 6645,
+    "stars": 6710,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -137,7 +137,7 @@
       "Multi-Agent",
       "Python"
     ],
-    "stars": 41754,
+    "stars": 43676,
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -154,7 +154,7 @@
       "Orchestration",
       "Event Driven"
     ],
-    "stars": 26153,
+    "stars": 26315,
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -190,7 +190,7 @@
       "Automation",
       "API"
     ],
-    "stars": 10911,
+    "stars": 11062,
     "image": "/placeholder.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -225,7 +225,7 @@
       "Automation",
       "Plugins"
     ],
-    "stars": 24806,
+    "stars": 24997,
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -259,7 +259,7 @@
       "Go",
       "Java"
     ],
-    "stars": 9052,
+    "stars": 9162,
     "image": "/cadence.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -291,7 +291,7 @@
     "tags": [
       "BPM"
     ],
-    "stars": 3943,
+    "stars": 4004,
     "image": "/camunda.svg?height=80&width=80",
     "trending": false,
     "featured": false,
