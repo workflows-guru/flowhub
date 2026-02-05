@@ -220,8 +220,19 @@ export default function ComparePage() {
                       <CardTitle className="text-2xl">
                         {tool1Details?.name || tool1} vs {tool2Details?.name || tool2}
                       </CardTitle>
-                      <CardDescription>
-                        Detailed feature comparison between workflow orchestration tools
+                      <CardDescription className="space-y-2">
+                        <span className="block">
+                          <Link href={`/tool/${tool1}`} className="font-semibold text-blue-600 hover:text-blue-800">
+                            {tool1Details?.name || tool1}
+                          </Link>
+                          {tool1Details?.description ? `: ${tool1Details.description}` : null}
+                        </span>
+                        <span className="block">
+                          <Link href={`/tool/${tool2}`} className="font-semibold text-blue-600 hover:text-blue-800">
+                            {tool2Details?.name || tool2}
+                          </Link>
+                          {tool2Details?.description ? `: ${tool2Details.description}` : null}
+                        </span>
                       </CardDescription>
                     </div>
                     <Button 

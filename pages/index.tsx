@@ -344,17 +344,16 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
             <div className="rounded-3xl overflow-hidden border border-gray-100 bg-gradient-to-r from-orange-50 to-pink-50 shadow-lg">
               <div className="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
                 <div className="flex-1">
-                  <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-3 py-1 rounded-full mb-4">
-                    Coming Soon
-                  </Badge>
                   <h2 className="text-3xl font-bold mb-4">Compare Workflow Tools Side by Side</h2>
                   <p className="text-gray-600 mb-6">
                     Not sure which tool is right for your project? Use our comparison feature to evaluate features,
                     performance, and community support.
                   </p>
-                  <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
-                    Start Comparing
-                  </Button>
+                  <Link href="/compare">
+                    <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
+                      Start Comparing
+                    </Button>
+                  </Link>
                 </div>
                 <div className="md:w-1/3 flex justify-center">
                   <div className="relative w-64 h-64">

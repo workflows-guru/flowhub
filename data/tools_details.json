@@ -70,8 +70,8 @@
   "luigi": {
     "name": "Apache Luigi",
     "slug": "luigi",
-    "description": "Apache Airflow is an open-source platform to programmatically author, schedule, and monitor workflows. It allows you to define workflows as code, making them more maintainable, versionable, testable, and collaborative.",
-    "longDescription": "Apache Airflow is a platform created by the community to programmatically author, schedule and monitor workflows. Airflow has a rich user interface which makes it easy to visualize pipelines running in production, monitor progress, and troubleshoot issues when needed. When workflows are defined as code, they become more maintainable, versionable, testable, and collaborative.",
+    "description": "Apache Luigi is an open-source Python framework for building and managing complex data pipelines",
+    "longDescription": "Apache Luigi is an open-source Python framework for building and managing complex data pipelines. It helps you define workflows as a series of tasks with clear dependencies, then takes care of running them in the right order, handling failures, and tracking progress.",
     "image": "/luigi.png?height=120&width=120",
     "logo": "/luigi.png?height=80&width=80",
     "tags": [
