@@ -60,10 +60,6 @@ export async function getServerSideProps(context: any) {
         loc: `${baseUrl}/compare/${toolSlugs[i]}-vs-${toolSlugs[j]}`,
         priority: "0.6"
       })
-      compareUrls.push({
-        loc: `${baseUrl}/compare/${toolSlugs[j]}-vs-${toolSlugs[i]}`,
-        priority: "0.6"
-      })
     }
   }
 
