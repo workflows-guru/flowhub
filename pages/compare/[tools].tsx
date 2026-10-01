@@ -1,12 +1,8 @@
+import { useState } from "react"
 import type { GetStaticPaths, GetStaticProps } from "next"
+import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/router"
-import { ArrowLeft, GitCompare, Check, X, AlertTriangle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
+import { ArrowRight, Check, ChevronRight, Minus, X } from "lucide-react"
 import AppHeader from "@/components/app-header"
 import SiteFooter from "@/components/site-footer"
 import Seo from "@/components/seo"
@@ -23,58 +19,46 @@ interface ComparisonFeature {
   tools: Record<string, string>
 }
 
+type Status = "yes" | "partial" | "no"
 
-
-function getStatusIcon(status: string) {
-  switch (status) {
-    case "yes":
-      return <Check className="h-4 w-4 text-green-600" />
-    case "partial":
-      return <AlertTriangle className="h-4 w-4 text-yellow-600" />
-    case "no":
-      return <X className="h-4 w-4 text-red-600" />
-    case "depends":
-      return <Badge variant="outline" className="text-xs">Depends</Badge>
-    case "optional":
-      return <Badge variant="outline" className="text-xs">Optional</Badge>
-    case "recommended":
-      return <Badge variant="outline" className="text-xs">Recommended</Badge>
-    default:
-      return <span className="text-xs">-</span>
-  }
+const STATUS_STYLES: Record<Status, { label: string; className: string; icon: typeof Check }> = {
+  yes: { label: "Yes", className: "bg-emerald-50 text-emerald-700 ring-emerald-600/20", icon: Check },
+  partial: { label: "Partial", className: "bg-amber-50 text-amber-700 ring-amber-600/20", icon: Minus },
+  no: { label: "No", className: "bg-gray-50 text-gray-500 ring-gray-500/20", icon: X },
 }
 
-function getStatusColor(status: string) {
-  switch (status) {
-    case "yes":
-      return "text-green-600 bg-green-50"
-    case "partial":
-      return "text-yellow-600 bg-yellow-50"
-    case "no":
-      return "text-red-600 bg-red-50"
-    case "depends":
-      return "text-blue-600 bg-blue-50"
-    case "optional":
-      return "text-gray-600 bg-gray-50"
-    case "recommended":
-      return "text-purple-600 bg-purple-50"
-    default:
-      return "text-gray-500 bg-gray-50"
-  }
+// comparison.json stores importance as "✅ Yes", "⚠️ Recommended", "⚠️ Depends", "❌ Optional"
+const IMPORTANCE_STYLES: Record<string, { label: string; className: string }> = {
+  yes: { label: "Mandatory", className: "bg-orange-50 text-orange-700 ring-orange-600/20" },
+  recommended: { label: "Recommended", className: "bg-sky-50 text-sky-700 ring-sky-600/20" },
+  depends: { label: "Depends", className: "bg-gray-50 text-gray-600 ring-gray-500/20" },
+  optional: { label: "Optional", className: "bg-white text-gray-500 ring-gray-300" },
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  yes: "Yes",
-  partial: "Partial",
-  no: "No",
-  depends: "Depends",
-  optional: "Optional",
-  recommended: "Recommended",
+function importanceOf(feature: ComparisonFeature) {
+  const key = feature.mandatory.replace(/[^a-zA-Z]/g, "").toLowerCase()
+  return IMPORTANCE_STYLES[key] ?? IMPORTANCE_STYLES.optional
+}
+
+function statusOf(feature: ComparisonFeature, slug: string): Status {
+  const value = feature.tools[slug]
+  return value === "yes" || value === "partial" ? value : "no"
+}
+
+function StatusPill({ status }: { status: Status }) {
+  const style = STATUS_STYLES[status]
+  const Icon = style.icon
+  return (
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${style.className}`}>
+      <Icon className="h-3.5 w-3.5" />
+      {style.label}
+    </span>
+  )
 }
 
 const comparableTools = tools
-  .filter(tool => tool.allow_compare !== false)
-  .map(tool => ({
+  .filter((tool) => tool.allow_compare !== false)
+  .map((tool) => ({
     id: tool.id,
     name: tool.name,
     slug: toolSlug(tool.name),
@@ -91,31 +75,36 @@ function parseToolsFromUrl(toolsParam: string): [string, string] | null {
   return [parts[0], parts[1]]
 }
 
+type ToolSummary = { name: string; description: string; logo: string | null }
+
 interface ComparePageProps {
   tool1: string
   tool2: string
-  tool1Details: ToolDetails
-  tool2Details: ToolDetails
+  tool1Details: ToolSummary
+  tool2Details: ToolSummary
 }
 
-export default function ComparePage({ tool1: initialTool1, tool2: initialTool2, tool1Details, tool2Details }: ComparePageProps) {
-  const router = useRouter()
-  const tool1 = initialTool1
-  const tool2 = initialTool2
-
-  const getToolComparisonStatus = (feature: ComparisonFeature, toolSlug: string): "yes" | "partial" | "no" | "depends" | "optional" | "recommended" => {
-    const status = feature.tools[toolSlug] || "no"
-    return status as "yes" | "partial" | "no" | "depends" | "optional" | "recommended"
-  }
+export default function ComparePage({ tool1, tool2, tool1Details, tool2Details }: ComparePageProps) {
+  const [onlyDifferences, setOnlyDifferences] = useState(false)
 
   const features = comparisonData.features as ComparisonFeature[]
-  const supported = (slug: string) => features.filter(f => getToolComparisonStatus(f, slug) === "yes").length
-  const mandatory = features.filter(f => f.mandatory?.toLowerCase().includes("yes"))
-  const mandatoryMet = (slug: string) => mandatory.filter(f => getToolComparisonStatus(f, slug) === "yes").length
+  const mandatory = features.filter((f) => importanceOf(f).label === "Mandatory")
+  const summary = [
+    { slug: tool1, details: tool1Details },
+    { slug: tool2, details: tool2Details },
+  ].map(({ slug, details }) => ({
+    slug,
+    details,
+    supported: features.filter((f) => statusOf(f, slug) === "yes").length,
+    partial: features.filter((f) => statusOf(f, slug) === "partial").length,
+    mandatoryMet: mandatory.filter((f) => statusOf(f, slug) === "yes").length,
+  }))
+  const differences = features.filter((f) => statusOf(f, tool1) !== statusOf(f, tool2))
+  const rows = onlyDifferences ? differences : features
 
   const relatedComparisons = comparableTools
-    .filter(t => t.slug !== tool1 && t.slug !== tool2)
-    .flatMap(t => [
+    .filter((t) => t.slug !== tool1 && t.slug !== tool2)
+    .flatMap((t) => [
       { slug: canonicalPair(tool1, t.slug), label: `${tool1Details.name} vs ${t.name}` },
       { slug: canonicalPair(tool2, t.slug), label: `${tool2Details.name} vs ${t.name}` },
     ])
@@ -127,7 +116,7 @@ export default function ComparePage({ tool1: initialTool1, tool2: initialTool2, 
   return (
     <>
       <Seo
-        title={`${pairName} Comparison | FlowHub`}
+        title={pairName.length > 38 ? `${pairName} | FlowHub` : `${pairName} Comparison | FlowHub`}
         description={description}
         path={path}
         type="article"
@@ -142,191 +131,227 @@ export default function ComparePage({ tool1: initialTool1, tool2: initialTool2, 
         }}
       />
 
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gradient-pattern">
         <AppHeader />
-        
-        <div className="container mx-auto px-4 py-8">
-          <div className="mb-8">
-            <Link href="/" className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mb-4">
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to Home
+
+        <main className="container relative z-10 pt-8 pb-4 md:pt-10">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm">
+            <Link href="/" className="text-gray-500 transition-colors hover:text-orange-600">
+              Home
             </Link>
-            
-            <div className="text-center">
-              <div className="flex justify-center mb-4">
-                <div className="p-3 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full">
-                  <GitCompare className="h-8 w-8 text-white" />
-                </div>
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+            <Link href="/compare" className="text-gray-500 transition-colors hover:text-orange-600">
+              Compare
+            </Link>
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+            <span className="font-medium text-gray-900">{pairName}</span>
+          </nav>
+
+          {/* Hero */}
+          <section className="mb-10 rounded-3xl border border-gray-200/80 bg-white p-6 shadow-sm sm:p-8 md:p-10">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="mb-6 flex items-center justify-center gap-4">
+                {[tool1Details, tool2Details].map((details, index) => (
+                  <div key={details.name} className="flex items-center gap-4">
+                    {index === 1 && (
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-orange-500 to-pink-500 text-xs font-bold uppercase text-white shadow-sm">
+                        vs
+                      </span>
+                    )}
+                    <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-white p-2 shadow-sm">
+                      <Image
+                        src={details.logo || "/placeholder.svg"}
+                        alt={`${details.name} logo`}
+                        width={52}
+                        height={52}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-              <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                {pairName}
-              </h1>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              <h1 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">{pairName}</h1>
+              <p className="text-base leading-7 text-gray-600 md:text-lg">
                 A side-by-side comparison of {tool1Details.name} and {tool2Details.name} across {features.length} workflow
-                orchestration capabilities. {tool1Details.name} fully supports {supported(tool1)} of them and{" "}
-                {tool2Details.name} fully supports {supported(tool2)}
+                orchestration capabilities. {tool1Details.name} fully supports {summary[0].supported} of them and{" "}
+                {tool2Details.name} fully supports {summary[1].supported}
                 {mandatory.length > 0 &&
-                  `; of the ${mandatory.length} mandatory features, ${tool1Details.name} covers ${mandatoryMet(tool1)} and ${tool2Details.name} covers ${mandatoryMet(tool2)}`}
+                  `; of the ${mandatory.length} mandatory features, ${tool1Details.name} covers ${summary[0].mandatoryMet} and ${tool2Details.name} covers ${summary[1].mandatoryMet}`}
                 .
               </p>
             </div>
-          </div>
 
-          {(
-            <div className="space-y-6">
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle className="text-2xl">
-                        {tool1Details.name} vs {tool2Details.name}
-                      </CardTitle>
-                      <CardDescription className="mt-3">
-                        <div className="space-y-3 rounded-lg border border-blue-100 bg-blue-50/60 p-4 text-sm text-blue-900 shadow-sm">
-                          <div>
-                            <Link
-                              href={`/tool/${tool1}`}
-                              className="font-semibold text-blue-700 hover:text-blue-900"
-                            >
-                              {tool1Details.name}
-                            </Link>
-                            {tool1Details?.description ? ` — ${tool1Details.description}` : null}
-                          </div>
-                          <div>
-                            <Link
-                              href={`/tool/${tool2}`}
-                              className="font-semibold text-blue-700 hover:text-blue-900"
-                            >
-                              {tool2Details.name}
-                            </Link>
-                            {tool2Details?.description ? ` — ${tool2Details.description}` : null}
-                          </div>
-                        </div>
-                      </CardDescription>
-                    </div>
-                    <Button 
-                      variant="outline" 
-                      onClick={() => router.push("/compare")}
-                    >
-                      Change Tools
-                    </Button>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              {summary.map(({ slug, details, supported, partial, mandatoryMet }) => (
+                <div key={slug} className="rounded-2xl border border-gray-100 bg-gray-50/70 p-5">
+                  <h2 className="text-lg font-semibold text-gray-900">{details.name}</h2>
+                  <p className="mt-1 mb-4 line-clamp-2 text-sm leading-6 text-gray-600">{details.description}</p>
+                  <div className="mb-2 flex items-baseline justify-between text-sm">
+                    <span className="text-gray-600">Features fully supported</span>
+                    <span className="font-semibold text-gray-900">
+                      {supported} / {features.length}
+                    </span>
                   </div>
-                </CardHeader>
-              </Card>
-
-              <div className="bg-white rounded-lg shadow overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full">
-                    <thead className="bg-gray-50 border-b">
-                      <tr>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Functionality
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Why it's needed
-                        </th>
-                        <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          Mandatory<span className="text-blue-600 ml-1">*</span>
-                        </th>
-                        <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          {tool1Details.name}
-                        </th>
-                        <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          {tool2Details.name}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="bg-white divide-y divide-gray-200">
-                      {features.map((feature, index) => {
-                        const tool1Status = getToolComparisonStatus(feature, tool1)
-                        const tool2Status = getToolComparisonStatus(feature, tool2)
-
-                        return (
-                          <tr key={index} className="hover:bg-gray-50">
-                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                              {feature.functionality}
-                            </td>
-                            <td className="px-6 py-4 text-sm text-gray-600">
-                              {feature.whyNeeded}
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-sm">
-                              {feature.mandatory}
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-center">
-                              <div className={`inline-flex items-center justify-center p-2 rounded-full ${getStatusColor(tool1Status)}`}>
-                                {getStatusIcon(tool1Status)}
-                              </div>
-                              <span className="ml-2 text-xs text-gray-600">{STATUS_LABELS[tool1Status] ?? tool1Status}</span>
-                            </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-center">
-                              <div className={`inline-flex items-center justify-center p-2 rounded-full ${getStatusColor(tool2Status)}`}>
-                                {getStatusIcon(tool2Status)}
-                              </div>
-                              <span className="ml-2 text-xs text-gray-600">{STATUS_LABELS[tool2Status] ?? tool2Status}</span>
-                            </td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
+                  <div className="flex h-2 overflow-hidden rounded-full bg-gray-200">
+                    <div className="bg-emerald-500" style={{ width: `${(supported / features.length) * 100}%` }} />
+                    <div className="bg-amber-400" style={{ width: `${(partial / features.length) * 100}%` }} />
+                  </div>
+                  <div className="mt-4 flex items-center justify-between text-sm">
+                    <span className="text-gray-600">
+                      Mandatory features:{" "}
+                      <span className="font-semibold text-gray-900">
+                        {mandatoryMet} / {mandatory.length}
+                      </span>
+                    </span>
+                    <Link href={`/tool/${slug}`} className="inline-flex items-center gap-1 font-medium text-orange-600 hover:text-orange-700">
+                      View profile <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
+          </section>
 
-              <div className="text-center">
-                <Button 
-                  variant="outline" 
-                  onClick={() => router.push("/compare")}
-                  className="mr-4"
-                >
-                  Compare Different Tools
-                </Button>
-                <Link href="/submit">
-                  <Button>
-                    Submit a New Tool
-                  </Button>
-                </Link>
-              </div>
-
-              <div className="text-center mt-8 pt-6 border-t border-gray-200 space-y-4">
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 max-w-2xl mx-auto">
-                  <p className="text-sm text-blue-800">
-                    <span className="font-semibold text-blue-600">*</span> To be considered a full-fledged/complete workflow orchestration tool, the tool must implement features marked as mandatory according to our assessment.
-                  </p>
-                </div>
-                
-                <p className="text-sm text-gray-600">
-                  If you notice any inaccuracies in this comparison or have feedback, please contact us at{" "}
-                  <a 
-                    href="mailto:contact@workflows.guru" 
-                    className="text-blue-600 hover:text-blue-800 font-medium underline"
-                  >
-                    contact@workflows.guru
-                  </a>
+          {/* Feature table */}
+          <section className="mb-12">
+            <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-gray-900">Feature comparison</h2>
+                <p className="mt-1 text-gray-600">
+                  {differences.length} of {features.length} capabilities differ between {tool1Details.name} and {tool2Details.name}.
                 </p>
               </div>
+              <div className="flex flex-wrap items-center gap-4">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={onlyDifferences}
+                    onChange={(e) => setOnlyDifferences(e.target.checked)}
+                    className="h-4 w-4 rounded border-gray-300 accent-orange-500"
+                  />
+                  Show only differences
+                </label>
+                <Link
+                  href="/compare"
+                  className="inline-flex h-9 items-center rounded-full border border-gray-200 bg-white px-4 text-sm font-medium text-gray-700 transition-colors hover:border-orange-300 hover:text-orange-700"
+                >
+                  Change tools
+                </Link>
+              </div>
             </div>
-          )}
 
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Learn more</h2>
-            <p className="text-gray-600 mb-4">
-              Read the full profiles of{" "}
-              <Link href={`/tool/${tool1}`} className="text-blue-600 hover:text-blue-800 underline">{tool1Details.name}</Link> and{" "}
-              <Link href={`/tool/${tool2}`} className="text-blue-600 hover:text-blue-800 underline">{tool2Details.name}</Link>, including
-              pros and cons, installation and alternatives.
-            </p>
-            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Related comparisons</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {relatedComparisons.map((c) => (
-                <li key={c.slug}>
-                  <Link href={`/compare/${c.slug}`} className="text-blue-600 hover:text-blue-800">
-                    {c.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="overflow-hidden rounded-2xl border border-gray-200/80 bg-white shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left">
+                  <thead className="border-b border-gray-200 bg-gray-50/80">
+                    <tr>
+                      <th scope="col" className="px-3 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 sm:px-5">
+                        Capability
+                      </th>
+                      <th scope="col" className="hidden px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-gray-500 md:table-cell">
+                        Importance<span className="ml-0.5 text-orange-500">*</span>
+                      </th>
+                      {[tool1Details, tool2Details].map((details) => (
+                        <th key={details.name} scope="col" className="px-2 py-3.5 text-center sm:w-44 sm:px-5">
+                          <span className="inline-flex flex-col items-center gap-1 text-xs font-semibold text-gray-900 sm:flex-row sm:gap-2 sm:text-sm">
+                            <Image src={details.logo || "/placeholder.svg"} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                            {details.name}
+                          </span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {rows.map((feature) => {
+                      const importance = importanceOf(feature)
+                      const differs = statusOf(feature, tool1) !== statusOf(feature, tool2)
+                      return (
+                        <tr key={feature.id} className={`transition-colors hover:bg-gray-50/80 ${differs ? "bg-orange-50/30" : ""}`}>
+                          <td className="px-3 py-4 sm:px-5">
+                            <div className="text-sm font-medium text-gray-900">{feature.functionality}</div>
+                            <div className="mt-0.5 text-sm text-gray-500">{feature.whyNeeded}</div>
+                            <span className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset md:hidden ${importance.className}`}>
+                              {importance.label}
+                            </span>
+                          </td>
+                          <td className="hidden px-5 py-4 md:table-cell">
+                            <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${importance.className}`}>
+                              {importance.label}
+                            </span>
+                          </td>
+                          <td className="px-2 py-4 text-center sm:px-5">
+                            <StatusPill status={statusOf(feature, tool1)} />
+                          </td>
+                          <td className="px-2 py-4 text-center sm:px-5">
+                            <StatusPill status={statusOf(feature, tool2)} />
+                          </td>
+                        </tr>
+                      )
+                    })}
+                    {rows.length === 0 && (
+                      <tr>
+                        <td colSpan={4} className="px-5 py-10 text-center text-sm text-gray-500">
+                          {tool1Details.name} and {tool2Details.name} match on every capability.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="mt-4 space-y-2 text-sm text-gray-500">
+              <p>
+                <span className="font-semibold text-orange-500">*</span> To be considered a complete workflow orchestration
+                tool, a tool must implement the features marked as mandatory according to our assessment.
+              </p>
+              <p>
+                Spotted an inaccuracy?{" "}
+                <a href="mailto:contact@workflows.guru" className="font-medium text-gray-700 underline underline-offset-2 hover:text-orange-600">
+                  contact@workflows.guru
+                </a>
+              </p>
+            </div>
           </section>
-        </div>
+
+          {/* Related */}
+          <section className="grid gap-8 lg:grid-cols-3">
+            <div className="rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm">
+              <h2 className="mb-2 text-lg font-semibold text-gray-900">Learn more</h2>
+              <p className="mb-4 text-sm leading-6 text-gray-600">
+                Read the full profiles, including pros and cons, installation and alternatives.
+              </p>
+              <div className="space-y-2">
+                {[
+                  { slug: tool1, details: tool1Details },
+                  { slug: tool2, details: tool2Details },
+                ].map(({ slug, details }) => (
+                  <Link
+                    key={slug}
+                    href={`/tool/${slug}`}
+                    className="group flex items-center gap-3 rounded-xl border border-gray-100 px-3 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:border-orange-200 hover:text-orange-700"
+                  >
+                    <Image src={details.logo || "/placeholder.svg"} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+                    {details.name}
+                    <ChevronRight className="ml-auto h-4 w-4 text-gray-300 group-hover:text-orange-500" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="lg:col-span-2">
+              <h2 className="mb-4 text-lg font-semibold text-gray-900">Related comparisons</h2>
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 xl:grid-cols-3">
+                {relatedComparisons.map((c) => (
+                  <li key={c.slug} className="truncate">
+                    <Link href={`/compare/${c.slug}`} className="text-gray-600 transition-colors hover:text-orange-600">
+                      {c.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        </main>
         <SiteFooter />
       </div>
     </>
@@ -349,7 +374,7 @@ export const getStaticProps: GetStaticProps<ComparePageProps> = async ({ params 
   if (!parsed) return { notFound: true }
 
   const [a, b] = parsed
-  const valid = new Set(comparableTools.map(t => t.slug))
+  const valid = new Set(comparableTools.map((t) => t.slug))
   const allTools = getToolData() as Record<string, ToolDetails>
   if (a === b || !valid.has(a) || !valid.has(b) || !allTools[a] || !allTools[b]) return { notFound: true }
 
@@ -359,5 +384,6 @@ export const getStaticProps: GetStaticProps<ComparePageProps> = async ({ params 
   }
 
   const [tool1, tool2] = canonical.split("-vs-")
-  return { props: { tool1, tool2, tool1Details: allTools[tool1], tool2Details: allTools[tool2] } }
+  const summarize = (t: ToolDetails): ToolSummary => ({ name: t.name, description: t.description, logo: t.logo ?? null })
+  return { props: { tool1, tool2, tool1Details: summarize(allTools[tool1]), tool2Details: summarize(allTools[tool2]) } }
 }

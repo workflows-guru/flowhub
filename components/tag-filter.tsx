@@ -24,6 +24,9 @@ const tags = [
   { value: "Low-Code", label: "Low-Code" },
   { value: "Batch Processing", label: "Batch Processing" },
   { value: "Automation", label: "Automation" },
+  { value: "CI/CD", label: "CI/CD" },
+  { value: "Serverless", label: "Serverless" },
+  { value: "AI Agents", label: "AI Agents" },
 ]
 
 interface TagFilterProps {

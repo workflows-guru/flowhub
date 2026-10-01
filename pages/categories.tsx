@@ -1,31 +1,21 @@
-import { useState } from "react"
 import Link from "next/link"
-import { Search, ChevronRight, TrendingUp, Users, Star, ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
+import Image from "next/image"
+import { ChevronRight } from "lucide-react"
 import { getAllCategories, type DetailedCategory } from "@/utils/categories"
+import { getTools } from "@/utils/tools"
+import { toolSlug } from "@/lib/site"
 import AppHeader from "@/components/app-header"
 import Seo from "@/components/seo"
 import SiteFooter from "@/components/site-footer"
 
-export default function Categories({ categories }: { categories: DetailedCategory[] }) {
-  const [searchTerm, setSearchTerm] = useState("")
-  const [selectedFilter, setSelectedFilter] = useState("all")
+type CategoryWithTools = DetailedCategory & {
+  topTools: Array<{ name: string; slug: string; image: string }>
+}
 
-  const filteredCategories = categories.filter((category) => {
-    const matchesSearch =
-      category.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      category.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      category.tags.some((tag) => tag.toLowerCase().includes(searchTerm.toLowerCase()))
-
-    const matchesFilter =
-      selectedFilter === "all" ||
-      (selectedFilter === "trending" && category.trending) ||
-      (selectedFilter === "popular" && category.count > 80)
-
-    return matchesSearch && matchesFilter
-  })
+export default function Categories({ categories }: { categories: CategoryWithTools[] }) {
+  const active = categories.filter((c) => c.count > 0)
+  const upcoming = categories.filter((c) => c.count === 0)
+  const totalTools = active.reduce((sum, c) => sum + c.count, 0)
 
   return (
     <>
@@ -36,118 +26,59 @@ export default function Categories({ categories }: { categories: DetailedCategor
       />
 
       <div className="min-h-screen bg-gradient-pattern">
-        {/* Decorative elements */}
-        <div className="fixed -top-24 -right-24 w-96 h-96 bg-gradient-to-br from-purple-200 to-pink-200 rounded-full blur-3xl opacity-30 z-0"></div>
-        <div className="fixed top-1/3 -left-24 w-72 h-72 bg-gradient-to-tr from-blue-200 to-teal-200 rounded-full blur-3xl opacity-20 z-0"></div>
-
         <AppHeader />
 
-        <main className="container py-10 relative z-10">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 mb-8">
-            <Link href="/" className="text-gray-500 hover:text-orange-600 transition-colors">
+        <main className="container relative z-10 pt-8 pb-4 md:pt-10">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-sm">
+            <Link href="/" className="text-gray-500 transition-colors hover:text-orange-600">
               Home
             </Link>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
-            <span className="text-gray-900 font-medium">Categories</span>
-          </div>
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+            <span className="font-medium text-gray-900">Categories</span>
+          </nav>
 
-          {/* Header Section */}
-          <section className="mb-12">
-            <div className="flex items-center gap-3 mb-4">
-              <Link href="/" className="flex items-center gap-2 text-gray-600 hover:text-orange-600 transition-colors">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Home
-              </Link>
-            </div>
-
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-transparent bg-clip-text">
-              Browse All{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                Categories
-              </span>
+          <section className="mb-10 max-w-3xl">
+            <h1 className="mb-4 text-4xl font-bold tracking-tight text-gray-900 md:text-5xl">
+              Browse by{" "}
+              <span className="bg-gradient-to-r from-orange-600 to-pink-600 bg-clip-text text-transparent">category</span>
             </h1>
-
-            <p className="text-gray-600 text-lg mb-8 max-w-3xl">
-              Explore workflow orchestration tools organized by category. Find the perfect tools for your specific use
-              case, from data pipelines to microservices orchestration.
+            <p className="text-lg leading-8 text-gray-600">
+              {totalTools} workflow orchestration tools organized into {active.length} categories, from data pipelines and
+              machine learning to microservices and CI/CD.
             </p>
-
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant={selectedFilter === "all" ? "default" : "outline"}
-                size="sm"
-                className={`rounded-full ${selectedFilter === "all" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                onClick={() => setSelectedFilter("all")}
-              >
-                All Categories
-              </Button>
-              <Button
-                variant={selectedFilter === "trending" ? "default" : "outline"}
-                size="sm"
-                className={`rounded-full ${selectedFilter === "trending" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                onClick={() => setSelectedFilter("trending")}
-              >
-                <TrendingUp className="h-4 w-4 mr-1" />
-                Trending
-              </Button>
-              <Button
-                variant={selectedFilter === "popular" ? "default" : "outline"}
-                size="sm"
-                className={`rounded-full ${selectedFilter === "popular" ? "bg-gradient-to-r from-orange-500 to-pink-500" : ""}`}
-                onClick={() => setSelectedFilter("popular")}
-              >
-                <Users className="h-4 w-4 mr-1" />
-                Popular
-              </Button>
-            </div>
           </section>
 
-          {/* Categories Grid */}
-          <section>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredCategories.map((category, index) => (
-                <CategoryCard key={index} category={category} />
-              ))}
-            </div>
+          <section className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {active.map((category) => (
+              <CategoryCard key={category.slug} category={category} />
+            ))}
+          </section>
 
-            {filteredCategories.length === 0 && (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-semibold mb-2">No categories found</h3>
-                <p className="text-gray-600">Try adjusting your search or filter criteria</p>
+          {upcoming.length > 0 && (
+            <section className="mt-14">
+              <h2 className="mb-1 text-lg font-semibold text-gray-900">Coming soon</h2>
+              <p className="mb-5 text-sm text-gray-600">
+                Categories we are still filling.{" "}
+                <Link href="/submit" className="font-medium text-orange-600 hover:text-orange-700">
+                  Suggest a tool
+                </Link>
+                .
+              </p>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {upcoming.map((category) => (
+                  <div key={category.slug} className="flex items-center gap-3 rounded-xl border border-dashed border-gray-200 bg-white/60 px-4 py-3">
+                    <span className="text-xl" aria-hidden="true">
+                      {category.icon}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-gray-700">{category.name}</p>
+                      <p className="truncate text-xs text-gray-500">{category.description}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
-            )}
-          </section>
-
-          {/* Stats Section */}
-          <section className="mt-16">
-            <div className="rounded-3xl overflow-hidden border border-gray-100 bg-gradient-to-r from-orange-50 to-pink-50 shadow-lg">
-              <div className="p-8 md:p-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                  <div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text mb-2">
-                      {categories.length}
-                    </div>
-                    <p className="text-gray-600">Categories</p>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text mb-2">
-                      {categories.reduce((sum, cat) => sum + cat.count, 0)}
-                    </div>
-                    <p className="text-gray-600">Total Tools</p>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text mb-2">
-                      {categories.filter((cat) => cat.trending).length}
-                    </div>
-                    <p className="text-gray-600">Trending Categories</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+            </section>
+          )}
         </main>
 
         <SiteFooter />
@@ -157,80 +88,54 @@ export default function Categories({ categories }: { categories: DetailedCategor
 }
 
 export async function getStaticProps() {
-  const categories = await getAllCategories()
-  return {
-    props: {
-      categories,
-    },
-  }
+  const [categories, tools] = await Promise.all([getAllCategories(), getTools()])
+  const withTools = categories
+    .map((category) => ({
+      ...category,
+      topTools: tools
+        .filter((tool) => tool.category === category.slug)
+        .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
+        .slice(0, 4)
+        .map((tool) => ({ name: tool.name, slug: toolSlug(tool.name), image: tool.image })),
+    }))
+    .sort((a, b) => b.count - a.count)
+
+  return { props: { categories: withTools } }
 }
 
-function CategoryCard({ category }) {
+function CategoryCard({ category }: { category: CategoryWithTools }) {
   return (
-    <Link href={`/categories/${category.slug}`} className="group">
-      <div className="h-full rounded-xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group-hover:border-orange-200">
-        <div className="p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="text-3xl">{category.icon}</div>
-              <div>
-                <h3 className="font-semibold text-lg group-hover:text-orange-600 transition-colors">{category.name}</h3>
-                <div className="flex items-center gap-2 text-sm text-gray-500">
-                  <span>{category.count} tools</span>
-                  {category.trending && (
-                    <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-2 py-0.5 text-xs">
-                      <TrendingUp className="h-3 w-3 mr-1" />
-                      Trending
-                    </Badge>
-                  )}
-                </div>
-              </div>
-            </div>
-            <ChevronRight className="h-5 w-5 text-gray-400 group-hover:text-orange-500 transition-colors" />
-          </div>
-
-          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{category.description}</p>
-
-          <div className="space-y-3">
-            <div>
-              <p className="text-xs font-medium text-gray-500 mb-2">Popular Tools:</p>
-              <div className="flex flex-wrap gap-1">
-                {category.popularTools.map((tool, index) => (
-                  <Badge
-                    key={index}
-                    variant="secondary"
-                    className="bg-gray-100 text-gray-700 hover:bg-gray-200 border-none text-xs"
-                  >
-                    {tool}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-medium text-gray-500 mb-2">Tags:</p>
-              <div className="flex flex-wrap gap-1">
-                {category.tags.map((tag, index) => (
-                  <Badge key={index} className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none text-xs">
-                    {tag}
-                  </Badge>
-                ))}
-              </div>
-            </div>
+    <Link
+      href={`/categories/${category.slug}`}
+      className="group flex h-full flex-col rounded-2xl border border-gray-200/80 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg"
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-2xl" aria-hidden="true">
+            {category.icon}
+          </span>
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900 transition-colors group-hover:text-orange-600">{category.name}</h2>
+            <p className="text-sm text-gray-500">
+              {category.count} {category.count === 1 ? "tool" : "tools"}
+            </p>
           </div>
         </div>
+        <ChevronRight className="mt-1 h-5 w-5 text-gray-300 transition-colors group-hover:text-orange-500" />
+      </div>
 
-        <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 group-hover:bg-orange-50 transition-colors">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-gray-600 group-hover:text-orange-600 transition-colors">Explore {category.name}</span>
-            <div className="flex items-center gap-1 text-gray-500">
-              <Star className="h-3.5 w-3.5" />
-              <span className="text-xs">Popular</span>
-            </div>
-          </div>
+      <p className="mb-5 text-sm leading-6 text-gray-600">{category.description}</p>
+
+      <div className="mt-auto border-t border-gray-100 pt-4">
+        <p className="mb-2.5 text-xs font-medium uppercase tracking-wider text-gray-500">Top tools</p>
+        <div className="flex flex-wrap gap-2">
+          {category.topTools.map((tool) => (
+            <span key={tool.slug} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-100 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-700">
+              <Image src={tool.image || "/placeholder.svg"} alt="" width={14} height={14} className="h-3.5 w-3.5 object-contain" />
+              {tool.name}
+            </span>
+          ))}
         </div>
-
-        <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/5 to-pink-500/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
       </div>
     </Link>
   )

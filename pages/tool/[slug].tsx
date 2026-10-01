@@ -1,7 +1,6 @@
 import { useState } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { useRouter } from "next/router"
 import {
   Star,
   ChevronRight,
@@ -29,15 +28,17 @@ import { getToolData, ToolDetails } from "@/utils/getToolData"
 import Seo from "@/components/seo"
 import { absoluteUrl, toolSlug } from "@/lib/site"
 import toolsList from "@/data/tools.json"
+import { getAllCategories } from "@/utils/categories"
 import AppHeader from "@/components/app-header"
 import SiteFooter from "@/components/site-footer"
 
-type RelatedTool = { slug: string; name: string }
+type RelatedTool = { slug: string; name: string; logo: string | null }
 
 interface ToolDetailProps {
   tool: ToolDetails & { slug: string }
   alternatives: Array<{ name: string; slug: string | null }>
   comparisons: RelatedTool[]
+  categoryName: string
 }
 
 function metaDescription(tool: ToolDetails) {
@@ -46,10 +47,8 @@ function metaDescription(tool: ToolDetails) {
   return `${base.slice(0, 152).replace(/\s+\S*$/, "")}...`
 }
 
-export default function ToolDetail({ tool, alternatives, comparisons }: ToolDetailProps) {
-  const router = useRouter()
+export default function ToolDetail({ tool, alternatives, comparisons, categoryName }: ToolDetailProps) {
   const [activeTab, setActiveTab] = useState("overview")
-  const [isBookmarked, setIsBookmarked] = useState(false)
 
   const isValidUrl = (url?: string) => typeof url === "string" && /^https?:\/\//i.test(url)
   const hasGithub = isValidUrl(tool.github)
@@ -59,6 +58,13 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
   }
 
   const categorySlug = tool.category.toLowerCase().replace(/\s+/g, "-")
+  const formatNumber = (value: unknown) => (typeof value === "number" ? value.toLocaleString() : null)
+  const stats = [
+    { label: "Stars", value: formatNumber(tool.stars), icon: Star },
+    { label: "Forks", value: formatNumber(tool.forks), icon: GitFork },
+    { label: "Contributors", value: formatNumber(tool.contributors), icon: Users },
+    { label: "Latest", value: tool.latestRelease && tool.latestRelease !== "-" && tool.latestRelease.length <= 12 ? tool.latestRelease : null, icon: Code },
+  ].filter((stat) => stat.value)
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -78,7 +84,7 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
         { "@type": "ListItem", position: 2, name: "Categories", item: absoluteUrl("/categories") },
-        { "@type": "ListItem", position: 3, name: tool.category, item: absoluteUrl(`/categories/${categorySlug}`) },
+        { "@type": "ListItem", position: 3, name: categoryName, item: absoluteUrl(`/categories/${categorySlug}`) },
         { "@type": "ListItem", position: 4, name: tool.name, item: absoluteUrl(`/tool/${tool.slug}`) },
       ],
     },
@@ -102,154 +108,116 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
 
         <AppHeader />
 
-        <main className="container py-10 relative z-10">
+        <main className="container pt-8 pb-4 md:pt-10 relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 mb-8">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm">
             <Link href="/" className="text-gray-500 hover:text-orange-600 transition-colors">
               Home
             </Link>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
             <Link href="/categories" className="text-gray-500 hover:text-orange-600 transition-colors">
               Categories
             </Link>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
-            <Link
-              href={`/categories/${categorySlug}`}
-              className="text-gray-500 hover:text-orange-600 transition-colors"
-            >
-              {tool.category}
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+            <Link href={`/categories/${categorySlug}`} className="text-gray-500 hover:text-orange-600 transition-colors">
+              {categoryName}
             </Link>
-            <ChevronRight className="h-4 w-4 text-gray-400" />
-            <span className="text-gray-900 font-medium">{tool.name}</span>
-          </div>
-
-          {/* Back Button */}
-          <div className="flex items-center gap-3 mb-8">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => router.back()}
-              className="flex items-center gap-2 rounded-full"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back
-            </Button>
-          </div>
+            <ChevronRight className="h-3.5 w-3.5 text-gray-400" />
+            <span className="font-medium text-gray-900">{tool.name}</span>
+          </nav>
 
           {/* Hero Section */}
-          <section className="mb-12">
-            <div className="rounded-3xl overflow-hidden border border-gray-100 bg-white/50 backdrop-blur-sm shadow-xl">
-              <div className="p-8 md:p-12">
-                <div className="flex flex-col md:flex-row gap-8">
-                  <div className="flex-1">
-                    <div className="flex items-start gap-6 mb-6">
-                      <div className="relative h-20 w-20 overflow-hidden rounded-xl bg-gray-100 flex items-center justify-center shadow-md">
-                        <Image
-                          src={tool.logo || "/placeholder.svg"}
-                          alt={tool.name}
-                          width={80}
-                          height={80}
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
-                            {tool.name}
-                          </h1>
-                          {tool.trending && (
-                            <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none">
-                              <TrendingUp className="h-3.5 w-3.5 mr-1" />
-                              Trending
-                            </Badge>
-                          )}
-                          {tool.featured && (
-                            <Badge className="bg-blue-100 text-blue-600 hover:bg-blue-200 border-none">
-                              <Star className="h-3.5 w-3.5 mr-1" />
-                              Featured
-                            </Badge>
-                          )}
-                        </div>
-                        <p className="text-gray-600 text-lg mb-4">{tool.description}</p>
-                        <div className="flex flex-wrap gap-2">
-                          {tool.tags.map((tag) => (
-                            <Badge
-                              key={tag}
-                              variant="secondary"
-                              className="bg-gray-100 text-gray-700 hover:bg-gray-200 border-none"
-                            >
-                              {tag}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
+          <section className="mb-10">
+            <div className="rounded-3xl border border-gray-200/80 bg-white p-6 shadow-sm sm:p-8 md:p-10">
+              <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+                <div className="flex-1">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-white p-2.5 shadow-sm">
+                      <Image
+                        src={tool.logo || "/placeholder.svg"}
+                        alt={`${tool.name} logo`}
+                        width={64}
+                        height={64}
+                        className="h-full w-full object-contain"
+                      />
                     </div>
-
-                    <div className="flex flex-wrap gap-4">
-                      <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
-                        <ExternalLink className="h-4 w-4 mr-2" />
-                        <Link target="_blank" href={tool.website}>
-                          Visit Website
-                        </Link>
-                      </Button>
-
-                      {hasGithub && (
-                        <Button variant="outline" className="rounded-full px-6 bg-transparent">
-                          <Github className="h-4 w-4 mr-2" />
-                          <Link target="_blank" href={tool.github!}>
-                            View on GitHub
-                          </Link>
-                        </Button>
-                      )}
-
-                      <Button
-                        variant="outline"
-                        className={`rounded-full px-6 ${isBookmarked ? "bg-red-50 border-red-200 text-red-600" : ""}`}
-                        onClick={() => setIsBookmarked(!isBookmarked)}
-                      >
-                        <Heart className={`h-4 w-4 mr-2 ${isBookmarked ? "fill-red-500 text-red-500" : ""}`} />
-                        {isBookmarked ? "Bookmarked" : "Bookmark"}
-                      </Button>
-                      <Button variant="outline" className="rounded-full px-6 bg-transparent">
-                        <Share2 className="h-4 w-4 mr-2" />
-                        Share
-                      </Button>
+                    <div className="flex-1">
+                      <div className="mb-2 flex flex-wrap items-center gap-3">
+                        <h1 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">{tool.name}</h1>
+                        {tool.featured && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-orange-700">
+                            <Star className="h-3 w-3" />
+                            Featured
+                          </span>
+                        )}
+                        {tool.trending && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-medium text-orange-700">
+                            <TrendingUp className="h-3 w-3" />
+                            Trending
+                          </span>
+                        )}
+                      </div>
+                      <p className="mb-4 max-w-3xl text-base leading-7 text-gray-600 md:text-lg">{tool.description}</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {tool.tags.map((tag) => (
+                          <span key={tag} className="rounded-md bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="md:w-1/3">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="text-center p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-gray-100">
-                        <div className="flex items-center justify-center mb-2">
-                          <Star className="h-5 w-5 text-amber-500 fill-amber-500" />
-                        </div>
-                        <div className="text-2xl font-bold text-gray-900">{tool.stars.toLocaleString()}</div>
-                        <div className="text-sm text-gray-600">Stars</div>
-                      </div>
-                      <div className="text-center p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-gray-100">
-                        <div className="flex items-center justify-center mb-2">
-                          <GitFork className="h-5 w-5 text-blue-500" />
-                        </div>
-                        <div className="text-2xl font-bold text-gray-900">{tool.forks.toLocaleString()}</div>
-                        <div className="text-sm text-gray-600">Forks</div>
-                      </div>
-                      <div className="text-center p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-gray-100">
-                        <div className="flex items-center justify-center mb-2">
-                          <Eye className="h-5 w-5 text-green-500" />
-                        </div>
-                        <div className="text-2xl font-bold text-gray-900">{tool.watchers.toLocaleString()}</div>
-                        <div className="text-sm text-gray-600">Watchers</div>
-                      </div>
-                      <div className="text-center p-4 rounded-xl bg-white/70 backdrop-blur-sm border border-gray-100">
-                        <div className="flex items-center justify-center mb-2">
-                          <Users className="h-5 w-5 text-purple-500" />
-                        </div>
-                        <div className="text-2xl font-bold text-gray-900">{tool.contributors.toLocaleString()}</div>
-                        <div className="text-sm text-gray-600">Contributors</div>
-                      </div>
-                    </div>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {isValidUrl(tool.website) && (
+                      <a
+                        href={tool.website}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-5 text-sm font-medium text-white shadow-sm transition-all hover:from-orange-600 hover:to-pink-600 hover:shadow-md"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        Visit website
+                      </a>
+                    )}
+                    {hasGithub && (
+                      <a
+                        href={tool.github}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50"
+                      >
+                        <Github className="h-4 w-4" />
+                        GitHub
+                      </a>
+                    )}
+                    {isValidUrl(tool.documentation) && (
+                      <a
+                        href={tool.documentation}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex h-10 items-center gap-2 rounded-full border border-gray-200 bg-white px-5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50"
+                      >
+                        <BookOpen className="h-4 w-4" />
+                        Docs
+                      </a>
+                    )}
                   </div>
                 </div>
+
+                {stats.length > 0 && (
+                  <dl className="grid grid-cols-2 gap-3 lg:w-80">
+                    {stats.map((stat) => (
+                      <div key={stat.label} className="rounded-2xl border border-gray-100 bg-gray-50/70 p-4">
+                        <dt className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-gray-500">
+                          <stat.icon className="h-3.5 w-3.5" />
+                          {stat.label}
+                        </dt>
+                        <dd className="mt-1.5 text-xl font-semibold text-gray-900">{stat.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             </div>
           </section>
@@ -257,7 +225,7 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
           {/* Content Tabs */}
           <section>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-5 rounded-full bg-white/70 backdrop-blur-sm border border-gray-200">
+              <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto rounded-full border border-gray-200 bg-white p-1 sm:grid sm:grid-cols-5">
                 <TabsTrigger value="overview" className="rounded-full">
                   Overview
                 </TabsTrigger>
@@ -343,30 +311,27 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
                       <CardHeader>
                         <CardTitle>Tool Information</CardTitle>
                       </CardHeader>
-                      <CardContent className="space-y-4">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Language:</span>
-                          <span className="font-medium">{tool.language}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">License:</span>
-                          <span className="font-medium">{tool.license}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">First Release:</span>
-                          <span className="font-medium">{new Date(tool.firstRelease).getFullYear()}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Latest Version:</span>
-                          <span className="font-medium">{tool.latestRelease}</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">Maintainer:</span>
-                          <span className="font-medium">{tool.maintainer}</span>
-                        </div>
+                      <CardContent>
+                        <dl className="divide-y divide-gray-100 text-sm">
+                          {[
+                            ["Language", tool.language],
+                            ["License", tool.license],
+                            ["First release", tool.firstRelease],
+                            ["Latest version", tool.latestRelease],
+                            ["Maintainer", tool.maintainer],
+                          ]
+                            .filter(([, value]) => value && value !== "-")
+                            .map(([label, value]) => (
+                              <div key={label} className="grid grid-cols-[7.5rem_1fr] gap-3 py-2.5 first:pt-0 last:pb-0">
+                                <dt className="text-gray-500">{label}</dt>
+                                <dd className="font-medium text-gray-900">{value}</dd>
+                              </div>
+                            ))}
+                        </dl>
                       </CardContent>
                     </Card>
 
+                    {tool.usedBy.length > 0 && (
                     <Card className="border-gray-100 shadow-sm">
                       <CardHeader>
                         <CardTitle>Used By</CardTitle>
@@ -374,48 +339,15 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
                       <CardContent>
                         <div className="flex flex-wrap gap-2">
                           {tool.usedBy.map((company) => (
-                            <Badge key={company} className="bg-blue-100 text-blue-600 hover:bg-blue-200 border-none">
+                            <span key={company} className="rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-700">
                               {company}
-                            </Badge>
+                            </span>
                           ))}
                         </div>
                       </CardContent>
                     </Card>
+                    )}
 
-                    <Card className="border-gray-100 shadow-sm">
-                      <CardHeader>
-                        <CardTitle>Quick Links</CardTitle>
-                      </CardHeader>
-                      <CardContent className="space-y-3">
-                        <Link
-                          href={tool.website}
-                          className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                        >
-                          <ExternalLink className="h-4 w-4 text-gray-500" />
-                          <span>Official Website</span>
-                        </Link>
-
-
-                        {hasGithub && (
-                          <Link
-                            href={tool.github!}
-                            className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                          >
-                            <Github className="h-4 w-4 text-gray-500" />
-                            <span>GitHub Repository</span>
-                          </Link>
-                        )}
-
-
-                        <Link
-                          href={tool.documentation}
-                          className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                        >
-                          <BookOpen className="h-4 w-4 text-gray-500" />
-                          <span>Documentation</span>
-                        </Link>
-                      </CardContent>
-                    </Card>
                   </div>
                 </div>
               </TabsContent>
@@ -531,22 +463,25 @@ export default function ToolDetail({ tool, alternatives, comparisons }: ToolDeta
           </section>
 
           {comparisons.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-2xl font-bold mb-2">Compare {tool.name} with other tools</h2>
-              <p className="text-gray-600 mb-6">
+            <section className="mt-16">
+              <h2 className="text-2xl font-bold tracking-tight text-gray-900">Compare {tool.name} with other tools</h2>
+              <p className="mt-1 mb-6 text-gray-600">
                 See how {tool.name} stacks up against other workflow orchestration engines, feature by feature.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {comparisons.map((other) => (
                   <li key={other.slug}>
                     <Link
                       href={`/compare/${[tool.slug, other.slug].sort().join("-vs-")}`}
-                      className="flex items-center justify-between p-4 rounded-lg border border-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50 transition-all"
+                      className="group flex items-center gap-3 rounded-xl border border-gray-200/80 bg-white px-3.5 py-2.5 text-sm transition-all hover:border-orange-200 hover:shadow-sm"
                     >
-                      <span className="font-medium">
-                        {tool.name} vs {other.name}
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-gray-100 bg-white p-0.5">
+                        <Image src={other.logo || "/placeholder.svg"} alt="" width={24} height={24} className="h-full w-full object-contain" />
                       </span>
-                      <ChevronRight className="h-4 w-4 text-gray-400" />
+                      <span className="min-w-0 flex-1 truncate text-gray-700 group-hover:text-orange-700">
+                        <span className="text-gray-400">vs</span> <span className="font-medium">{other.name}</span>
+                      </span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-gray-300 group-hover:text-orange-500" />
                     </Link>
                   </li>
                 ))}
@@ -590,8 +525,11 @@ export const getStaticProps: GetStaticProps<ToolDetailProps> = async ({ params }
 
   const comparable = toolsList.filter((t) => t.allow_compare !== false).map((t) => toolSlug(t.name))
   const comparisons = comparable.includes(slug)
-    ? comparable.filter((s) => s !== slug && all[s]).map((s) => ({ slug: s, name: all[s].name }))
+    ? comparable.filter((s) => s !== slug && all[s]).map((s) => ({ slug: s, name: all[s].name, logo: all[s].logo ?? null }))
     : []
 
-  return { props: { tool: { ...tool, slug }, alternatives, comparisons } }
+  const categories = await getAllCategories()
+  const categoryName = categories.find((c) => c.slug === tool.category)?.name ?? tool.category
+
+  return { props: { tool: { ...tool, slug }, alternatives, comparisons, categoryName } }
 }

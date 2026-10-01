@@ -27,11 +27,11 @@ interface HomeProps {
 export default function Home({ categories, tools: allTools }: HomeProps) {
   const [activeTab, setActiveTab] = useState("all")
   const [visibleTools, setVisibleTools] = useState<Tool[]>(() =>
-    [...allTools].sort((a, b) => Number(b.featured) - Number(a.featured) || b.stars - a.stars).slice(0, 8)
+    [...allTools].sort((a, b) => Number(b.featured) - Number(a.featured) || (Number(b.stars) || 0) - (Number(a.stars) || 0)).slice(0, 12)
   )
   const [page, setPage] = useState(1)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
-  const itemsPerPage = 8
+  const itemsPerPage = 12
 
   const [searchQuery, setSearchQuery] = useState("")
   const [searchResults, setSearchResults] = useState<Tool[] | null>(null)
@@ -45,18 +45,18 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
     // Apply tab filter only when not in search mode
     if (!hasQuery) {
       if (activeTab === "featured") {
-        result = result.filter(tool => tool.featured).sort((a, b) => b.stars - a.stars)
+        result = result.filter(tool => tool.featured).sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
       } else if (activeTab === "trending") {
-        result = result.filter(tool => tool.trending).sort((a, b) => b.stars - a.stars)
+        result = result.filter(tool => tool.trending).sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
       } else if (activeTab === "all") {
         // Show featured tools first, then others, each group sorted by stars desc
         result = result.sort((a, b) => {
           const byFeatured = Number(b.featured) - Number(a.featured)
           if (byFeatured !== 0) return byFeatured
-          return b.stars - a.stars
+          return (Number(b.stars) || 0) - (Number(a.stars) || 0)
         })
       } else {
-        result = result.sort((a, b) => b.stars - a.stars)
+        result = result.sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
       }
     }
 
@@ -124,6 +124,8 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
   }
 
   const hasMoreTools = visibleTools.length < filteredTools.length
+  const comparableCount = allTools.filter((tool: any) => tool.allow_compare !== false).length
+  const comparisonCount = (comparableCount * (comparableCount - 1)) / 2
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags(prev =>
@@ -160,27 +162,24 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
           onSearchChange={(v) => setSearchQuery(v)}
         />
 
-        <main className="container py-10 relative z-10">
-          <section className="mb-16 relative">
+        <main className="container pt-8 pb-4 md:pt-10 relative z-10">
+          <section className="mb-20 relative">
             <div className="absolute inset-0 bg-gradient-to-r from-orange-50 to-pink-50 rounded-3xl -z-10"></div>
             <div className="relative overflow-hidden rounded-3xl border border-gray-100 bg-white/50 backdrop-blur-sm shadow-xl">
               <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-bl from-orange-100/40 to-transparent"></div>
               <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-pink-100/40 to-transparent"></div>
 
-              <div className="px-8 py-12 md:px-12 md:py-16 relative">
+              <div className="px-6 py-12 sm:px-10 md:px-14 md:py-20 relative">
                 <div className="max-w-3xl">
-                  <div className="flex gap-2 mb-4">
-                    <Badge className="bg-orange-100 text-orange-600 hover:bg-orange-200 border-none px-3 py-1 rounded-full">
-                      <TrendingUp className="h-3.5 w-3.5 mr-1" />
-                      Trending Tools
-                    </Badge>
-                    <Badge className="bg-blue-100 text-blue-600 hover:bg-blue-200 border-none px-3 py-1 rounded-full">
-                      <Clock className="h-3.5 w-3.5 mr-1" />
-                      Updated Daily
-                    </Badge>
+                  <div className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-orange-100 bg-white/80 px-4 py-1.5 text-sm text-gray-600 shadow-sm">
+                    <span><strong className="font-semibold text-gray-900">{allTools.length}</strong> tools</span>
+                    <span className="text-gray-300">•</span>
+                    <span><strong className="font-semibold text-gray-900">{comparisonCount}</strong> comparisons</span>
+                    <span className="text-gray-300">•</span>
+                    <span>Open source &amp; managed</span>
                   </div>
 
-                  <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-transparent bg-clip-text">
+                  <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-5 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-transparent bg-clip-text">
                     Find the Perfect{" "}
                     <span className="bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
                       Workflow Tools
@@ -188,9 +187,9 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     for Your Projects
                   </h1>
 
-                  <p className="text-gray-600 text-lg mb-8 max-w-2xl">
-                    Discover, compare and choose from the largest collection of workflow orchestration tools for
-                    developers and data engineers.
+                  <p className="text-gray-600 text-lg leading-8 mb-8 max-w-2xl">
+                    Discover and compare workflow orchestration engines for data pipelines, ML, microservices and
+                    automation, from Airflow and Temporal to n8n, with feature-by-feature comparisons.
                   </p>
 
                   <div className="relative max-w-2xl">
@@ -212,17 +211,20 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-4 mt-6">
-                    <Link href="/compare">
-                      <Button variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 border-gray-200 hover:border-blue-300 transition-all duration-300">
-                        <GitCompare className="h-4 w-4 mr-2" />
-                        Compare Tools
-                      </Button>
+                  <div className="flex flex-wrap gap-3 mt-6">
+                    <Link
+                      href="/compare"
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-orange-300 hover:text-orange-700"
+                    >
+                      <GitCompare className="h-4 w-4" />
+                      Compare tools
                     </Link>
-                    <Link href="/categories">
-                      <Button variant="outline" size="lg" className="bg-white/80 backdrop-blur-sm hover:bg-gradient-to-r hover:from-orange-50 hover:to-pink-50 border-gray-200 hover:border-orange-300 transition-all duration-300">
-                        Browse Categories
-                      </Button>
+                    <Link
+                      href="/categories"
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-gray-200 bg-white px-5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-orange-300 hover:text-orange-700"
+                    >
+                      Browse categories
+                      <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
@@ -231,18 +233,17 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
           </section>
 
           {!searchQuery.trim() && (
-            <section className="mb-16">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold">
-                  <span className="bg-gradient-to-r from-gray-900 to-gray-700 text-transparent bg-clip-text">
-                    Browse by Category
-                  </span>
-                </h2>
+            <section className="mb-20">
+              <div className="flex items-end justify-between gap-4 mb-6">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">Browse by category</h2>
+                  <p className="mt-1 text-gray-600">Jump to the engines built for your use case.</p>
+                </div>
                 <Link
                   href="/categories"
                   className="text-orange-500 hover:text-orange-600 flex items-center text-sm font-medium transition-colors"
                 >
-                  View All Categories <ChevronRight className="h-4 w-4 ml-1" />
+                  All categories <ChevronRight className="h-4 w-4 ml-1" />
                 </Link>
               </div>
 
@@ -253,7 +254,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     key={index}
                     className="group"
                   >
-                    <div className="h-full p-6 rounded-xl border border-gray-100 bg-white/80 backdrop-blur-sm hover:bg-gradient-to-br hover:from-orange-50 hover:to-pink-50 transition-all duration-300 flex flex-col items-center text-center shadow-sm hover:shadow-md">
+                    <div className="h-full p-6 rounded-2xl border border-gray-200/80 bg-white transition-all duration-200 flex flex-col items-center text-center shadow-sm hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-lg">
                       <div className="text-3xl mb-3">{category.icon}</div>
                       <h3 className="font-medium mb-1 group-hover:text-orange-600 transition-colors">
                         {category.name}
@@ -268,10 +269,10 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
             </section>
           )}
 
-          <section className="py-12">
-            <div className="container">
-              <div className="flex justify-between items-center mb-8">
-                <h2 className="text-2xl font-bold">Discover Tools</h2>
+          <section className="mb-20">
+            <div>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-6">
+                <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900">Discover tools</h2>
                 <div className="flex items-center gap-2">
                   <Button
                     variant={activeTab === "featured" ? "default" : "outline"}
@@ -300,7 +301,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-6">
+              <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
                 <div className="flex-1">
                   <p className="text-gray-600">
                     {activeTab === "featured" && "Curated selection of the most popular and reliable workflow tools."}
@@ -315,7 +316,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {visibleTools.map((tool) => (
                   <ToolCard
                     key={tool.id}
@@ -345,45 +346,43 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
             </div>
           </section>
 
-          <section className="mb-16">
-            <div className="rounded-3xl overflow-hidden border border-gray-100 bg-gradient-to-r from-orange-50 to-pink-50 shadow-lg">
-              <div className="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
-                <div className="flex-1">
-                  <h2 className="text-3xl font-bold mb-4">Compare Workflow Tools Side by Side</h2>
-                  <p className="text-gray-600 mb-6">
-                    Not sure which tool is right for your project? Use our comparison feature to evaluate features,
-                    performance, and community support.
+          <section>
+            <div className="rounded-3xl overflow-hidden border border-orange-100 bg-gradient-to-br from-orange-50 via-white to-pink-50">
+              <div className="p-8 md:p-12 grid gap-10 md:grid-cols-2 md:items-center">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-gray-900 mb-4">Compare workflow tools side by side</h2>
+                  <p className="text-gray-600 leading-7 mb-6">
+                    Not sure which engine fits your project? See how any two tools stack up across 26 orchestration
+                    capabilities, from retries and scheduling to durable execution and observability.
                   </p>
-                  <Link href="/compare">
-                    <Button className="rounded-full px-6 bg-gradient-to-r from-orange-500 to-pink-500 hover:from-orange-600 hover:to-pink-600 transition-all duration-300 shadow-md hover:shadow-lg">
-                      Start Comparing
-                    </Button>
+                  <Link
+                    href="/compare"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-pink-500 px-6 text-sm font-medium text-white shadow-sm transition-all hover:from-orange-600 hover:to-pink-600 hover:shadow-md"
+                  >
+                    Start comparing <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-                <div className="md:w-1/3 flex justify-center">
-                  <div className="relative w-64 h-64">
-                    <div className="absolute top-0 left-0 w-48 h-48 bg-white rounded-lg shadow-lg transform -rotate-6 z-10"></div>
-                    <div className="absolute top-4 left-4 w-48 h-48 bg-white rounded-lg shadow-lg transform rotate-3 z-20"></div>
-                    <div className="absolute top-8 left-8 w-48 h-48 bg-white rounded-lg shadow-lg z-30 flex items-center justify-center">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="64"
-                        height="64"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="text-orange-500"
-                      >
-                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="9" cy="7" r="4"></circle>
-                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                      </svg>
-                    </div>
-                  </div>
+                <div className="rounded-2xl border border-gray-200/80 bg-white p-2 shadow-sm">
+                  <p className="px-4 pt-3 pb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">Popular comparisons</p>
+                  <ul className="divide-y divide-gray-100">
+                    {[
+                      ["airflow-vs-prefect", "Apache Airflow vs Prefect"],
+                      ["airflow-vs-dagster", "Apache Airflow vs Dagster"],
+                      ["cadence-vs-temporal", "Cadence vs Temporal"],
+                      ["activepieces-vs-n8n", "Activepieces vs n8n"],
+                      ["inngest-vs-temporal", "Inngest vs Temporal"],
+                    ].map(([slug, label]) => (
+                      <li key={slug}>
+                        <Link
+                          href={`/compare/${slug}`}
+                          className="group flex items-center justify-between rounded-lg px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-orange-50 hover:text-orange-700"
+                        >
+                          {label}
+                          <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-orange-500" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>

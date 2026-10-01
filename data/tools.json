@@ -8,7 +8,7 @@
       "Open Source",
       "Data Pipeline"
     ],
-    "stars": 42800,
+    "stars": 47019,
     "image": "/apache-airflow.svg?height=80&width=80",
     "logo": "/apache-airflow.svg?height=80&width=80",
     "trending": false,
@@ -99,13 +99,13 @@
   {
     "id": 7,
     "name": "Luigi",
-    "description": "Luigi is a Python package that helps you build complex pipelines of batch jobs.",
+    "description": "Luigi is a Python package from Spotify that helps you build complex pipelines of batch jobs.",
     "tags": [
       "Python",
       "Batch Processing",
       "ETL"
     ],
-    "stars": 16200,
+    "stars": 18781,
     "image": "/luigi.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -130,7 +130,7 @@
   },
   {
     "id": 9,
-    "name": "Crewai",
+    "name": "CrewAI",
     "description": "CrewAI is a Python framework for orchestrating autonomous, role-based AI agents (multi-agent systems) to collaborate and complete tasks.",
     "tags": [
       "AI Agents",
@@ -163,7 +163,7 @@
   },
   {
     "id": 11,
-    "name": "Langgraph",
+    "name": "LangGraph",
     "description": "LangGraph is a stateful, graph-based orchestration framework for building, managing, and deploying long-running agentic LLM applications and workflows.",
     "tags": [
       "AI Agents",
@@ -172,11 +172,11 @@
       "Stateful",
       "LangChain"
     ],
-    "stars": 21600,
+    "stars": 42579,
     "image": "/langgraph.svg?height=80&width=80",
     "trending": false,
     "featured": false,
-    "category": "low-code",
+    "category": "automation",
     "allow_compare": true
   },
   {
@@ -191,7 +191,7 @@
       "API"
     ],
     "stars": 11719,
-    "image": "/placeholder.svg?height=80&width=80",
+    "image": "/pipedream.jpg?height=80&width=80",
     "trending": false,
     "featured": false,
     "category": "low-code",
@@ -268,16 +268,15 @@
   },
   {
     "id": 17,
-    "name": "Elsa-Workflows",
+    "name": "Elsa Workflows",
     "description": "Elsa-Workflows is a workflow engine for .NET applications.",
     "tags": [
-      "Workflow",
-      "Orchestration",
-      "Workflow Engine",
-      "Workflow Orchestration",
-      "Workflow Management"
+      ".NET",
+      "C#",
+      "Open Source",
+      "Microservices"
     ],
-    "stars": 9037,
+    "stars": 7894,
     "image": "/elsa.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -289,13 +288,266 @@
     "name": "Camunda",
     "description": "Camunda is an open-source workflow and business process management (BPM) platform.",
     "tags": [
-      "BPM"
+      "BPMN",
+      "Java",
+      "Low-Code",
+      "Microservices"
     ],
     "stars": 4304,
     "image": "/camunda.svg?height=80&width=80",
     "trending": false,
     "featured": false,
     "category": "low-code",
+    "allow_compare": true
+  },
+  {
+    "id": 19,
+    "name": "Kubeflow Pipelines",
+    "description": "Kubeflow Pipelines is a Kubernetes-native platform for building, deploying and running portable, scalable machine learning workflows.",
+    "tags": [
+      "Python",
+      "Kubernetes",
+      "ML",
+      "Open Source"
+    ],
+    "stars": 4233,
+    "image": "/kubeflow.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "machine-learning",
+    "allow_compare": true
+  },
+  {
+    "id": 20,
+    "name": "Metaflow",
+    "description": "Metaflow is a human-friendly Python framework from Netflix for building and managing real-life ML, AI and data science projects.",
+    "tags": [
+      "Python",
+      "ML",
+      "Open Source",
+      "Cloud"
+    ],
+    "stars": 10286,
+    "image": "/metaflow.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "machine-learning",
+    "allow_compare": true
+  },
+  {
+    "id": 21,
+    "name": "ZenML",
+    "description": "ZenML is an open-source MLOps framework for creating portable, production-ready ML and AI pipelines that run on any infrastructure stack.",
+    "tags": [
+      "Python",
+      "ML",
+      "Open Source"
+    ],
+    "stars": 5600,
+    "image": "/zenml.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "machine-learning",
+    "allow_compare": true
+  },
+  {
+    "id": 22,
+    "name": "Apache NiFi",
+    "description": "Apache NiFi is an open-source system for automating and managing the flow of data between systems through a visual, web-based interface.",
+    "tags": [
+      "Java",
+      "ETL",
+      "Open Source",
+      "Low-Code"
+    ],
+    "stars": 6246,
+    "image": "/nifi.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "etl-tools",
+    "allow_compare": true
+  },
+  {
+    "id": 23,
+    "name": "Mage",
+    "description": "Mage is an open-source data pipeline tool for building, running and managing pipelines that integrate and transform data, with a notebook-style UI.",
+    "tags": [
+      "Python",
+      "ETL",
+      "Data Pipeline",
+      "Open Source"
+    ],
+    "stars": 8829,
+    "image": "/mage.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "etl-tools",
+    "allow_compare": true
+  },
+  {
+    "id": 24,
+    "name": "Tekton",
+    "description": "Tekton is a powerful, flexible open-source framework for creating Kubernetes-native CI/CD pipelines and workflows.",
+    "tags": [
+      "Kubernetes",
+      "CI/CD",
+      "Container",
+      "Open Source"
+    ],
+    "stars": 9074,
+    "image": "/tekton.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "kubernetes",
+    "allow_compare": true
+  },
+  {
+    "id": 25,
+    "name": "Conductor",
+    "description": "Conductor is an event-driven workflow orchestration engine, created at Netflix, for durable microservice and AI agent workflows.",
+    "tags": [
+      "Java",
+      "Microservices",
+      "Open Source"
+    ],
+    "stars": 32249,
+    "image": "/conductor.jpg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "microservices",
+    "allow_compare": true
+  },
+  {
+    "id": 26,
+    "name": "AWS Step Functions",
+    "description": "AWS Step Functions is a fully managed, serverless service for orchestrating AWS services and microservices with visual state machine workflows.",
+    "tags": [
+      "Cloud",
+      "Microservices",
+      "Serverless"
+    ],
+    "stars": "-",
+    "image": "/aws-step-functions.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "cloud-native",
+    "allow_compare": true
+  },
+  {
+    "id": 27,
+    "name": "Windmill",
+    "description": "Windmill is an open-source developer platform that turns scripts into workflows, webhooks and internal UIs, with a fast, self-hostable workflow engine.",
+    "tags": [
+      "Python",
+      "Automation",
+      "Open Source",
+      "Low-Code"
+    ],
+    "stars": 18082,
+    "image": "/windmill.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "automation",
+    "allow_compare": true
+  },
+  {
+    "id": 28,
+    "name": "Activepieces",
+    "description": "Activepieces is an open-source, AI-first business automation tool and Zapier alternative with a visual builder and hundreds of integrations.",
+    "tags": [
+      "Node.js",
+      "Low-Code",
+      "Automation",
+      "Open Source"
+    ],
+    "stars": 24831,
+    "image": "/activepieces.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "low-code",
+    "allow_compare": true
+  },
+  {
+    "id": 29,
+    "name": "Concourse",
+    "description": "Concourse is an open-source, container-based CI/CD automation system where pipelines are declared in YAML and every task runs in a container.",
+    "tags": [
+      "Go",
+      "CI/CD",
+      "Container",
+      "Open Source"
+    ],
+    "stars": 7911,
+    "image": "/concourse.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "ci-cd",
+    "allow_compare": true
+  },
+  {
+    "id": 30,
+    "name": "Apache DolphinScheduler",
+    "description": "Apache DolphinScheduler is a distributed, low-code data orchestration platform for building and scheduling high-performance workflows visually.",
+    "tags": [
+      "Java",
+      "Batch Processing",
+      "Data Pipeline",
+      "Open Source"
+    ],
+    "stars": 14506,
+    "image": "/dolphinscheduler.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "batch-processing",
+    "allow_compare": true
+  },
+  {
+    "id": 31,
+    "name": "Inngest",
+    "description": "Inngest is an event-driven durable execution platform for running reliable background jobs, step functions and AI workflows on any infrastructure.",
+    "tags": [
+      "Go",
+      "Node.js",
+      "Serverless",
+      "Automation"
+    ],
+    "stars": 5905,
+    "image": "/inngest.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "event-driven",
+    "allow_compare": true
+  },
+  {
+    "id": 32,
+    "name": "Restate",
+    "description": "Restate is a durable execution platform for building resilient services, workflows and AI agents that survive infrastructure failures.",
+    "tags": [
+      "Microservices",
+      "Open Source"
+    ],
+    "stars": 4503,
+    "image": "/restate.jpg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "microservices",
+    "allow_compare": true
+  },
+  {
+    "id": 33,
+    "name": "Hatchet",
+    "description": "Hatchet is an open-source orchestration engine for background tasks, AI agents and durable workflows, built on Postgres.",
+    "tags": [
+      "Go",
+      "Python",
+      "Open Source",
+      "Automation"
+    ],
+    "stars": 8042,
+    "image": "/hatchet.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "event-driven",
     "allow_compare": true
   }
 ]

@@ -33,6 +33,6 @@ export async function getTrendingTools(limit: number = 3): Promise<Tool[]> {
   const tools = await getTools();
   return tools
     .filter(tool => tool.trending)
-    .sort((a, b) => b.stars - a.stars)
+    .sort((a, b) => (Number(b.stars) || 0) - (Number(a.stars) || 0))
     .slice(0, limit);
 }

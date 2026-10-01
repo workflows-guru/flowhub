@@ -68,73 +68,70 @@
     "quickStart": "from datetime import datetime, timedelta\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'depends_on_past': False,\n    'start_date': datetime(2023, 1, 1),\n    'email_on_failure': False,\n    'email_on_retry': False,\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndag = DAG(\n    'hello_world',\n    default_args=default_args,\n    description='A simple tutorial DAG',\n    schedule_interval=timedelta(days=1),\n    catchup=False,\n)\n\nt1 = BashOperator(\n    task_id='print_date',\n    bash_command='date',\n    dag=dag,\n)\n\nt2 = BashOperator(\n    task_id='sleep',\n    depends_on_past=False,\n    bash_command='sleep 5',\n    dag=dag,\n)\n\nt1 >> t2"
   },
   "luigi": {
-    "name": "Apache Luigi",
+    "name": "Luigi",
     "slug": "luigi",
-    "description": "Apache Luigi is an open-source Python framework for building and managing complex data pipelines",
-    "longDescription": "Apache Luigi is an open-source Python framework for building and managing complex data pipelines. It helps you define workflows as a series of tasks with clear dependencies, then takes care of running them in the right order, handling failures, and tracking progress.",
+    "description": "Luigi is an open-source Python package from Spotify for building complex pipelines of batch jobs, handling dependency resolution, workflow management and visualization.",
+    "longDescription": "Luigi was built at Spotify and open-sourced in 2012 to stitch together long-running batch processes such as Hadoop jobs, database dumps and machine learning steps. Pipelines are plain Python: each Task declares the tasks it requires, the output Target it produces and how to run. Luigi resolves the dependency graph, skips tasks whose outputs already exist, and ships a lightweight central scheduler with a web UI for visualizing progress. It has no built-in cron-style scheduler, so it is typically triggered by cron or another orchestrator.",
     "image": "/luigi.png?height=120&width=120",
     "logo": "/luigi.png?height=80&width=80",
     "tags": [
       "Python",
       "Open Source",
-      "Data Pipeline",
+      "Batch Processing",
       "ETL",
-      "Scheduling",
-      "Apache"
+      "Hadoop"
     ],
-    "stars": 47019,
-    "forks": 17936,
-    "watchers": 47019,
-    "contributors": 4676,
-    "license": "Apache 2.0",
+    "stars": 18781,
+    "forks": 2467,
+    "watchers": 18781,
+    "contributors": 640,
+    "license": "Apache-2.0",
     "language": "Python",
-    "firstRelease": "2015-06-17",
-    "latestRelease": "2.8.1",
-    "website": "https://airflow.apache.org",
-    "github": "https://github.com/apache/airflow",
-    "documentation": "https://airflow.apache.org/docs/",
-    "category": "data-pipelines",
-    "trending": true,
-    "featured": true,
-    "maintainer": "Apache Software Foundation",
+    "firstRelease": "2012",
+    "latestRelease": "3.x (PyPI)",
+    "website": "https://luigi.readthedocs.io",
+    "github": "https://github.com/spotify/luigi",
+    "documentation": "https://luigi.readthedocs.io/en/stable/",
+    "category": "batch-processing",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Spotify / community",
     "usedBy": [
-      "Airbnb",
-      "Lyft",
-      "Twitter",
-      "Adobe",
-      "PayPal",
-      "Slack"
+      "Spotify",
+      "Foursquare",
+      "Stripe",
+      "Asana",
+      "SeatGeek"
     ],
     "features": [
-      "Dynamic pipeline generation",
-      "Extensible through plugins",
-      "Elegant web UI",
-      "Scalable execution",
-      "Rich scheduling capabilities",
-      "Monitoring and alerting"
+      "Tasks defined as Python classes with requires(), output() and run()",
+      "Automatic dependency resolution across the task graph",
+      "Idempotent execution: tasks whose outputs exist are skipped",
+      "Built-in targets for local files, HDFS, S3, databases and more",
+      "Central scheduler (luigid) with a web UI to visualize the dependency graph",
+      "Integrations for Hadoop, Spark, Hive, BigQuery and Redshift",
+      "Parameterized tasks and date-based pipelines"
     ],
     "pros": [
-      "Mature and stable platform",
-      "Large community and ecosystem",
-      "Extensive plugin library",
-      "Rich web interface",
-      "Python-based configuration",
-      "Strong monitoring capabilities"
+      "Very small learning curve: plain Python with few concepts",
+      "File/target-based idempotency makes reruns safe",
+      "Battle-tested at Spotify on large batch workloads",
+      "Lightweight to run: no database required for the scheduler"
     ],
     "cons": [
-      "Steep learning curve",
-      "Resource intensive",
-      "Complex setup for beginners",
-      "Limited real-time processing"
+      "No built-in time-based scheduler; relies on cron or external triggers",
+      "Limited UI and observability compared to modern orchestrators",
+      "Scaling is limited; workers do not distribute tasks across a cluster on their own",
+      "Development pace has slowed compared to newer tools"
     ],
     "alternatives": [
+      "Apache Airflow",
       "Prefect",
       "Dagster",
-      "Luigi",
-      "Argo Workflows"
+      "Apache DolphinScheduler"
     ],
-    "installation": "# Install using pip\npip install apache-airflow\n\n# Initialize the database\nairflow db init\n\n# Create a user\nairflow users create \\\n    --username admin \\\n    --firstname Peter \\\n    --lastname Parker \\\n    --role Admin \\\n    --email spiderman@superhero.org\n\n# Start the web server\nairflow webserver --port 8080\n\n# Start the scheduler\nairflow scheduler",
-    "quickStart": "from datetime import datetime, timedelta\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\n\ndefault_args = {\n    'owner': 'airflow',\n    'depends_on_past': False,\n    'start_date': datetime(2023, 1, 1),\n    'email_on_failure': False,\n    'email_on_retry': False,\n    'retries': 1,\n    'retry_delay': timedelta(minutes=5),\n}\n\ndag = DAG(\n    'hello_world',\n    default_args=default_args,\n    description='A simple tutorial DAG',\n    schedule_interval=timedelta(days=1),\n    catchup=False,\n)\n\nt1 = BashOperator(\n    task_id='print_date',\n    bash_command='date',\n    dag=dag,\n)\n\nt2 = BashOperator(\n    task_id='sleep',\n    depends_on_past=False,\n    bash_command='sleep 5',\n    dag=dag,\n)\n\nt1 >> t2"
+    "installation": "# Install using pip\npip install luigi\n\n# (Optional) start the central scheduler and web UI on http://localhost:8082\nluigid",
+    "quickStart": "import luigi\n\n\nclass HelloWorld(luigi.Task):\n    def output(self):\n        return luigi.LocalTarget(\"hello.txt\")\n\n    def run(self):\n        with self.output().open(\"w\") as f:\n            f.write(\"Hello, World!\\n\")\n\n\nclass Shout(luigi.Task):\n    def requires(self):\n        return HelloWorld()\n\n    def output(self):\n        return luigi.LocalTarget(\"shout.txt\")\n\n    def run(self):\n        with self.input().open() as fin, self.output().open(\"w\") as fout:\n            fout.write(fin.read().upper())\n\n\nif __name__ == \"__main__\":\n    luigi.build([Shout()], local_scheduler=True)\n"
   },
   "prefect": {
     "name": "Prefect",
@@ -165,7 +162,7 @@
     "documentation": "https://docs.prefect.io",
     "category": "data-pipelines",
     "trending": true,
-    "featured": true,
+    "featured": false,
     "maintainer": "PrefectHQ / community",
     "usedBy": [
       "Microsoft",
@@ -233,13 +230,13 @@
     "contributors": 307,
     "license": "MIT",
     "language": "Polyglot (Go, Java, TypeScript, Python, .NET, Ruby, etc.)",
-    "firstRelease": "2018 (as successor/fork of Cadence)",
+    "firstRelease": "2019 (fork of Cadence)",
     "latestRelease": "v1.x / actively maintained",
     "website": "https://temporal.io",
     "github": "https://github.com/temporalio/temporal",
     "documentation": "https://docs.temporal.io",
     "category": "microservices",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "Temporal Technologies / community",
     "usedBy": [
@@ -281,9 +278,11 @@
       "Debugging issues due to replay logic or complex state transitions can be subtle"
     ],
     "alternatives": [
-      "Prefect",
-      "Airflow",
-      "Dagster"
+      "Cadence",
+      "Restate",
+      "Conductor",
+      "Inngest",
+      "Hatchet"
     ],
     "installation": "# Quick start (self-hosted development)\n# Using Docker / prebuilt dev image:\n# (assumes Docker installed)\n\ntemporal server start-dev\n\n# Then in your application, install the relevant SDK (e.g. Python, Java, Go) and connect your Worker and Workflow code to the Temporal service\n",
     "quickStart": "from temporal.workflow import workflow_method, signal_method, WorkflowClient\n\nclass MyWorkflow:\n    @workflow_method\n    async def run(self, name: str) -> str:\n        return f\"Hello, {name}!\"\n\nasync def main():\n    client = WorkflowClient.new_client()\n    handle = await client.new_workflow_stub(MyWorkflow)\n    result = await handle.run(\"Alice\")\n    print(result)\n\nif __name__ == \"__main__\":\n    import asyncio; asyncio.run(main())",
@@ -317,8 +316,8 @@
     "github": "https://github.com/dagster-io/dagster",
     "documentation": "https://docs.dagster.io",
     "category": "data-pipelines",
-    "trending": true,
-    "featured": true,
+    "trending": false,
+    "featured": false,
     "maintainer": "Dagster (Elementl) / community",
     "usedBy": [
       "VMware",
@@ -391,7 +390,7 @@
     "github": "https://github.com/argoproj/argo-workflows",
     "documentation": "https://argo-workflows.readthedocs.io",
     "category": "kubernetes",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "Argo Project / community",
     "usedBy": [
@@ -468,7 +467,7 @@
     "github": "https://github.com/flyteorg/flyte",
     "documentation": "https://docs.flyte.org",
     "category": "machine-learning",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "Flyte Project / community (Union.ai)",
     "usedBy": [
@@ -543,8 +542,8 @@
     "github": "https://github.com/n8n-io/n8n",
     "documentation": "https://docs.n8n.io",
     "category": "low-code",
-    "trending": true,
-    "featured": false,
+    "trending": false,
+    "featured": true,
     "maintainer": "n8n GmbH / community",
     "usedBy": [],
     "features": [
@@ -574,11 +573,11 @@
       "Debugging in some edge cases of custom code nodes or API integrations can get tricky"
     ],
     "alternatives": [
-      "Apache Airflow",
-      "Prefect",
-      "Dagster",
-      "Temporal",
-      "Argo Workflows"
+      "Activepieces",
+      "Pipedream",
+      "Windmill",
+      "Workato",
+      "Apache Airflow"
     ],
     "installation": "# Example (self host) via Docker / npm\ngit clone https://github.com/n8n-io/n8n.git\ncd n8n\nnpm install\ndocker-compose up -d  # or other deployment method\n",
     "quickStart": "1. Launch n8n (locally or cloud)\n2. Open the UI, create a new workflow\n3. Add a **Trigger** node (e.g. Webhook or Cron)\n4. Add action nodes (HTTP request, integrations, JavaScript node, etc.)\n5. Connect nodes, set logic, test, and activate\n",
@@ -611,7 +610,7 @@
     "github": "https://github.com/crewAIInc/crewAI",
     "documentation": "https://docs.crewai.com",
     "category": "automation",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "CrewAI Inc. / open source community",
     "usedBy": [],
@@ -640,12 +639,10 @@
       "Some advanced features (e.g. enterprise control plane) may be proprietary or require deeper setup"
     ],
     "alternatives": [
-      "LangChain (multi-agent setups)",
+      "LangGraph",
       "AutoGen",
-      "HuggingFace Agents",
-      "Voyager",
-      "ReAct systems",
-      "Custom orchestration with Prefect / Temporal + agent logic"
+      "LangChain",
+      "n8n"
     ],
     "installation": "# Install via pip\npip install crewai\n# To get tools\npip install 'crewai[tools]'\n",
     "quickStart": "from crewai import Agent, Crew, Task, Process\nfrom crewai.tools import tool\n\n@tool(\"EchoTool\")\ndef echo_tool(text: str) -> str:\n    return text\n\nagent = Agent(\n    role=\"Echo Agent\",\n    goal=\"Echo back the input\",\n    tools=[echo_tool]\n)\n\ntask = Task(description=\"Echo this: {input_text}\")\ncrew = Crew(agents=[agent], tasks=[task], process=Process.sequential)\ncrew.kickoff(input_text=\"Hello CrewAI\")\n",
@@ -678,8 +675,8 @@
     "website": "https://kestra.io",
     "github": "https://github.com/kestra-io/kestra",
     "documentation": "https://kestra.io/docs",
-    "category": "microservices",
-    "trending": true,
+    "category": "data-pipelines",
+    "trending": false,
     "featured": false,
     "maintainer": "Kestra community / Kestra.io",
     "usedBy": [
@@ -743,19 +740,19 @@
       "LLM",
       "Agentic Workflows"
     ],
-    "stars": 21600,
-    "forks": 3800,
-    "watchers": "-",
+    "stars": 42579,
+    "forks": 7218,
+    "watchers": 42579,
     "contributors": "-",
     "license": "MIT",
     "language": "Python / JavaScript (APIs for both)",
     "firstRelease": "-",
     "latestRelease": "-",
     "website": "https://langchain.com/langgraph",
-    "github": "-",
+    "github": "https://github.com/langchain-ai/langgraph",
     "documentation": "https://langchain-ai.github.io/langgraph/",
     "category": "automation",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "LangChain / community",
     "usedBy": [
@@ -791,7 +788,10 @@
       "Some features (like those in LangGraph Platform) may be behind managed / paid offerings"
     ],
     "alternatives": [
-      "CrewAI"
+      "CrewAI",
+      "AutoGen",
+      "Temporal",
+      "Restate"
     ],
     "installation": "# Install via pip\npip install -U langgraph\n",
     "quickStart": "from langgraph.prebuilt import create_react_agent\n\ndef get_weather(city: str) -> str:\n    return f\"It's always sunny in {city}!\"\n\nagent = create_react_agent(\n    model = \"anthropic:claude-3-7-sonnet-latest\",\n    tools = [get_weather],\n    prompt = \"You are a helpful assistant\"\n)\n\nresult = agent.invoke({\"messages\": [{\"role\": \"user\", \"content\": \"What is the weather in SF?\"}]})\nprint(result)\n  \n# For more advanced usage, build graphs with nodes, edges, and state schemas.",
@@ -802,8 +802,8 @@
     "slug": "pipedream",
     "description": "Pipedream is a serverless workflow and integration platform that enables developers to connect APIs, build automations, and run custom code in workflows.",
     "longDescription": "Pipedream is an integration and automation platform built for developers, combining event-driven workflows with the flexibility to insert custom code (JavaScript, Python, Go, Bash) when needed. It offers a library of prebuilt triggers and actions across thousands of applications, a serverless runtime, and built-in support for secrets, authentication, scheduling, and observability. Workflows are defined in projects, versioned (Git sync support), and can respond to various triggers (webhooks, schedules, external events) to orchestrate integrations, processing, and routing of data.",
-    "image": "/placeholder.svg?height=120&width=120",
-    "logo": "/placeholder.svg?height=80&width=80",
+    "image": "/pipedream.jpg?height=120&width=120",
+    "logo": "/pipedream.jpg?height=80&width=80",
     "tags": [
       "Serverless",
       "Workflows",
@@ -825,7 +825,7 @@
     "github": "https://github.com/PipedreamHQ/pipedream",
     "documentation": "https://pipedream.com/docs",
     "category": "low-code",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "PipedreamHQ / community",
     "usedBy": [
@@ -860,11 +860,12 @@
       "Some integrations or features may be gated behind paid plans or premium tiers"
     ],
     "alternatives": [
-      "Zapier (for simple automations)",
-      "Make (Integromat)",
       "n8n",
-      "Prefect (for data workflows)",
-      "Temporal (for durable orchestration)"
+      "Activepieces",
+      "Workato",
+      "Zapier",
+      "Make",
+      "Inngest"
     ],
     "installation": "# No installation required for Pipedream service\n# You sign up on platform and build workflows online or via CLI / SDK\n",
     "quickStart": "1. Create a Project in Pipedream.\n2. Add a new Workflow.\n3. Add a trigger (e.g. HTTP / Webhook). Pipedream will generate a unique URL to receive events.\n4. Add a custom code step (e.g. in Node.js) to process the incoming event.\n5. Add output steps (e.g. sending data to Google Sheets, HTTP endpoint) via prebuilt actions.\n6. Deploy the workflow. It will run whenever the trigger fires.",
@@ -922,7 +923,9 @@
       "Complex enterprise configs may need admin effort"
     ],
     "alternatives": [
-      "Jenkins"
+      "Jenkins",
+      "Tekton",
+      "Concourse"
     ],
     "installation": "# Self-hosted runner example\n# 1) Install GitLab Runner (on Linux/macOS/Windows)\n# 2) Register it with your GitLab instance\n# 3) Configure executor (shell, Docker, Kubernetes)\n# 4) Add .gitlab-ci.yml to your repo to define jobs/stages",
     "quickStart": "stages:\n  - build\n  - test\n\nbuild:\n  stage: build\n  script:\n    - echo \"Building...\"\n\ntest:\n  stage: test\n  script:\n    - echo \"Running tests...\""
@@ -945,7 +948,7 @@
     "forks": 9832,
     "watchers": 26610,
     "contributors": 1215,
-    "license": "MIT-like (Jenkins project)",
+    "license": "MIT",
     "language": "Pipelines (Groovy DSL); server written in Java",
     "firstRelease": "-",
     "latestRelease": "-",
@@ -977,7 +980,9 @@
       "UI/UX less modern versus newer hosted offerings"
     ],
     "alternatives": [
-      "GitLabCI"
+      "GitLabCI",
+      "Tekton",
+      "Concourse"
     ],
     "installation": "# Docker example\n# Start Jenkins LTS\ndocker run -p 8080:8080 -p 50000:50000 jenkins/jenkins:lts\n# Then access http://localhost:8080 and follow setup wizard\n",
     "quickStart": "pipeline {\n  agent any\n  stages {\n    stage('Build') {\n      steps { echo 'Building...' }\n    }\n    stage('Test') {\n      steps { echo 'Testing...' }\n    }\n    stage('Deploy') {\n      steps { echo 'Deploying...' }\n    }\n  }\n}"
@@ -1030,7 +1035,8 @@
     ],
     "alternatives": [
       "Pipedream",
-      "n8n"
+      "n8n",
+      "Activepieces"
     ]
   },
   "cadence": {
@@ -1051,7 +1057,7 @@
     "forks": 918,
     "watchers": 9460,
     "contributors": 188,
-    "license": "MIT",
+    "license": "Apache-2.0",
     "language": "Go (service) + multi-language clients",
     "firstRelease": "-",
     "latestRelease": "-",
@@ -1080,7 +1086,9 @@
       "Determinism constraints in workflow code"
     ],
     "alternatives": [
-      "Temporal"
+      "Temporal",
+      "Conductor",
+      "Restate"
     ]
   },
   "elsa-workflows": {
@@ -1165,7 +1173,7 @@
     "forks": 829,
     "watchers": 4304,
     "contributors": 414,
-    "license": "Apache 2.0",
+    "license": "Camunda License 1.0 (source-available; Camunda 8.6+)",
     "language": "Java",
     "firstRelease": "2013-03-01",
     "latestRelease": "8.6.0",
@@ -1174,7 +1182,7 @@
     "documentation": "https://docs.camunda.io",
     "category": "low-code",
     "trending": false,
-    "featured": true,
+    "featured": false,
     "maintainer": "Camunda Services GmbH",
     "usedBy": [
       "ING",
@@ -1211,5 +1219,934 @@
     ],
     "installation": "# Run Camunda using Docker\ndocker run -d \\\n  --name camunda \\\n  -p 8080:8080 \\\n  camunda/camunda-platform:latest",
     "quickStart": "// Example BPMN-based workflow usage (Java)\n\n@RestController\npublic class ProcessController {\n\n  @Autowired\n  private RuntimeService runtimeService;\n\n  @PostMapping(\"/start\")\n  public void startProcess() {\n    runtimeService.startProcessInstanceByKey(\"order-process\");\n  }\n}"
+  },
+  "kubeflow-pipelines": {
+    "name": "Kubeflow Pipelines",
+    "slug": "kubeflow-pipelines",
+    "description": "Kubeflow Pipelines (KFP) is a platform for building and deploying portable, scalable machine learning workflows on Kubernetes, using a Python SDK to define pipelines as containerized components.",
+    "longDescription": "Kubeflow Pipelines is the workflow component of the Kubeflow project. Pipelines are written in Python with the KFP SDK, compiled to an intermediate YAML representation, and executed on Kubernetes, where each step runs in its own container. KFP tracks runs, artifacts and metadata, provides a UI for comparing experiments, and supports caching of step outputs. The same pipeline definition can also run on managed backends such as Google Cloud Vertex AI Pipelines.",
+    "image": "/kubeflow.png?height=120&width=120",
+    "logo": "/kubeflow.png?height=80&width=80",
+    "tags": [
+      "Python",
+      "Kubernetes",
+      "ML",
+      "MLOps",
+      "Open Source",
+      "Containers"
+    ],
+    "stars": 4233,
+    "forks": 2139,
+    "watchers": 4233,
+    "contributors": 583,
+    "license": "Apache-2.0",
+    "language": "Python SDK; Go backend",
+    "firstRelease": "2018",
+    "latestRelease": "2.17.2",
+    "website": "https://www.kubeflow.org/docs/components/pipelines/",
+    "github": "https://github.com/kubeflow/pipelines",
+    "documentation": "https://www.kubeflow.org/docs/components/pipelines/",
+    "category": "machine-learning",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Kubeflow community (CNCF)",
+    "usedBy": [],
+    "features": [
+      "Python SDK (@dsl.component, @dsl.pipeline) for defining pipelines",
+      "Each step runs as a container on Kubernetes",
+      "Artifact and metadata tracking (ML Metadata)",
+      "Experiments, runs and recurring runs in a web UI",
+      "Step-level caching to skip unchanged work",
+      "Compiled pipelines are portable YAML (IR) and run on Vertex AI Pipelines",
+      "Control flow: conditions, loops (ParallelFor) and exit handlers"
+    ],
+    "pros": [
+      "Purpose-built for ML workflows and experiment tracking",
+      "Portable pipeline definitions across Kubernetes clusters and Vertex AI",
+      "Strong isolation and reproducibility through containers",
+      "Part of the broader Kubeflow MLOps ecosystem"
+    ],
+    "cons": [
+      "Requires a Kubernetes cluster and non-trivial operations",
+      "Heavier than needed for simple or non-ML pipelines",
+      "Container-per-step adds latency and build overhead",
+      "Breaking changes between KFP v1 and v2 SDKs"
+    ],
+    "alternatives": [
+      "Flyte",
+      "Metaflow",
+      "ZenML",
+      "Argo Workflows",
+      "Apache Airflow"
+    ],
+    "installation": "# Install the SDK\npip install kfp\n\n# Deploy the standalone backend on an existing Kubernetes cluster\nexport PIPELINE_VERSION=2.17.2\nkubectl apply -k \"github.com/kubeflow/pipelines/manifests/kustomize/cluster-scoped-resources?ref=$PIPELINE_VERSION\"\nkubectl wait --for condition=established --timeout=60s crd/applications.app.k8s.io\nkubectl apply -k \"github.com/kubeflow/pipelines/manifests/kustomize/env/platform-agnostic?ref=$PIPELINE_VERSION\"",
+    "quickStart": "from kfp import compiler, dsl\n\n\n@dsl.component\ndef say_hello(name: str) -> str:\n    message = f\"Hello, {name}!\"\n    print(message)\n    return message\n\n\n@dsl.pipeline\ndef hello_pipeline(recipient: str) -> str:\n    hello_task = say_hello(name=recipient)\n    return hello_task.output\n\n\ncompiler.Compiler().compile(hello_pipeline, \"pipeline.yaml\")\n# Upload pipeline.yaml in the KFP UI or submit it with kfp.Client()\n"
+  },
+  "metaflow": {
+    "name": "Metaflow",
+    "slug": "metaflow",
+    "description": "Metaflow is an open-source Python framework, originally developed at Netflix, for building and operating ML and data science workflows from prototype to production.",
+    "longDescription": "Metaflow lets data scientists write workflows as plain Python classes where each @step is a node in a graph. It automatically versions code, data and artifacts for every run, makes it easy to scale individual steps to the cloud (AWS Batch, Kubernetes) with decorators like @resources, and deploys flows to production orchestrators such as AWS Step Functions, Argo Workflows or Airflow without code changes. Netflix open-sourced Metaflow in 2019; it is now developed together with Outerbounds.",
+    "image": "/metaflow.png?height=120&width=120",
+    "logo": "/metaflow.png?height=80&width=80",
+    "tags": [
+      "Python",
+      "ML",
+      "Data Science",
+      "Open Source",
+      "AWS",
+      "Kubernetes"
+    ],
+    "stars": 10286,
+    "forks": 1367,
+    "watchers": 10286,
+    "contributors": 152,
+    "license": "Apache-2.0",
+    "language": "Python",
+    "firstRelease": "2019 (open-sourced by Netflix)",
+    "latestRelease": "2.19.39",
+    "website": "https://metaflow.org",
+    "github": "https://github.com/Netflix/metaflow",
+    "documentation": "https://docs.metaflow.org",
+    "category": "machine-learning",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Netflix / Outerbounds / community",
+    "usedBy": [
+      "Netflix",
+      "CNN",
+      "23andMe",
+      "Realtor.com"
+    ],
+    "features": [
+      "Flows defined as Python classes with @step methods",
+      "Automatic versioning of code, data and artifacts for every run",
+      "Scale steps to AWS Batch or Kubernetes with @batch, @kubernetes and @resources",
+      "Deploy to AWS Step Functions, Argo Workflows or Airflow for production scheduling",
+      "Foreach fan-out and join for parallel workloads",
+      "Resume failed runs from the failing step",
+      "Client API and notebook cards for inspecting results"
+    ],
+    "pros": [
+      "Very approachable for data scientists: plain Python, minimal boilerplate",
+      "Seamless path from laptop to cloud compute",
+      "Excellent experiment reproducibility through built-in versioning",
+      "Proven at Netflix scale"
+    ],
+    "cons": [
+      "Relies on another orchestrator (Step Functions, Argo, Airflow) for production scheduling",
+      "Cloud deployment requires setting up infrastructure (metadata service, datastore)",
+      "Focused on ML/data science; less suited for general-purpose automation",
+      "UI is more limited than dedicated orchestration platforms"
+    ],
+    "alternatives": [
+      "Kubeflow Pipelines",
+      "Flyte",
+      "ZenML",
+      "Prefect",
+      "Dagster"
+    ],
+    "installation": "# Install using pip\npip install metaflow\n\n# Run a flow locally\npython hello_flow.py run\n\n# Optional: configure cloud deployment (AWS or Kubernetes)\nmetaflow configure aws",
+    "quickStart": "from metaflow import FlowSpec, step\n\n\nclass HelloFlow(FlowSpec):\n    @step\n    def start(self):\n        self.message = \"Hello, Metaflow!\"\n        self.next(self.end)\n\n    @step\n    def end(self):\n        print(self.message)\n\n\nif __name__ == \"__main__\":\n    HelloFlow()\n"
+  },
+  "zenml": {
+    "name": "ZenML",
+    "slug": "zenml",
+    "description": "ZenML is an open-source MLOps framework that lets teams write ML and AI pipelines in Python once and run them on any orchestrator and infrastructure stack.",
+    "longDescription": "ZenML separates pipeline code from the infrastructure it runs on. Pipelines and steps are plain Python functions decorated with @pipeline and @step; a 'stack' defines where they run (local, Kubernetes, Kubeflow, Airflow, SageMaker, Vertex AI and more) and which artifact store, experiment tracker or model registry to use. ZenML tracks artifacts, lineage and model versions in a central dashboard, so the same pipeline can move from a laptop to production by switching stacks.",
+    "image": "/zenml.png?height=120&width=120",
+    "logo": "/zenml.png?height=80&width=80",
+    "tags": [
+      "Python",
+      "ML",
+      "MLOps",
+      "Open Source",
+      "LLMOps"
+    ],
+    "stars": 5600,
+    "forks": 659,
+    "watchers": 5600,
+    "contributors": 144,
+    "license": "Apache-2.0",
+    "language": "Python",
+    "firstRelease": "2020",
+    "latestRelease": "0.97.0",
+    "website": "https://zenml.io",
+    "github": "https://github.com/zenml-io/zenml",
+    "documentation": "https://docs.zenml.io",
+    "category": "machine-learning",
+    "trending": false,
+    "featured": false,
+    "maintainer": "ZenML GmbH / community",
+    "usedBy": [],
+    "features": [
+      "Pipelines and steps defined with @pipeline and @step decorators",
+      "Pluggable stacks: run on local, Kubernetes, Kubeflow, Airflow, SageMaker, Vertex AI and more",
+      "Automatic artifact versioning, caching and lineage tracking",
+      "Model Control Plane for model versions and promotion",
+      "Integrations with MLflow, Weights & Biases, Hugging Face and others",
+      "Web dashboard for runs, artifacts and stacks"
+    ],
+    "pros": [
+      "Infrastructure-agnostic: switch orchestrators without rewriting pipelines",
+      "Strong lineage and artifact tracking out of the box",
+      "Large integration catalog across the ML tooling ecosystem",
+      "Simple Pythonic API"
+    ],
+    "cons": [
+      "Adds an abstraction layer on top of other orchestrators",
+      "Some collaboration and RBAC features are limited to ZenML Pro",
+      "Frequent releases mean APIs still evolve",
+      "Less suited for non-ML data engineering pipelines"
+    ],
+    "alternatives": [
+      "Kubeflow Pipelines",
+      "Metaflow",
+      "Flyte",
+      "Prefect"
+    ],
+    "installation": "# Install ZenML with the local server and dashboard\npip install \"zenml[server]\"\n\n# Start a local ZenML server and open the dashboard\nzenml login --local",
+    "quickStart": "from zenml import pipeline, step\n\n\n@step\ndef load_data() -> dict:\n    return {\"features\": [[1, 2], [3, 4]], \"labels\": [0, 1]}\n\n\n@step\ndef train_model(data: dict) -> None:\n    print(f\"Training on {len(data['features'])} samples\")\n\n\n@pipeline\ndef training_pipeline():\n    data = load_data()\n    train_model(data)\n\n\nif __name__ == \"__main__\":\n    training_pipeline()\n"
+  },
+  "apache-nifi": {
+    "name": "Apache NiFi",
+    "slug": "apache-nifi",
+    "description": "Apache NiFi is an open-source dataflow platform for routing, transforming and moving data between systems, designed visually in a web-based UI with guaranteed delivery and data provenance.",
+    "longDescription": "Apache NiFi originated at the US National Security Agency as 'Niagarafiles' and was donated to the Apache Software Foundation in 2014. Data flows are built by connecting processors on a drag-and-drop canvas; each piece of data (a FlowFile) is tracked end to end with full provenance. NiFi provides back pressure, prioritized queues, guaranteed delivery and hundreds of processors for databases, message queues, cloud storage and APIs, making it a common choice for data ingestion and ETL. NiFi 2.x added Python processors and a modernized UI.",
+    "image": "/nifi.svg?height=120&width=120",
+    "logo": "/nifi.svg?height=80&width=80",
+    "tags": [
+      "Java",
+      "ETL",
+      "Data Ingestion",
+      "Dataflow",
+      "Open Source",
+      "Low-Code"
+    ],
+    "stars": 6246,
+    "forks": 2979,
+    "watchers": 6246,
+    "contributors": 748,
+    "license": "Apache-2.0",
+    "language": "Java",
+    "firstRelease": "2014 (open-sourced, Apache TLP 2015)",
+    "latestRelease": "2.12.0",
+    "website": "https://nifi.apache.org",
+    "github": "https://github.com/apache/nifi",
+    "documentation": "https://nifi.apache.org/documentation/",
+    "category": "etl-tools",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Apache Software Foundation",
+    "usedBy": [],
+    "features": [
+      "Drag-and-drop flow design in a web UI",
+      "300+ built-in processors for databases, Kafka, cloud storage, HTTP and more",
+      "End-to-end data provenance for every FlowFile",
+      "Guaranteed delivery, back pressure and prioritized queues",
+      "Clustering for horizontal scale",
+      "Python processors (NiFi 2.x) and custom Java extensions",
+      "Flow versioning with NiFi Registry"
+    ],
+    "pros": [
+      "Visual design makes complex data routing easy to understand",
+      "Excellent data provenance and auditability",
+      "Robust delivery semantics for continuous ingestion",
+      "Mature Apache project with a large processor library"
+    ],
+    "cons": [
+      "Resource hungry (JVM, disk-based repositories)",
+      "Flows are harder to code-review and test than code-first pipelines",
+      "Not designed for complex task dependencies or batch scheduling like DAG orchestrators",
+      "Clustering and security configuration has a learning curve"
+    ],
+    "alternatives": [
+      "Mage",
+      "Apache Airflow",
+      "Kestra",
+      "Apache DolphinScheduler"
+    ],
+    "installation": "# Run NiFi with Docker (UI on https://localhost:8443/nifi)\ndocker run --name nifi -p 8443:8443 -d apache/nifi:latest\n\n# NiFi generates single-user credentials on first start\ndocker logs nifi | grep Generated",
+    "quickStart": "# NiFi flows are built in the web UI:\n# 1. Drag a GenerateFlowFile processor onto the canvas (set Custom Text to \"Hello, NiFi!\")\n# 2. Drag a PutFile processor and set Directory to /tmp/nifi-out\n# 3. Connect GenerateFlowFile -> PutFile on the 'success' relationship\n# 4. Auto-terminate the success and failure relationships of PutFile\n# 5. Start both processors and watch files appear in /tmp/nifi-out\n"
+  },
+  "mage": {
+    "name": "Mage",
+    "slug": "mage",
+    "description": "Mage is an open-source data pipeline tool for transforming and integrating data, combining a notebook-style editor with modular, testable code blocks in Python, SQL and R.",
+    "longDescription": "Mage (mage-ai) is a modern alternative to Airflow for data engineering. Pipelines are composed of blocks (data loaders, transformers, data exporters, sensors) written in Python, SQL or R and edited in an interactive, notebook-like UI that previews data as you build. Mage supports batch pipelines, streaming pipelines, data integrations based on Singer taps and targets, dbt models, triggers on schedules, events or API calls, and runs locally with Docker or on Kubernetes and cloud services.",
+    "image": "/mage.png?height=120&width=120",
+    "logo": "/mage.png?height=80&width=80",
+    "tags": [
+      "Python",
+      "SQL",
+      "ETL",
+      "Data Pipeline",
+      "Open Source",
+      "dbt"
+    ],
+    "stars": 8829,
+    "forks": 990,
+    "watchers": 8829,
+    "contributors": 163,
+    "license": "Apache-2.0",
+    "language": "Python",
+    "firstRelease": "2022",
+    "latestRelease": "0.9.79",
+    "website": "https://www.mage.ai",
+    "github": "https://github.com/mage-ai/mage-ai",
+    "documentation": "https://docs.mage.ai",
+    "category": "etl-tools",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Mage / community",
+    "usedBy": [],
+    "features": [
+      "Interactive notebook-style editor with live data previews",
+      "Modular blocks: data loaders, transformers, exporters and sensors",
+      "Python, SQL and R blocks in the same pipeline",
+      "Batch, streaming and data integration (Singer) pipelines",
+      "Native dbt support",
+      "Schedule, event and API triggers",
+      "Built-in data validation tests per block"
+    ],
+    "pros": [
+      "Fast feedback loop thanks to inline data previews",
+      "Easier onboarding than Airflow for data engineers",
+      "Reusable, testable blocks encourage clean pipeline code",
+      "Simple local setup with pip or Docker"
+    ],
+    "cons": [
+      "Smaller ecosystem and community than Airflow",
+      "Some advanced features are part of the commercial Mage Pro offering",
+      "UI-centric workflow may not suit every team's code review process",
+      "Less proven for very large-scale deployments"
+    ],
+    "alternatives": [
+      "Apache Airflow",
+      "Dagster",
+      "Prefect",
+      "Kestra",
+      "Apache NiFi"
+    ],
+    "installation": "# Install with pip and start a project (UI on http://localhost:6789)\npip install mage-ai\nmage start my_project\n\n# Or run with Docker\ndocker run -it -p 6789:6789 -v $(pwd):/home/src mageai/mageai /app/run_app.sh mage start my_project",
+    "quickStart": "# Data loader block\nif 'data_loader' not in globals():\n    from mage_ai.data_preparation.decorators import data_loader\n\nimport pandas as pd\n\n\n@data_loader\ndef load_data(*args, **kwargs):\n    return pd.DataFrame({'id': [1, 2, 3], 'value': [10, 20, 30]})\n\n\n# Transformer block (a separate file in the same pipeline)\nif 'transformer' not in globals():\n    from mage_ai.data_preparation.decorators import transformer\n\n\n@transformer\ndef transform(df, *args, **kwargs):\n    df['value_doubled'] = df['value'] * 2\n    return df\n"
+  },
+  "tekton": {
+    "name": "Tekton",
+    "slug": "tekton",
+    "description": "Tekton is an open-source, Kubernetes-native framework for building CI/CD systems, defining Tasks and Pipelines as Kubernetes custom resources that run each step in a container.",
+    "longDescription": "Tekton Pipelines grew out of Knative Build and is a graduated-style project of the Continuous Delivery Foundation. Steps, Tasks and Pipelines are Kubernetes Custom Resources, so pipelines are declared in YAML, scheduled by Kubernetes and scale with the cluster. Tekton is intentionally a set of building blocks: Tekton Triggers starts pipelines from events, Tekton Chains adds supply-chain security (signing and provenance), the Dashboard provides a UI, and products such as Red Hat OpenShift Pipelines are built on top of it.",
+    "image": "/tekton.png?height=120&width=120",
+    "logo": "/tekton.png?height=80&width=80",
+    "tags": [
+      "Kubernetes",
+      "CI/CD",
+      "Go",
+      "Container",
+      "Cloud Native",
+      "Open Source"
+    ],
+    "stars": 9074,
+    "forks": 1965,
+    "watchers": 9074,
+    "contributors": 452,
+    "license": "Apache-2.0",
+    "language": "Go (YAML CRDs)",
+    "firstRelease": "2018 (from Knative Build)",
+    "latestRelease": "1.17.0",
+    "website": "https://tekton.dev",
+    "github": "https://github.com/tektoncd/pipeline",
+    "documentation": "https://tekton.dev/docs/",
+    "category": "kubernetes",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Continuous Delivery Foundation / community",
+    "usedBy": [
+      "Red Hat OpenShift Pipelines",
+      "IBM Cloud Continuous Delivery"
+    ],
+    "features": [
+      "Tasks and Pipelines as Kubernetes Custom Resources",
+      "Each step runs in its own container",
+      "Reusable Tasks shared via Tekton Hub / Artifact Hub and bundles",
+      "Event-driven execution with Tekton Triggers",
+      "Supply-chain security with Tekton Chains (signing, SLSA provenance)",
+      "Workspaces and results for passing data between tasks",
+      "Tekton Dashboard and tkn CLI"
+    ],
+    "pros": [
+      "Truly Kubernetes-native: scales and integrates like any other workload",
+      "Vendor-neutral building blocks used by several commercial CI/CD products",
+      "Strong supply-chain security story",
+      "Highly composable and reusable tasks"
+    ],
+    "cons": [
+      "Verbose YAML and a steep learning curve",
+      "Requires a Kubernetes cluster to run anything",
+      "Low-level: you assemble your own CI/CD system from components",
+      "Basic UI compared to all-in-one CI products"
+    ],
+    "alternatives": [
+      "Argo Workflows",
+      "Jenkins",
+      "GitLabCI",
+      "Concourse"
+    ],
+    "installation": "# Install Tekton Pipelines on a Kubernetes cluster\nkubectl apply --filename https://infra.tekton.dev/tekton-releases/pipeline/latest/release.yaml\n\n# Install the tkn CLI (macOS)\nbrew install tektoncd-cli",
+    "quickStart": "apiVersion: tekton.dev/v1\nkind: Task\nmetadata:\n  name: hello\nspec:\n  steps:\n    - name: echo\n      image: alpine\n      script: |\n        #!/bin/sh\n        echo \"Hello World\"\n---\napiVersion: tekton.dev/v1\nkind: TaskRun\nmetadata:\n  name: hello-task-run\nspec:\n  taskRef:\n    name: hello\n"
+  },
+  "conductor": {
+    "name": "Conductor",
+    "slug": "conductor",
+    "description": "Conductor is an open-source, event-driven workflow orchestration engine originally built at Netflix to orchestrate microservices, now maintained as Conductor OSS for durable application and AI agent workflows.",
+    "longDescription": "Netflix created Conductor in 2016 to coordinate microservices without tightly coupling them. Workflows are defined as JSON (or via SDKs) and composed of system tasks (HTTP, event, switch, fork/join, sub-workflow, wait) and worker tasks implemented in any language that poll Conductor for work. The server persists workflow state, handles retries, timeouts and rate limits, and exposes a UI for searching and debugging executions. After Netflix stopped maintaining the original repository in 2023, development continued as the community-driven conductor-oss project, with Orkes offering a managed version.",
+    "image": "/conductor.jpg?height=120&width=120",
+    "logo": "/conductor.jpg?height=80&width=80",
+    "tags": [
+      "Java",
+      "Microservices",
+      "Durable Execution",
+      "JSON",
+      "Open Source"
+    ],
+    "stars": 32249,
+    "forks": 1023,
+    "watchers": 32249,
+    "contributors": 425,
+    "license": "Apache-2.0",
+    "language": "Java (server); SDKs for Java, Python, Go, JavaScript, C#",
+    "firstRelease": "2016 (Netflix); conductor-oss since 2023",
+    "latestRelease": "3.32.5",
+    "website": "https://conductor-oss.org",
+    "github": "https://github.com/conductor-oss/conductor",
+    "documentation": "https://docs.conductor-oss.org/",
+    "category": "microservices",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Conductor OSS community / Orkes",
+    "usedBy": [
+      "Netflix"
+    ],
+    "features": [
+      "JSON workflow definitions plus code-first SDKs",
+      "System tasks: HTTP, switch, fork/join, dynamic fork, sub-workflow, wait, event",
+      "Language-agnostic workers that poll for tasks",
+      "Durable state with retries, timeouts and rate limiting",
+      "Pluggable persistence (Redis, Postgres, MySQL, Cassandra) and indexing (Elasticsearch, OpenSearch)",
+      "Web UI for searching, visualizing and replaying executions"
+    ],
+    "pros": [
+      "Proven at Netflix scale for microservice orchestration",
+      "Workers can be written in any language",
+      "Visual workflow diagrams and powerful execution search",
+      "Flexible deployment with multiple persistence backends"
+    ],
+    "cons": [
+      "Running the server and its dependencies (database, index, queue) adds operational load",
+      "JSON workflow definitions can get verbose for complex logic",
+      "Project history split between Netflix and conductor-oss repositories",
+      "Smaller community than Temporal"
+    ],
+    "alternatives": [
+      "Temporal",
+      "Cadence",
+      "Camunda",
+      "Restate",
+      "AWS Step Functions"
+    ],
+    "installation": "# Run Conductor with the bundled UI (UI on http://localhost:5000, API on http://localhost:8080)\ndocker run -p 5000:5000 -p 8080:8080 conductoross/conductor:latest\n\n# Or with Docker Compose from the repository\ngit clone https://github.com/conductor-oss/conductor\ncd conductor\ndocker compose -f docker/docker-compose.yaml up",
+    "quickStart": "{\n  \"name\": \"hello_workflow\",\n  \"version\": 1,\n  \"schemaVersion\": 2,\n  \"tasks\": [\n    {\n      \"name\": \"get_greeting\",\n      \"taskReferenceName\": \"get_greeting_ref\",\n      \"type\": \"HTTP\",\n      \"inputParameters\": {\n        \"http_request\": {\n          \"uri\": \"https://example.com/api/greeting\",\n          \"method\": \"GET\"\n        }\n      }\n    }\n  ]\n}\n"
+  },
+  "aws-step-functions": {
+    "name": "AWS Step Functions",
+    "slug": "aws-step-functions",
+    "description": "AWS Step Functions is a fully managed, serverless workflow orchestration service that coordinates AWS services, Lambda functions and microservices using state machines defined in Amazon States Language.",
+    "longDescription": "Step Functions lets you build workflows as state machines described in the JSON-based Amazon States Language (ASL) or visually in Workflow Studio. States can invoke more than 200 AWS services directly, branch, run in parallel, map over large datasets (Distributed Map), wait for callbacks and retry with backoff. Standard workflows are durable for up to a year with exactly-once execution, while Express workflows target high-volume, short-lived event processing. Because it is fully managed, there is no infrastructure to operate, and you pay per state transition or per execution duration.",
+    "image": "/aws-step-functions.png?height=120&width=120",
+    "logo": "/aws-step-functions.png?height=80&width=80",
+    "tags": [
+      "Serverless",
+      "Cloud",
+      "AWS",
+      "Managed Service",
+      "State Machines"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary (managed AWS service)",
+    "language": "Amazon States Language (JSON/YAML); SDKs via AWS CDK",
+    "firstRelease": "2016-12",
+    "latestRelease": "Managed service (continuously updated)",
+    "website": "https://aws.amazon.com/step-functions/",
+    "github": "-",
+    "documentation": "https://docs.aws.amazon.com/step-functions/",
+    "category": "cloud-native",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Amazon Web Services",
+    "usedBy": [],
+    "features": [
+      "State machines defined in Amazon States Language or Workflow Studio (visual)",
+      "Direct integrations with 200+ AWS services",
+      "Standard (durable, up to 1 year) and Express (high-volume) workflows",
+      "Parallel, Choice, Map and Distributed Map states",
+      "Built-in retries, catch handlers and timeouts",
+      "Callback pattern with task tokens for human approval or external systems",
+      "Execution history and visual debugging in the console"
+    ],
+    "pros": [
+      "Fully managed and serverless: nothing to deploy or scale",
+      "Deep integration with the AWS ecosystem",
+      "Visual workflow design and execution inspection",
+      "Durable executions with high availability"
+    ],
+    "cons": [
+      "Locked into AWS",
+      "ASL JSON becomes hard to maintain for complex logic",
+      "Costs can grow quickly with many state transitions",
+      "Local development and testing is limited compared to code-first tools"
+    ],
+    "alternatives": [
+      "Temporal",
+      "Conductor",
+      "Inngest",
+      "Restate",
+      "Argo Workflows"
+    ],
+    "installation": "# Step Functions is a managed AWS service: nothing to install.\n# Create a state machine with the AWS CLI\naws stepfunctions create-state-machine \\\n  --name HelloWorld \\\n  --definition file://hello.asl.json \\\n  --role-arn arn:aws:iam::123456789012:role/StepFunctionsRole\n\n# Start an execution\naws stepfunctions start-execution --state-machine-arn <state-machine-arn>",
+    "quickStart": "{\n  \"Comment\": \"Hello World example\",\n  \"StartAt\": \"Greet\",\n  \"States\": {\n    \"Greet\": {\n      \"Type\": \"Pass\",\n      \"Result\": \"Hello, World!\",\n      \"End\": true\n    }\n  }\n}\n"
+  },
+  "windmill": {
+    "name": "Windmill",
+    "slug": "windmill",
+    "description": "Windmill is an open-source developer platform and workflow engine that turns scripts in Python, TypeScript, Go, Bash, SQL and more into workflows, scheduled jobs, webhooks and internal apps.",
+    "longDescription": "Windmill combines a script runner, a workflow engine and a low-code app builder in one self-hostable platform. Each script automatically gets an auto-generated UI, an API endpoint and scheduling; scripts can be composed into flows with branches, loops, approval steps, retries and error handlers. The engine is written in Rust on top of PostgreSQL and is designed for low overhead per job, making it suitable for both internal tooling and data pipelines. Windmill can be self-hosted with Docker or Kubernetes, or used as a managed cloud service.",
+    "image": "/windmill.png?height=120&width=120",
+    "logo": "/windmill.png?height=80&width=80",
+    "tags": [
+      "Python",
+      "TypeScript",
+      "Rust",
+      "Automation",
+      "Internal Tools",
+      "Open Source"
+    ],
+    "stars": 18082,
+    "forks": 1107,
+    "watchers": 18082,
+    "contributors": 172,
+    "license": "AGPL-3.0 (community edition) + proprietary Enterprise Edition",
+    "language": "Rust (engine); scripts in Python, TypeScript, Go, Bash, SQL and more",
+    "firstRelease": "2022",
+    "latestRelease": "1.821.0",
+    "website": "https://windmill.dev",
+    "github": "https://github.com/windmill-labs/windmill",
+    "documentation": "https://www.windmill.dev/docs/intro",
+    "category": "automation",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Windmill Labs / community",
+    "usedBy": [],
+    "features": [
+      "Scripts in Python, TypeScript, Go, Bash, SQL, PHP and more",
+      "Auto-generated UIs and webhooks for every script",
+      "Flow editor with branches, loops, approvals, retries and error handlers",
+      "Schedules and event triggers (webhooks, Kafka, email, etc.)",
+      "Low-code app builder for internal tools",
+      "Git sync, CLI and VS Code extension for code-first workflows",
+      "Rust + PostgreSQL engine optimized for low job overhead"
+    ],
+    "pros": [
+      "Covers scripts, workflows and internal UIs in one tool",
+      "Polyglot with automatic dependency management",
+      "High-performance engine with low per-job overhead",
+      "Simple self-hosting with Docker Compose"
+    ],
+    "cons": [
+      "AGPL license and some features gated behind the Enterprise Edition",
+      "Broad scope can feel overwhelming at first",
+      "Smaller ecosystem than long-established orchestrators",
+      "Fewer prebuilt data-engineering integrations than dedicated data tools"
+    ],
+    "alternatives": [
+      "n8n",
+      "Activepieces",
+      "Prefect",
+      "Temporal",
+      "Apache Airflow"
+    ],
+    "installation": "# Self-host with Docker Compose (UI on http://localhost)\ncurl https://raw.githubusercontent.com/windmill-labs/windmill/main/docker-compose.yml -o docker-compose.yml\ncurl https://raw.githubusercontent.com/windmill-labs/windmill/main/Caddyfile -o Caddyfile\ncurl https://raw.githubusercontent.com/windmill-labs/windmill/main/.env -o .env\ndocker compose up -d\n\n# Default login: admin@windmill.dev / changeme",
+    "quickStart": "# A Windmill Python script: the main() signature becomes the auto-generated UI and API\ndef main(name: str = \"world\", times: int = 1) -> str:\n    return \" \".join([f\"Hello, {name}!\"] * times)\n"
+  },
+  "activepieces": {
+    "name": "Activepieces",
+    "slug": "activepieces",
+    "description": "Activepieces is an open-source, self-hostable workflow automation platform and Zapier alternative with a no-code visual builder, hundreds of integrations ('pieces') and AI agent support.",
+    "longDescription": "Activepieces lets business and technical users build automations with a visual flow builder: a trigger (webhook, schedule or app event) followed by actions, branches, loops and code steps. Integrations are TypeScript packages called pieces that are open source and contributed by the community; many are also exposed as MCP servers for AI agents. Activepieces can be self-hosted with Docker or used as a cloud service, and offers enterprise features such as SSO, audit logs and embedding in other products.",
+    "image": "/activepieces.png?height=120&width=120",
+    "logo": "/activepieces.png?height=80&width=80",
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "Low-Code",
+      "No-Code",
+      "Automation",
+      "AI Agents",
+      "Open Source"
+    ],
+    "stars": 24831,
+    "forks": 4284,
+    "watchers": 24831,
+    "contributors": 494,
+    "license": "MIT (Community Edition) + commercial license for enterprise features",
+    "language": "TypeScript",
+    "firstRelease": "2023",
+    "latestRelease": "0.92.1",
+    "website": "https://www.activepieces.com",
+    "github": "https://github.com/activepieces/activepieces",
+    "documentation": "https://www.activepieces.com/docs",
+    "category": "low-code",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Activepieces Inc. / community",
+    "usedBy": [],
+    "features": [
+      "No-code visual flow builder with branches, loops and approvals",
+      "Hundreds of open-source integrations ('pieces') written in TypeScript",
+      "Code steps in TypeScript with npm packages",
+      "AI agents and MCP servers built on top of pieces",
+      "Webhooks, schedules and app event triggers",
+      "Self-hosting with Docker or managed cloud",
+      "Embedding and white-labeling for SaaS products (enterprise)"
+    ],
+    "pros": [
+      "Permissive MIT license for the community edition",
+      "Friendly for non-technical users while extensible by developers",
+      "Fast-growing integration catalog",
+      "Easy self-hosting"
+    ],
+    "cons": [
+      "Not designed for heavy data processing or long-running compute jobs",
+      "Fewer integrations than Zapier or Make",
+      "Some governance features require the paid edition",
+      "Younger project with a fast-changing feature set"
+    ],
+    "alternatives": [
+      "n8n",
+      "Pipedream",
+      "Workato",
+      "Windmill"
+    ],
+    "installation": "# Self-host with Docker Compose\ngit clone https://github.com/activepieces/activepieces.git\ncd activepieces\nsh tools/deploy.sh\ndocker compose -p activepieces up -d\n\n# Then open the URL printed by the deploy script and create an admin account",
+    "quickStart": "# Activepieces flows are built in the visual editor:\n# 1. Create a new flow and choose a trigger, e.g. Webhook or Schedule (every day at 9:00)\n# 2. Add an action such as Slack > Send Message, or an HTTP request\n# 3. Map data from the trigger into the action using the data selector\n# 4. Test each step, then click Publish to activate the flow\n"
+  },
+  "concourse": {
+    "name": "Concourse",
+    "slug": "concourse",
+    "description": "Concourse is an open-source, container-based automation system written in Go, mostly used for CI/CD, where pipelines of resources, jobs and tasks are declared in YAML.",
+    "longDescription": "Concourse was created in 2014 at Pivotal to build Cloud Foundry. Pipelines are declarative YAML files built from three primitives: resources (git repos, images, S3 buckets, time), jobs and tasks. Every task runs in a fresh container, which makes builds reproducible and keeps workers stateless. Pipelines are managed with the fly CLI and visualized in a web UI as a dependency graph, encouraging pipelines-as-code with no click-ops configuration.",
+    "image": "/concourse.svg?height=120&width=120",
+    "logo": "/concourse.svg?height=80&width=80",
+    "tags": [
+      "Go",
+      "CI/CD",
+      "Container",
+      "YAML",
+      "Open Source"
+    ],
+    "stars": 7911,
+    "forks": 904,
+    "watchers": 7911,
+    "contributors": 605,
+    "license": "Apache-2.0",
+    "language": "Go (YAML pipelines)",
+    "firstRelease": "2014",
+    "latestRelease": "8.3.1",
+    "website": "https://concourse-ci.org",
+    "github": "https://github.com/concourse/concourse",
+    "documentation": "https://concourse-ci.org/docs.html",
+    "category": "ci-cd",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Concourse community (originally Pivotal / VMware)",
+    "usedBy": [
+      "Cloud Foundry"
+    ],
+    "features": [
+      "Declarative YAML pipelines built from resources, jobs and tasks",
+      "Every task runs in an isolated container",
+      "Pluggable resource types for git, registries, S3, time and more",
+      "fly CLI for setting pipelines and running one-off builds",
+      "Pipeline visualization as a dependency graph",
+      "Stateless workers that scale horizontally"
+    ],
+    "pros": [
+      "Highly reproducible builds through container isolation",
+      "Pipelines fully defined as code with no UI configuration",
+      "Simple, consistent mental model with only three primitives",
+      "Clear visualization of how artifacts flow through the pipeline"
+    ],
+    "cons": [
+      "Smaller ecosystem and community than Jenkins or GitHub Actions",
+      "Steep initial learning curve for the resource model",
+      "Running workers and the web/ATC node requires operations effort",
+      "Fewer built-in conveniences (e.g. matrix builds) than mainstream CI services"
+    ],
+    "alternatives": [
+      "Jenkins",
+      "GitLabCI",
+      "Tekton",
+      "Argo Workflows"
+    ],
+    "installation": "# Run Concourse locally with Docker Compose (UI on http://localhost:8080, user test / test)\ncurl -O https://concourse-ci.org/docker-compose.yml\ndocker compose up -d\n\n# Download the fly CLI from the UI, then log in\nfly -t tutorial login -c http://localhost:8080 -u test -p test",
+    "quickStart": "# hello-world.yml\njobs:\n  - name: hello-world-job\n    plan:\n      - task: hello-world-task\n        config:\n          platform: linux\n          image_resource:\n            type: registry-image\n            source:\n              repository: busybox\n          run:\n            path: echo\n            args: [\"Hello world!\"]\n\n# fly -t tutorial set-pipeline -p hello-world -c hello-world.yml\n# fly -t tutorial unpause-pipeline -p hello-world\n"
+  },
+  "apache-dolphinscheduler": {
+    "name": "Apache DolphinScheduler",
+    "slug": "apache-dolphinscheduler",
+    "description": "Apache DolphinScheduler is a distributed, extensible data orchestration platform with a visual DAG editor for building, scheduling and monitoring batch and data workflows.",
+    "longDescription": "DolphinScheduler was open-sourced in 2019 (as EasyScheduler) and became an Apache top-level project in 2021. Workflows are designed as DAGs in a drag-and-drop web UI, or as code with the Python SDK, and support a wide range of task types including Shell, SQL, Python, Spark, Flink, Hive, DataX, Kubernetes and sub-processes. Its decentralized master/worker architecture provides high availability and horizontal scaling, and it adds multi-tenancy, resource management, alerting and complement (backfill) runs, making it popular for big-data batch scheduling.",
+    "image": "/dolphinscheduler.svg?height=120&width=120",
+    "logo": "/dolphinscheduler.svg?height=80&width=80",
+    "tags": [
+      "Java",
+      "Batch Processing",
+      "Data Pipeline",
+      "Big Data",
+      "Low-Code",
+      "Open Source"
+    ],
+    "stars": 14506,
+    "forks": 5100,
+    "watchers": 14506,
+    "contributors": 693,
+    "license": "Apache-2.0",
+    "language": "Java",
+    "firstRelease": "2019 (Apache TLP 2021)",
+    "latestRelease": "3.4.3",
+    "website": "https://dolphinscheduler.apache.org",
+    "github": "https://github.com/apache/dolphinscheduler",
+    "documentation": "https://dolphinscheduler.apache.org/en-us/docs/latest",
+    "category": "batch-processing",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Apache Software Foundation",
+    "usedBy": [],
+    "features": [
+      "Visual drag-and-drop DAG editor",
+      "Workflows as code with the Python SDK (PyDolphinScheduler)",
+      "Task types for Shell, SQL, Python, Spark, Flink, Hive, DataX, Kubernetes and more",
+      "Decentralized master/worker architecture with high availability",
+      "Multi-tenancy, projects and resource center",
+      "Backfill (complement data), pause/resume and failure recovery",
+      "Alerting via email, Slack, DingTalk, WeChat and others"
+    ],
+    "pros": [
+      "Easy for teams that prefer a visual workflow designer",
+      "Built-in support for big-data engines",
+      "Scales horizontally with high availability",
+      "Strong multi-tenant features for shared platforms"
+    ],
+    "cons": [
+      "Heavier deployment (registry such as ZooKeeper, database, master and worker servers)",
+      "Community and documentation are strongest in Chinese",
+      "UI-defined workflows are harder to version and review than pure code",
+      "Smaller ecosystem outside the big-data space"
+    ],
+    "alternatives": [
+      "Apache Airflow",
+      "Luigi",
+      "Kestra",
+      "Apache NiFi"
+    ],
+    "installation": "# Run the standalone server with Docker\nexport DOLPHINSCHEDULER_VERSION=3.4.3\ndocker run --name dolphinscheduler-standalone-server -p 12345:12345 -p 25333:25333 -d \\\n  apache/dolphinscheduler-standalone-server:\"${DOLPHINSCHEDULER_VERSION}\"\n\n# UI: http://localhost:12345/dolphinscheduler/ui (admin / dolphinscheduler123)",
+    "quickStart": "# pip install apache-dolphinscheduler\nfrom pydolphinscheduler.core.workflow import Workflow\nfrom pydolphinscheduler.tasks.shell import Shell\n\nwith Workflow(name=\"tutorial\", schedule=\"0 0 0 * * ? *\", start_time=\"2024-01-01\") as workflow:\n    extract = Shell(name=\"extract\", command=\"echo extract\")\n    load = Shell(name=\"load\", command=\"echo load\")\n    extract >> load\n    workflow.submit()\n"
+  },
+  "inngest": {
+    "name": "Inngest",
+    "slug": "inngest",
+    "description": "Inngest is an event-driven durable execution platform that lets developers write reliable, multi-step background functions and AI workflows in TypeScript, Python or Go, running on serverless, servers or the edge.",
+    "longDescription": "With Inngest, functions are triggered by events or schedules and broken into steps (step.run, step.sleep, step.waitForEvent). Each step is retried and memoized independently, so long-running workflows survive failures and deploys without managing queues or workers. Inngest calls your existing HTTP endpoints, which makes it work on serverless platforms such as Vercel, Netlify or AWS Lambda as well as on long-running servers. Flow control features like concurrency limits, throttling, debouncing, rate limiting and prioritization are built in, and a local Dev Server provides a UI for testing.",
+    "image": "/inngest.png?height=120&width=120",
+    "logo": "/inngest.png?height=80&width=80",
+    "tags": [
+      "TypeScript",
+      "Python",
+      "Go",
+      "Event Driven",
+      "Serverless",
+      "Durable Execution"
+    ],
+    "stars": 5905,
+    "forks": 370,
+    "watchers": 5905,
+    "contributors": 53,
+    "license": "SSPL with delayed Apache-2.0 publication (server); SDKs Apache-2.0",
+    "language": "Go (server); SDKs for TypeScript, Python, Go, Kotlin",
+    "firstRelease": "2021",
+    "latestRelease": "1.45.1",
+    "website": "https://www.inngest.com",
+    "github": "https://github.com/inngest/inngest",
+    "documentation": "https://www.inngest.com/docs",
+    "category": "event-driven",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Inngest Inc.",
+    "usedBy": [],
+    "features": [
+      "Event- and cron-triggered functions",
+      "Durable steps: step.run, step.sleep, step.waitForEvent, step.invoke",
+      "Automatic retries and memoization per step",
+      "Flow control: concurrency, throttling, rate limiting, debounce, priority",
+      "Works with serverless platforms over HTTP (no workers to manage)",
+      "Local Dev Server with a UI for testing and replay",
+      "AI workflow helpers (step.ai) for LLM calls"
+    ],
+    "pros": [
+      "Great developer experience for TypeScript and serverless apps",
+      "No queues or worker infrastructure to manage",
+      "Powerful built-in flow control",
+      "Durable workflows without a separate orchestration DSL"
+    ],
+    "cons": [
+      "Server license is source-available (SSPL), not OSI open source",
+      "Self-hosting is newer than the managed cloud offering",
+      "Less suited for heavy data/ETL workloads",
+      "Pricing for the cloud service is based on executions/steps"
+    ],
+    "alternatives": [
+      "Temporal",
+      "Hatchet",
+      "Restate",
+      "AWS Step Functions",
+      "Pipedream"
+    ],
+    "installation": "# Install the SDK\nnpm install inngest\n\n# Run the local Dev Server (UI on http://localhost:8288)\nnpx inngest-cli@latest dev",
+    "quickStart": "import { Inngest } from \"inngest\";\n\nexport const inngest = new Inngest({ id: \"my-app\" });\n\nexport const helloWorld = inngest.createFunction(\n  { id: \"hello-world\" },\n  { event: \"test/hello.world\" },\n  async ({ event, step }) => {\n    await step.sleep(\"wait-a-moment\", \"1s\");\n    return { message: `Hello ${event.data.email}!` };\n  }\n);\n\n// Serve it from your framework, e.g. Next.js: serve({ client: inngest, functions: [helloWorld] })\n"
+  },
+  "restate": {
+    "name": "Restate",
+    "slug": "restate",
+    "description": "Restate is a lightweight durable execution runtime for building resilient services, workflows and AI agents, with SDKs for TypeScript, Java, Kotlin, Python, Go and Rust.",
+    "longDescription": "Restate sits in front of your services as a single-binary server written in Rust. It persists every invocation and the results of side effects in a journal, so handlers resume exactly where they left off after crashes, deploys or timeouts. Beyond workflows, Restate offers durable RPC between services, virtual objects (keyed, stateful entities with single-writer semantics), durable timers and promises, and idempotent request handling. Services run anywhere, including containers, Kubernetes or serverless platforms like AWS Lambda.",
+    "image": "/restate.jpg?height=120&width=120",
+    "logo": "/restate.jpg?height=80&width=80",
+    "tags": [
+      "TypeScript",
+      "Java",
+      "Python",
+      "Go",
+      "Rust",
+      "Durable Execution",
+      "Microservices"
+    ],
+    "stars": 4503,
+    "forks": 212,
+    "watchers": 4503,
+    "contributors": 51,
+    "license": "Business Source License 1.1 (server); SDKs MIT",
+    "language": "Rust (server); SDKs for TypeScript, Java, Kotlin, Python, Go, Rust",
+    "firstRelease": "2023 (1.0 in 2024)",
+    "latestRelease": "1.7.13",
+    "website": "https://restate.dev",
+    "github": "https://github.com/restatedev/restate",
+    "documentation": "https://docs.restate.dev",
+    "category": "microservices",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Restate GmbH",
+    "usedBy": [],
+    "features": [
+      "Durable execution via a persistent journal of steps and side effects",
+      "Durable RPC and messaging between services",
+      "Virtual objects: keyed, stateful entities with single-writer guarantees",
+      "Workflows with durable timers, promises and signals",
+      "Idempotency keys and exactly-once semantics for handlers",
+      "Single binary server; services run on containers, Kubernetes or AWS Lambda",
+      "UI and CLI for inspecting invocations and state"
+    ],
+    "pros": [
+      "Lightweight: one binary, no external database required",
+      "Low latency suitable for request/response paths, not just background jobs",
+      "Unified model for workflows, RPC and state",
+      "Works well with serverless deployments"
+    ],
+    "cons": [
+      "Server uses the Business Source License rather than an OSI license",
+      "Younger project with a smaller community",
+      "Requires adopting the SDK programming model in services",
+      "Fewer production case studies than Temporal"
+    ],
+    "alternatives": [
+      "Temporal",
+      "Inngest",
+      "Hatchet",
+      "Cadence",
+      "Conductor"
+    ],
+    "installation": "# Run the Restate server locally\nnpx @restatedev/restate-server\n\n# Or with Homebrew\nbrew install restatedev/tap/restate-server restatedev/tap/restate\nrestate-server\n\n# Install the TypeScript SDK\nnpm install @restatedev/restate-sdk",
+    "quickStart": "import * as restate from \"@restatedev/restate-sdk\";\n\nconst greeter = restate.service({\n  name: \"Greeter\",\n  handlers: {\n    greet: async (ctx: restate.Context, name: string) => {\n      // Side effects are journaled and not repeated on retry\n      await ctx.run(\"send notification\", () => console.log(`Notifying ${name}`));\n      return `Hello ${name}!`;\n    },\n  },\n});\n\nrestate.endpoint().bind(greeter).listen(9080);\n// Register it: restate deployments register http://localhost:9080\n"
+  },
+  "hatchet": {
+    "name": "Hatchet",
+    "slug": "hatchet",
+    "description": "Hatchet is an open-source, Postgres-based platform for running background tasks, durable workflows and AI agents at scale, with SDKs for Python, TypeScript and Go.",
+    "longDescription": "Hatchet replaces traditional task queues like Celery or BullMQ with a durable, observable orchestration engine. Tasks and workflows are defined in code and executed by workers you run; Hatchet handles queueing, retries, timeouts, scheduling and DAG dependencies, and persists everything in PostgreSQL. It offers fairness and concurrency controls (per-key concurrency, rate limits, priorities), event triggers, cron schedules, durable sleep and wait-for-event, plus a real-time dashboard for monitoring runs. Hatchet can be self-hosted or used through Hatchet Cloud.",
+    "image": "/hatchet.png?height=120&width=120",
+    "logo": "/hatchet.png?height=80&width=80",
+    "tags": [
+      "Go",
+      "Python",
+      "TypeScript",
+      "Event Driven",
+      "Task Queue",
+      "Open Source"
+    ],
+    "stars": 8042,
+    "forks": 515,
+    "watchers": 8042,
+    "contributors": 89,
+    "license": "MIT",
+    "language": "Go (engine); SDKs for Python, TypeScript, Go",
+    "firstRelease": "2023",
+    "latestRelease": "0.107.0",
+    "website": "https://hatchet.run",
+    "github": "https://github.com/hatchet-dev/hatchet",
+    "documentation": "https://docs.hatchet.run",
+    "category": "event-driven",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Hatchet Technologies / community",
+    "usedBy": [],
+    "features": [
+      "Durable tasks and DAG workflows defined in code",
+      "Postgres-backed queueing with retries and timeouts",
+      "Concurrency, rate limiting and priority controls per key",
+      "Event triggers, cron schedules and durable sleep/wait-for-event",
+      "Real-time dashboard with logs and run history",
+      "Self-hosted (Hatchet Lite / Helm) or managed Hatchet Cloud"
+    ],
+    "pros": [
+      "MIT license and simple Postgres-only dependency",
+      "Good replacement for Celery/BullMQ with better observability",
+      "Strong fairness and concurrency controls for multi-tenant workloads",
+      "Modern SDKs with type safety"
+    ],
+    "cons": [
+      "Young project with frequent API changes",
+      "Smaller ecosystem and community than Temporal",
+      "Postgres can become a bottleneck at very high throughput without tuning",
+      "Fewer integrations for data engineering use cases"
+    ],
+    "alternatives": [
+      "Temporal",
+      "Inngest",
+      "Restate",
+      "Prefect"
+    ],
+    "installation": "# Install the Python SDK\npip install hatchet-sdk\n\n# Self-host Hatchet Lite (see docs) or create a token on Hatchet Cloud\nexport HATCHET_CLIENT_TOKEN=<your-token>",
+    "quickStart": "from hatchet_sdk import Context, EmptyModel, Hatchet\n\nhatchet = Hatchet()\n\n\n@hatchet.task(name=\"SimpleTask\")\ndef simple(input: EmptyModel, ctx: Context) -> dict[str, str]:\n    return {\"message\": \"Hello, world!\"}\n\n\ndef main() -> None:\n    worker = hatchet.worker(\"test-worker\", workflows=[simple])\n    worker.start()\n\n\nif __name__ == \"__main__\":\n    main()\n"
   }
 }
