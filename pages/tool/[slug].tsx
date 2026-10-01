@@ -1,7 +1,4 @@
-"use client"
-
 import { useState } from "react"
-import Head from "next/head"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/router"
@@ -27,39 +24,32 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getToolBySlug, ToolDetails } from "@/utils/getToolData"
+import type { GetStaticPaths, GetStaticProps } from "next"
+import { getToolData, ToolDetails } from "@/utils/getToolData"
+import Seo from "@/components/seo"
+import { absoluteUrl, toolSlug } from "@/lib/site"
+import toolsList from "@/data/tools.json"
 import AppHeader from "@/components/app-header"
+import SiteFooter from "@/components/site-footer"
 
-// Mock data - in a real app, this would come from an API or database
-const getToolData = (slug: string) => {
-  const tool = getToolBySlug(slug)
-  if (!tool) {
-    return null
-  }
-  return tool
+type RelatedTool = { slug: string; name: string }
+
+interface ToolDetailProps {
+  tool: ToolDetails & { slug: string }
+  alternatives: Array<{ name: string; slug: string | null }>
+  comparisons: RelatedTool[]
 }
 
+function metaDescription(tool: ToolDetails) {
+  const base = `${tool.name}: ${tool.description}`
+  if (base.length <= 155) return base
+  return `${base.slice(0, 152).replace(/\s+\S*$/, "")}...`
+}
 
-export default function ToolDetail() {
+export default function ToolDetail({ tool, alternatives, comparisons }: ToolDetailProps) {
   const router = useRouter()
-  const { slug } = router.query
   const [activeTab, setActiveTab] = useState("overview")
   const [isBookmarked, setIsBookmarked] = useState(false)
-
-  const tool = getToolBySlug(slug as string) as ToolDetails | null
-
-  if (!tool) {
-    return (
-      <div className="min-h-screen bg-gradient-pattern flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold mb-4">Tool not found</h1>
-          <Link href="/" className="text-orange-500 hover:text-orange-600">
-            Return to home
-          </Link>
-        </div>
-      </div>
-    )
-  }
 
   const isValidUrl = (url?: string) => typeof url === "string" && /^https?:\/\//i.test(url)
   const hasGithub = isValidUrl(tool.github)
@@ -68,13 +58,42 @@ export default function ToolDetail() {
     navigator.clipboard.writeText(text)
   }
 
+  const categorySlug = tool.category.toLowerCase().replace(/\s+/g, "-")
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: tool.name,
+      description: tool.longDescription || tool.description,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Cross-platform",
+      url: absoluteUrl(`/tool/${tool.slug}`),
+      ...(isValidUrl(tool.website) ? { sameAs: [tool.website, ...(hasGithub ? [tool.github] : [])] } : {}),
+      ...(tool.license ? { license: tool.license } : {}),
+      ...(tool.logo ? { image: absoluteUrl(tool.logo.split("?")[0]) } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Categories", item: absoluteUrl("/categories") },
+        { "@type": "ListItem", position: 3, name: tool.category, item: absoluteUrl(`/categories/${categorySlug}`) },
+        { "@type": "ListItem", position: 4, name: tool.name, item: absoluteUrl(`/tool/${tool.slug}`) },
+      ],
+    },
+  ]
+
   return (
     <>
-      <Head>
-        <title>{`${tool.name} - FlowHub`}</title>
-        <meta name="description" content={tool.description} />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo
+        title={`${tool.name}: Features, Pros & Cons | FlowHub`}
+        description={metaDescription(tool)}
+        path={`/tool/${tool.slug}`}
+        image={tool.logo}
+        type="article"
+        jsonLd={jsonLd}
+      />
 
       <div className="min-h-screen bg-gradient-pattern">
         {/* Decorative elements */}
@@ -95,7 +114,7 @@ export default function ToolDetail() {
             </Link>
             <ChevronRight className="h-4 w-4 text-gray-400" />
             <Link
-              href={`/categories/${tool.category.toLowerCase().replace(/\s+/g, "-")}`}
+              href={`/categories/${categorySlug}`}
               className="text-gray-500 hover:text-orange-600 transition-colors"
             >
               {tool.category}
@@ -477,114 +496,102 @@ export default function ToolDetail() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {tool.alternatives.map((alternative) => (
-                        <Link
-                          key={alternative}
-                          href={`/tool/${alternative.toLowerCase()}`}
-                          className="flex items-center gap-3 p-4 rounded-lg border border-gray-200 hover:border-orange-300 hover:bg-orange-50 transition-all"
-                        >
-                          <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
-                            <Code className="h-5 w-5 text-gray-600" />
+                      {alternatives.map((alternative) => {
+                        const content = (
+                          <>
+                            <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center">
+                              <Code className="h-5 w-5 text-gray-600" />
+                            </div>
+                            <div>
+                              <h4 className="font-medium">{alternative.name}</h4>
+                              <p className="text-sm text-gray-600">Alternative workflow tool</p>
+                            </div>
+                          </>
+                        )
+                        return alternative.slug ? (
+                          <Link
+                            key={alternative.name}
+                            href={`/tool/${alternative.slug}`}
+                            className="flex items-center gap-3 p-4 rounded-lg border border-gray-200 hover:border-orange-300 hover:bg-orange-50 transition-all"
+                          >
+                            {content}
+                            <ChevronRight className="h-4 w-4 text-gray-400 ml-auto" />
+                          </Link>
+                        ) : (
+                          <div key={alternative.name} className="flex items-center gap-3 p-4 rounded-lg border border-gray-200">
+                            {content}
                           </div>
-                          <div>
-                            <h4 className="font-medium">{alternative}</h4>
-                            <p className="text-sm text-gray-600">Alternative workflow tool</p>
-                          </div>
-                          <ChevronRight className="h-4 w-4 text-gray-400 ml-auto" />
-                        </Link>
-                      ))}
+                        )
+                      })}
                     </div>
                   </CardContent>
                 </Card>
               </TabsContent>
             </Tabs>
           </section>
+
+          {comparisons.length > 0 && (
+            <section className="mt-12">
+              <h2 className="text-2xl font-bold mb-2">Compare {tool.name} with other tools</h2>
+              <p className="text-gray-600 mb-6">
+                See how {tool.name} stacks up against other workflow orchestration engines, feature by feature.
+              </p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {comparisons.map((other) => (
+                  <li key={other.slug}>
+                    <Link
+                      href={`/compare/${[tool.slug, other.slug].sort().join("-vs-")}`}
+                      className="flex items-center justify-between p-4 rounded-lg border border-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50 transition-all"
+                    >
+                      <span className="font-medium">
+                        {tool.name} vs {other.name}
+                      </span>
+                      <ChevronRight className="h-4 w-4 text-gray-400" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </main>
 
-        <footer className="border-t bg-white relative z-10 mt-16">
-          <div className="container py-12">
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 mb-8">
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  About
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Our Mission
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Resources
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="https://www.workflows.guru/tutorials" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Guides
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Community
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="https://github.com/workflows-guru" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      GitHub
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="https://bsky.app/profile/workflows.guru" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Bluesky
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Legal
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="#" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Privacy Policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="border-t pt-8">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="relative w-8 h-8 bg-gradient-to-r from-orange-500 to-pink-500 rounded-lg flex items-center justify-center shadow-md">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                      <path d="M13 5v14" />
-                    </svg>
-                  </div>
-                  <span className="font-medium">FlowHub</span>
-                </div>
-                <p className="text-sm text-gray-500"> 2025 FlowHub. All rights reserved. By <a href="https://www.workflows.guru" target="_blank" className="text-orange-600 hover:text-orange-800 transition-colors">Workflows Guru</a></p>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   )
+}
+
+const nameToSlug = (() => {
+  const map = new Map<string, string>()
+  for (const [slug, t] of Object.entries(getToolData() as Record<string, ToolDetails>)) {
+    map.set(t.name.toLowerCase(), slug)
+    map.set(slug, slug)
+    map.set(t.name.toLowerCase().replace(/^apache\s+/, ""), slug)
+  }
+  return map
+})()
+
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: Object.keys(getToolData()).map((slug) => ({ params: { slug } })),
+  fallback: false,
+})
+
+export const getStaticProps: GetStaticProps<ToolDetailProps> = async ({ params }) => {
+  const slug = String(params?.slug)
+  const all = getToolData() as Record<string, ToolDetails>
+  const tool = all[slug]
+  if (!tool) return { notFound: true }
+
+  const alternatives = (tool.alternatives || []).map((name: string) => {
+    const key = name.toLowerCase().replace(/^apache\s+/, "")
+    const resolved = nameToSlug.get(name.toLowerCase()) ?? nameToSlug.get(key) ?? null
+    return { name, slug: resolved && resolved !== slug ? resolved : null }
+  })
+
+  const comparable = toolsList.filter((t) => t.allow_compare !== false).map((t) => toolSlug(t.name))
+  const comparisons = comparable.includes(slug)
+    ? comparable.filter((s) => s !== slug && all[s]).map((s) => ({ slug: s, name: all[s].name }))
+    : []
+
+  return { props: { tool: { ...tool, slug }, alternatives, comparisons } }
 }

@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react"
-import Head from "next/head"
+import type { GetStaticPaths, GetStaticProps } from "next"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { ArrowLeft, GitCompare, Check, X, AlertTriangle } from "lucide-react"
@@ -9,6 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import AppHeader from "@/components/app-header"
+import SiteFooter from "@/components/site-footer"
+import Seo from "@/components/seo"
+import { absoluteUrl, toolSlug } from "@/lib/site"
 import { getToolData, ToolDetails } from "@/utils/getToolData"
 import tools from "@/data/tools.json"
 import comparisonData from "@/data/comparison.json"
@@ -61,141 +63,84 @@ function getStatusColor(status: string) {
   }
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  yes: "Yes",
+  partial: "Partial",
+  no: "No",
+  depends: "Depends",
+  optional: "Optional",
+  recommended: "Recommended",
+}
+
+const comparableTools = tools
+  .filter(tool => tool.allow_compare !== false)
+  .map(tool => ({
+    id: tool.id,
+    name: tool.name,
+    slug: toolSlug(tool.name),
+  }))
+
+// One canonical URL per pair: slugs in alphabetical order.
+function canonicalPair(a: string, b: string) {
+  return [a, b].sort().join("-vs-")
+}
+
 function parseToolsFromUrl(toolsParam: string): [string, string] | null {
-  const parts = toolsParam.split('-vs-')
-  if (parts.length !== 2) return null
-  
-  const [tool1, tool2] = parts
-  if (!tool1 || !tool2) return null
-  
-  return [tool1.toLowerCase(), tool2.toLowerCase()]
+  const parts = toolsParam.toLowerCase().split("-vs-")
+  if (parts.length !== 2 || !parts[0] || !parts[1]) return null
+  return [parts[0], parts[1]]
 }
 
-function generateCompareUrl(tool1: string, tool2: string): string {
-  return `/compare/${tool1.toLowerCase()}-vs-${tool2.toLowerCase()}`
+interface ComparePageProps {
+  tool1: string
+  tool2: string
+  tool1Details: ToolDetails
+  tool2Details: ToolDetails
 }
 
-export default function ComparePage() {
+export default function ComparePage({ tool1: initialTool1, tool2: initialTool2, tool1Details, tool2Details }: ComparePageProps) {
   const router = useRouter()
-  const [tool1, setTool1] = useState<string>("")
-  const [tool2, setTool2] = useState<string>("")
-  const [showComparison, setShowComparison] = useState(false)
-  const [tool1Details, setTool1Details] = useState<ToolDetails | null>(null)
-  const [tool2Details, setTool2Details] = useState<ToolDetails | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  const availableTools = tools
-    .filter(tool => tool.allow_compare !== false)
-    .map(tool => ({
-      id: tool.id,
-      name: tool.name,
-      slug: tool.name.toLowerCase().replace(/\s+/g, '-')
-    }))
-
-  useEffect(() => {
-    if (router.isReady && router.query.tools) {
-      const toolsParam = Array.isArray(router.query.tools) ? router.query.tools[0] : router.query.tools
-      const parsedTools = parseToolsFromUrl(toolsParam)
-      
-      if (parsedTools) {
-        const [parsedTool1, parsedTool2] = parsedTools
-        
-        // Validate that the tools exist in our data
-        const validTool1 = availableTools.find(t => t.slug === parsedTool1)
-        const validTool2 = availableTools.find(t => t.slug === parsedTool2)
-        
-        if (validTool1 && validTool2 && validTool1.slug !== validTool2.slug) {
-          setTool1(validTool1.slug)
-          setTool2(validTool2.slug)
-          
-          // Auto-start comparison
-          const allTools = getToolData() as Record<string, ToolDetails>
-          setTool1Details(allTools[validTool1.slug] || null)
-          setTool2Details(allTools[validTool2.slug] || null)
-          setShowComparison(true)
-        }
-      }
-      setIsLoading(false)
-    } else if (router.isReady) {
-      setIsLoading(false)
-    }
-  }, [router.isReady, router.query.tools])
-
-  const handleTool1Change = (value: string) => {
-    setTool1(value)
-    if (value === tool2) {
-      setTool2("")
-    }
-    setShowComparison(false)
-  }
-
-  const handleTool2Change = (value: string) => {
-    setTool2(value)
-    if (value === tool1) {
-      setTool1("")
-    }
-    setShowComparison(false)
-  }
-
-  const handleStartComparison = () => {
-    if (tool1 && tool2 && tool1 !== tool2) {
-      const allTools = getToolData() as Record<string, ToolDetails>
-      setTool1Details(allTools[tool1] || null)
-      setTool2Details(allTools[tool2] || null)
-      setShowComparison(true)
-      
-      // Update URL to reflect the comparison
-      const url = generateCompareUrl(tool1, tool2)
-      router.push(url, undefined, { shallow: true })
-    }
-  }
+  const tool1 = initialTool1
+  const tool2 = initialTool2
 
   const getToolComparisonStatus = (feature: ComparisonFeature, toolSlug: string): "yes" | "partial" | "no" | "depends" | "optional" | "recommended" => {
     const status = feature.tools[toolSlug] || "no"
     return status as "yes" | "partial" | "no" | "depends" | "optional" | "recommended"
   }
 
-  const filteredTools1 = availableTools.filter(tool => tool.slug !== tool2)
-  const filteredTools2 = availableTools.filter(tool => tool.slug !== tool1)
+  const features = comparisonData.features as ComparisonFeature[]
+  const supported = (slug: string) => features.filter(f => getToolComparisonStatus(f, slug) === "yes").length
+  const mandatory = features.filter(f => f.mandatory?.toLowerCase().includes("yes"))
+  const mandatoryMet = (slug: string) => mandatory.filter(f => getToolComparisonStatus(f, slug) === "yes").length
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading comparison...</p>
-        </div>
-      </div>
-    )
-  }
+  const relatedComparisons = comparableTools
+    .filter(t => t.slug !== tool1 && t.slug !== tool2)
+    .flatMap(t => [
+      { slug: canonicalPair(tool1, t.slug), label: `${tool1Details.name} vs ${t.name}` },
+      { slug: canonicalPair(tool2, t.slug), label: `${tool2Details.name} vs ${t.name}` },
+    ])
+
+  const pairName = `${tool1Details.name} vs ${tool2Details.name}`
+  const path = `/compare/${canonicalPair(tool1, tool2)}`
+  const description = `${pairName}: compare ${features.length} workflow orchestration features side by side, from scheduling and retries to observability.`
 
   return (
     <>
-      <Head>
-        <title>
-          {showComparison && tool1Details?.name && tool2Details?.name 
-            ? `${tool1Details.name} vs ${tool2Details.name} Comparison - FlowHub`
-            : "Compare Workflow Tools - FlowHub"
-          }
-        </title>
-        <meta 
-          name="description" 
-          content={
-            showComparison && tool1Details?.name && tool2Details?.name
-              ? `Compare ${tool1Details.name} vs ${tool2Details.name} workflow orchestration tools. Detailed feature comparison to help you choose the best tool for your needs.`
-              : "Compare workflow orchestration tools side by side to find the best fit for your needs."
-          } 
-        />
-        {showComparison && tool1Details?.name && tool2Details?.name && (
-          <>
-            <meta property="og:title" content={`${tool1Details.name} vs ${tool2Details.name} Comparison`} />
-            <meta property="og:description" content={`Detailed comparison of ${tool1Details.name} and ${tool2Details.name} workflow orchestration tools`} />
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={`${tool1Details.name} vs ${tool2Details.name} Comparison`} />
-            <meta name="twitter:description" content={`Compare ${tool1Details.name} and ${tool2Details.name} features side by side`} />
-          </>
-        )}
-      </Head>
+      <Seo
+        title={`${pairName} Comparison | FlowHub`}
+        description={description}
+        path={path}
+        type="article"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+            { "@type": "ListItem", position: 2, name: "Compare", item: absoluteUrl("/compare") },
+            { "@type": "ListItem", position: 3, name: pairName, item: absoluteUrl(path) },
+          ],
+        }}
+      />
 
       <div className="min-h-screen bg-gray-50">
         <AppHeader />
@@ -214,105 +159,45 @@ export default function ComparePage() {
                 </div>
               </div>
               <h1 className="text-4xl font-bold text-gray-900 mb-4">
-                Compare Workflow Tools
+                {pairName}
               </h1>
               <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-                Select two workflow orchestration tools to compare their features, capabilities, and find the best fit for your use case.
+                A side-by-side comparison of {tool1Details.name} and {tool2Details.name} across {features.length} workflow
+                orchestration capabilities. {tool1Details.name} fully supports {supported(tool1)} of them and{" "}
+                {tool2Details.name} fully supports {supported(tool2)}
+                {mandatory.length > 0 &&
+                  `; of the ${mandatory.length} mandatory features, ${tool1Details.name} covers ${mandatoryMet(tool1)} and ${tool2Details.name} covers ${mandatoryMet(tool2)}`}
+                .
               </p>
             </div>
           </div>
 
-          {!showComparison ? (
-            <Card className="max-w-2xl mx-auto">
-              <CardHeader>
-                <CardTitle>Select Tools to Compare</CardTitle>
-                <CardDescription>
-                  Choose two different workflow tools to see a detailed comparison
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">First Tool</label>
-                    <Select value={tool1} onValueChange={handleTool1Change}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select first tool" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {filteredTools1.map((tool) => (
-                          <SelectItem key={tool.id} value={tool.slug}>
-                            {tool.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">Second Tool</label>
-                    <Select value={tool2} onValueChange={handleTool2Change}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select second tool" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {filteredTools2.map((tool) => (
-                          <SelectItem key={tool.id} value={tool.slug}>
-                            {tool.name}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="flex justify-center pt-4">
-                  <Button 
-                    onClick={handleStartComparison}
-                    disabled={!tool1 || !tool2 || tool1 === tool2}
-                    className="px-8 py-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                  >
-                    <GitCompare className="h-4 w-4 mr-2" />
-                    Start Comparing
-                  </Button>
-                </div>
-
-                {tool1 && tool2 && tool1 === tool2 && (
-                  <p className="text-sm text-red-600 text-center">
-                    Please select two different tools to compare.
-                  </p>
-                )}
-              </CardContent>
-            </Card>
-          ) : (
+          {(
             <div className="space-y-6">
               <Card>
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div>
                       <CardTitle className="text-2xl">
-                        {tool1Details?.name || tool1} vs {tool2Details?.name || tool2}
+                        {tool1Details.name} vs {tool2Details.name}
                       </CardTitle>
                       <CardDescription className="mt-3">
                         <div className="space-y-3 rounded-lg border border-blue-100 bg-blue-50/60 p-4 text-sm text-blue-900 shadow-sm">
                           <div>
                             <Link
                               href={`/tool/${tool1}`}
-                              target="_blank"
-                              rel="noreferrer"
                               className="font-semibold text-blue-700 hover:text-blue-900"
                             >
-                              {tool1Details?.name || tool1}
+                              {tool1Details.name}
                             </Link>
                             {tool1Details?.description ? ` — ${tool1Details.description}` : null}
                           </div>
                           <div>
                             <Link
                               href={`/tool/${tool2}`}
-                              target="_blank"
-                              rel="noreferrer"
                               className="font-semibold text-blue-700 hover:text-blue-900"
                             >
-                              {tool2Details?.name || tool2}
+                              {tool2Details.name}
                             </Link>
                             {tool2Details?.description ? ` — ${tool2Details.description}` : null}
                           </div>
@@ -321,10 +206,7 @@ export default function ComparePage() {
                     </div>
                     <Button 
                       variant="outline" 
-                      onClick={() => {
-                        setShowComparison(false)
-                        router.push('/compare', undefined, { shallow: true })
-                      }}
+                      onClick={() => router.push("/compare")}
                     >
                       Change Tools
                     </Button>
@@ -347,15 +229,15 @@ export default function ComparePage() {
                           Mandatory<span className="text-blue-600 ml-1">*</span>
                         </th>
                         <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          {tool1Details?.name || tool1}
+                          {tool1Details.name}
                         </th>
                         <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">
-                          {tool2Details?.name || tool2}
+                          {tool2Details.name}
                         </th>
                       </tr>
                     </thead>
                     <tbody className="bg-white divide-y divide-gray-200">
-                      {comparisonData.features.map((feature, index) => {
+                      {features.map((feature, index) => {
                         const tool1Status = getToolComparisonStatus(feature, tool1)
                         const tool2Status = getToolComparisonStatus(feature, tool2)
 
@@ -374,11 +256,13 @@ export default function ComparePage() {
                               <div className={`inline-flex items-center justify-center p-2 rounded-full ${getStatusColor(tool1Status)}`}>
                                 {getStatusIcon(tool1Status)}
                               </div>
+                              <span className="ml-2 text-xs text-gray-600">{STATUS_LABELS[tool1Status] ?? tool1Status}</span>
                             </td>
                             <td className="px-6 py-4 whitespace-nowrap text-center">
                               <div className={`inline-flex items-center justify-center p-2 rounded-full ${getStatusColor(tool2Status)}`}>
                                 {getStatusIcon(tool2Status)}
                               </div>
+                              <span className="ml-2 text-xs text-gray-600">{STATUS_LABELS[tool2Status] ?? tool2Status}</span>
                             </td>
                           </tr>
                         )
@@ -391,10 +275,7 @@ export default function ComparePage() {
               <div className="text-center">
                 <Button 
                   variant="outline" 
-                  onClick={() => {
-                    setShowComparison(false)
-                    router.push('/compare', undefined, { shallow: true })
-                  }}
+                  onClick={() => router.push("/compare")}
                   className="mr-4"
                 >
                   Compare Different Tools
@@ -425,8 +306,58 @@ export default function ComparePage() {
               </div>
             </div>
           )}
+
+          <section className="mt-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Learn more</h2>
+            <p className="text-gray-600 mb-4">
+              Read the full profiles of{" "}
+              <Link href={`/tool/${tool1}`} className="text-blue-600 hover:text-blue-800 underline">{tool1Details.name}</Link> and{" "}
+              <Link href={`/tool/${tool2}`} className="text-blue-600 hover:text-blue-800 underline">{tool2Details.name}</Link>, including
+              pros and cons, installation and alternatives.
+            </p>
+            <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Related comparisons</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              {relatedComparisons.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/compare/${c.slug}`} className="text-blue-600 hover:text-blue-800">
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
+        <SiteFooter />
       </div>
     </>
   )
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const paths: Array<{ params: { tools: string } }> = []
+  for (let i = 0; i < comparableTools.length; i++) {
+    for (let j = i + 1; j < comparableTools.length; j++) {
+      paths.push({ params: { tools: canonicalPair(comparableTools[i].slug, comparableTools[j].slug) } })
+    }
+  }
+  // Non-canonical orderings (b-vs-a) are resolved on demand and redirected.
+  return { paths, fallback: "blocking" }
+}
+
+export const getStaticProps: GetStaticProps<ComparePageProps> = async ({ params }) => {
+  const parsed = parseToolsFromUrl(String(params?.tools ?? ""))
+  if (!parsed) return { notFound: true }
+
+  const [a, b] = parsed
+  const valid = new Set(comparableTools.map(t => t.slug))
+  const allTools = getToolData() as Record<string, ToolDetails>
+  if (a === b || !valid.has(a) || !valid.has(b) || !allTools[a] || !allTools[b]) return { notFound: true }
+
+  const canonical = canonicalPair(a, b)
+  if (canonical !== String(params?.tools)) {
+    return { redirect: { destination: `/compare/${canonical}`, permanent: true } }
+  }
+
+  const [tool1, tool2] = canonical.split("-vs-")
+  return { props: { tool1, tool2, tool1Details: allTools[tool1], tool2Details: allTools[tool2] } }
 }

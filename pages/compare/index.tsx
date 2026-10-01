@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react"
-import Head from "next/head"
 import Link from "next/link"
 import { useRouter } from "next/router"
 import { ArrowLeft, GitCompare, Check, X, AlertTriangle } from "lucide-react"
@@ -9,6 +8,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import AppHeader from "@/components/app-header"
+import SiteFooter from "@/components/site-footer"
+import Seo from "@/components/seo"
+import { toolSlug } from "@/lib/site"
 import { getToolData, ToolDetails } from "@/utils/getToolData"
 import tools from "@/data/tools.json"
 import comparisonData from "@/data/comparison.json"
@@ -61,10 +63,6 @@ function getStatusColor(status: string) {
   }
 }
 
-function generateCompareUrl(tool1: string, tool2: string): string {
-  return `/compare/${tool1.toLowerCase()}-vs-${tool2.toLowerCase()}`
-}
-
 export default function ComparePage() {
   const router = useRouter()
   const [tool1, setTool1] = useState<string>("")
@@ -78,7 +76,7 @@ export default function ComparePage() {
     .map(tool => ({
       id: tool.id,
       name: tool.name,
-      slug: tool.name.toLowerCase().replace(/\s+/g, '-')
+      slug: toolSlug(tool.name)
     }))
 
   const handleTool1Change = (value: string) => {
@@ -99,16 +97,16 @@ export default function ComparePage() {
 
   const handleStartComparison = () => {
     if (tool1 && tool2 && tool1 !== tool2) {
-      const allTools = getToolData() as Record<string, ToolDetails>
-      setTool1Details(allTools[tool1] || null)
-      setTool2Details(allTools[tool2] || null)
-      setShowComparison(true)
-      
-      // Update URL to reflect the comparison
-      const url = generateCompareUrl(tool1, tool2)
-      router.push(url, undefined, { shallow: true })
+      router.push(`/compare/${[tool1, tool2].sort().join("-vs-")}`)
     }
   }
+
+  const allComparisons = availableTools.flatMap((t1, i) =>
+    availableTools.slice(i + 1).map((t2) => {
+      const [first, second] = [t1, t2].sort((x, y) => x.slug.localeCompare(y.slug))
+      return { slug: `${first.slug}-vs-${second.slug}`, label: `${first.name} vs ${second.name}` }
+    })
+  )
 
   const getToolComparisonStatus = (feature: ComparisonFeature, toolSlug: string): "yes" | "partial" | "no" | "depends" | "optional" | "recommended" => {
     const status = feature.tools[toolSlug] || "no"
@@ -120,10 +118,11 @@ export default function ComparePage() {
 
   return (
     <>
-      <Head>
-        <title>Compare Workflow Tools - FlowHub</title>
-        <meta name="description" content="Compare workflow orchestration tools side by side to find the best fit for your needs." />
-      </Head>
+      <Seo
+        title="Compare Workflow Orchestration Tools Side by Side | FlowHub"
+        description="Compare workflow orchestration tools like Airflow, Prefect, Dagster, Temporal and n8n side by side across 26 features to find the best fit for your needs."
+        path="/compare"
+      />
 
       <div className="min-h-screen bg-gray-50">
         <AppHeader />
@@ -341,7 +340,21 @@ export default function ComparePage() {
               </div>
             </div>
           )}
+
+          <section className="mt-16">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">All workflow tool comparisons</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              {allComparisons.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/compare/${c.slug}`} className="text-sm text-blue-600 hover:text-blue-800">
+                    {c.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
+        <SiteFooter />
       </div>
     </>
   )

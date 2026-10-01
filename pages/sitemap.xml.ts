@@ -1,7 +1,7 @@
-import type { NextApiRequest, NextApiResponse } from "next"
 import { getAllCategories } from "@/utils/categories"
 import { getToolsDetails } from "@/utils/toolsDetails"
 import tools from "@/data/tools.json"
+import { SITE_URL, toolSlug } from "@/lib/site"
 
 function xmlEscape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -12,53 +12,44 @@ export default function Sitemap() {
 }
 
 export async function getServerSideProps(context: any) {
-  const req = context?.req as any
   const res = context?.res as any
 
-  const host = req?.headers?.host as string | undefined
-  const protoHeader = req?.headers?.["x-forwarded-proto"] as string | string[] | undefined
-  const proto = Array.isArray(protoHeader) ? (protoHeader[0] || "https") : (protoHeader || "https")
-
-  const baseUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (host ? `${proto}://${host}` : "http://localhost:3000")
-
-  const today = new Date().toISOString().split("T")[0]
-
-  // Static core pages
+  // Static core pages (/submit is noindex, so it is left out)
   const staticUrls = [
-    { loc: `${baseUrl}/`, priority: "1.0" },
-    { loc: `${baseUrl}/categories`, priority: "0.8" },
-    { loc: `${baseUrl}/compare`, priority: "0.8" },
-    { loc: `${baseUrl}/submit`, priority: "0.4" },
+    { loc: `${SITE_URL}/`, priority: "1.0" },
+    { loc: `${SITE_URL}/categories`, priority: "0.8" },
+    { loc: `${SITE_URL}/compare`, priority: "0.8" },
+    { loc: `${SITE_URL}/mission`, priority: "0.3" },
+    { loc: `${SITE_URL}/privacy`, priority: "0.2" },
   ]
 
-  // Categories
+  // Categories (empty categories are noindex, so they are left out)
   const categories = await getAllCategories()
-  const categoryUrls = categories.map((c) => ({
-    loc: `${baseUrl}/categories/${c.slug}`,
-    priority: "0.6",
-  }))
+  const categoryUrls = categories
+    .filter((c) => c.count > 0)
+    .map((c) => ({
+      loc: `${SITE_URL}/categories/${c.slug}`,
+      priority: "0.6",
+    }))
 
   // Tools (from detailed slugs)
   const toolsData = await getToolsDetails()
   const toolUrls = toolsData.map((t) => ({
-    loc: `${baseUrl}/tool/${t.slug}`,
+    loc: `${SITE_URL}/tool/${t.slug}`,
     priority: "0.7",
   }))
 
-  // Compare pages - generate all possible tool combinations
+  // Compare pages: one canonical URL per pair, slugs in alphabetical order
   const toolSlugs = tools
-    .filter(tool => tool.allow_compare !== false)
-    .map(tool => tool.name.toLowerCase().replace(/\s+/g, '-'))
+    .filter((tool) => tool.allow_compare !== false)
+    .map((tool) => toolSlug(tool.name))
+    .sort()
   const compareUrls: Array<{ loc: string; priority: string }> = []
-  
-  // Generate all unique combinations of tools for comparison
   for (let i = 0; i < toolSlugs.length; i++) {
     for (let j = i + 1; j < toolSlugs.length; j++) {
       compareUrls.push({
-        loc: `${baseUrl}/compare/${toolSlugs[i]}-vs-${toolSlugs[j]}`,
-        priority: "0.6"
+        loc: `${SITE_URL}/compare/${toolSlugs[i]}-vs-${toolSlugs[j]}`,
+        priority: "0.6",
       })
     }
   }
@@ -71,8 +62,6 @@ ${all
   .map(
     (u) => `  <url>
     <loc>${xmlEscape(u.loc)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>daily</changefreq>
     <priority>${u.priority}</priority>
   </url>`
   )

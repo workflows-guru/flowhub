@@ -52,7 +52,7 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
       <div className="p-5 flex-1">
         <div className="flex items-center gap-3 mb-4">
           <div className="relative h-12 w-12 overflow-hidden rounded-lg bg-gray-100 flex items-center justify-center">
-            <Image src={image || "/placeholder.svg"} alt={name} width={48} height={48} className="object-cover" />
+            <Image src={image || "/placeholder.svg"} alt={`${name} logo`} width={48} height={48} className="object-cover" />
           </div>
           <div>
             <h3 className="font-semibold text-lg group-hover:text-orange-600 transition-colors">{name}</h3>
@@ -91,9 +91,7 @@ export default function ToolCard({ name, description, tags, stars, image, trendi
           className="flex-1 py-3 text-center text-sm font-medium text-gray-700 hover:text-orange-600 hover:bg-orange-50 transition-colors flex items-center justify-center gap-1.5"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          <Link href={`/tool/${slug}`} target="_blank">
           <span>Visit</span>
-          </Link>
         </Link>
       </div>
 

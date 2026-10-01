@@ -1,13 +1,15 @@
-import Head from "next/head"
 import AppHeader from "@/components/app-header"
+import SiteFooter from "@/components/site-footer"
+import Seo from "@/components/seo"
 
 export default function Privacy() {
   return (
     <>
-      <Head>
-        <title>Privacy Policy - FlowHub</title>
-        <meta name="description" content="FlowHub privacy policy." />
-      </Head>
+      <Seo
+        title="Privacy Policy | FlowHub"
+        description="Read the FlowHub privacy policy: what data we collect to operate this workflow orchestration tools directory, how we use it, and how to contact us."
+        path="/privacy"
+      />
 
       <div className="min-h-screen bg-gradient-pattern">
         <AppHeader />
@@ -28,6 +30,7 @@ export default function Privacy() {
             </p>
           </section>
         </main>
+        <SiteFooter />
       </div>
     </>
   )

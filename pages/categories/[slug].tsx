@@ -1,7 +1,4 @@
-"use client"
-
 import { useEffect, useMemo, useState } from "react"
-import Head from "next/head"
 import Link from "next/link"
 import { Search, TrendingUp, ChevronRight, ArrowRight, ArrowLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -12,6 +9,8 @@ import ToolCard from "@/components/tool-card"
 import { getAllCategories, type DetailedCategory } from "@/utils/categories"
 import { getToolsByCategory, type Tool } from "@/utils/tools"
 import AppHeader from "@/components/app-header"
+import Seo from "@/components/seo"
+import SiteFooter from "@/components/site-footer"
 
 interface CategoryPageProps {
   category: DetailedCategory
@@ -19,7 +18,9 @@ interface CategoryPageProps {
 }
 
 export default function CategoryPage({ category, tools: allTools }: CategoryPageProps) {
-  const [visibleTools, setVisibleTools] = useState<Tool[]>([])
+  const [visibleTools, setVisibleTools] = useState<Tool[]>(() =>
+    [...allTools].sort((a, b) => b.stars - a.stars).slice(0, 8)
+  )
   const [page, setPage] = useState(1)
   const [selectedTags, setSelectedTags] = useState<string[]>([])
   const itemsPerPage = 8
@@ -61,19 +62,12 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
 
   return (
     <>
-      <Head>
-        <title>{`${category.name} Workflow Orchestration Tools and Platforms | FlowHub`}</title>
-        <meta
-          name="description"
-          content={`${category.description}, Explore all tools in the ${category.name} category. Compare and find the best fit for your workflows.`}
-        />
-        <meta
-          name="keywords"
-          content={[category.name, ...category.tags].join(", ")}
-        />
-        <link rel="canonical" href={`/categories/${category.slug}`} />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
+      <Seo
+        title={`${category.name} Workflow Orchestration Tools | FlowHub`}
+        description={`${category.description}. Explore and compare ${allTools.length} ${category.name} workflow orchestration tool${allTools.length === 1 ? "" : "s"} on FlowHub.`}
+        path={`/categories/${category.slug}`}
+        noindex={allTools.length === 0}
+      />
 
       <div className="min-h-screen">
         {/* Decorative elements */}
@@ -169,95 +163,18 @@ export default function CategoryPage({ category, tools: allTools }: CategoryPage
           </section>
         </main>
 
-        <footer className="border-t bg-white relative z-10 mt-16">
-          <div className="container py-12">
-            <div className="grid grid-cols-2 gap-8 md:grid-cols-4 mb-8">
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  About
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="/mission" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Our Mission
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Resources
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="https://www.workflows.guru/tutorials" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Guides
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Community
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="https://github.com/workflows-guru" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      GitHub
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="https://bsky.app/profile/workflows.guru" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Bluesky
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="text-sm font-semibold bg-gradient-to-r from-orange-600 to-pink-600 text-transparent bg-clip-text">
-                  Legal
-                </h3>
-                <ul className="space-y-3 text-sm">
-                  <li>
-                    <Link href="/privacy" className="text-gray-500 hover:text-orange-600 transition-colors">
-                      Privacy Policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="border-t pt-8">
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                <div className="flex items-center gap-2">
-                  <div className="relative w-8 h-8 bg-gradient-to-r from-orange-500 to-pink-500 rounded-lg flex items-center justify-center shadow-md">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="white"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
-                      <path d="M13 5v14" />
-                    </svg>
-                  </div>
-                  <span className="font-medium">FlowHub</span>
-                </div>
-                <p className="text-sm text-gray-500"> 2025 FlowHub. All rights reserved. By <a href="https://www.workflows.guru" target="_blank" className="text-orange-600 hover:text-orange-800 transition-colors">Workflows Guru</a></p>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   )
 }
 
-export async function getServerSideProps(context) {
+export async function getStaticPaths() {
+  const categories = await getAllCategories()
+  return { paths: categories.map((c) => ({ params: { slug: c.slug } })), fallback: false }
+}
+
+export async function getStaticProps(context) {
   const { slug } = context.params as { slug: string }
 
   const categories = await getAllCategories()
