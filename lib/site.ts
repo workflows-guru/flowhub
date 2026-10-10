@@ -6,6 +6,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.workfl
 
 export const SITE_NAME = "FlowHub"
 
+// Date the tool data (data/*.json) was last refreshed, as YYYY-MM-DD.
+// Used for <lastmod> in the sitemap and the "Updated" label on the home page.
+export const DATA_LAST_UPDATED = "2026-10-10"
+
 export function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`
 }

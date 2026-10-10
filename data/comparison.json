@@ -38,7 +38,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "partial",
         "restate": "no",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "partial"
       }
     },
     {
@@ -79,7 +80,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -120,7 +122,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "no",
         "restate": "no",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "no"
       }
     },
     {
@@ -161,7 +164,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -202,7 +206,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -243,7 +248,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -284,7 +290,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -325,7 +332,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "partial",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -366,7 +374,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "partial"
       }
     },
     {
@@ -407,7 +416,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "no",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "partial"
       }
     },
     {
@@ -448,7 +458,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "yes"
       }
     },
     {
@@ -489,7 +500,8 @@
         "apache-dolphinscheduler": "no",
         "inngest": "partial",
         "restate": "partial",
-        "hatchet": "no"
+        "hatchet": "no",
+        "triggerdev": "partial"
       }
     },
     {
@@ -530,7 +542,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -571,7 +584,8 @@
         "apache-dolphinscheduler": "no",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -612,7 +626,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -653,7 +668,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "partial",
         "restate": "yes",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "yes"
       }
     },
     {
@@ -694,7 +710,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -735,7 +752,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "partial"
       }
     },
     {
@@ -776,7 +794,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -817,7 +836,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -858,7 +878,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -899,7 +920,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -940,7 +962,8 @@
         "apache-dolphinscheduler": "yes",
         "inngest": "partial",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "yes"
       }
     },
     {
@@ -981,7 +1004,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "yes",
         "restate": "yes",
-        "hatchet": "yes"
+        "hatchet": "yes",
+        "triggerdev": "no"
       }
     },
     {
@@ -1022,7 +1046,8 @@
         "apache-dolphinscheduler": "no",
         "inngest": "partial",
         "restate": "yes",
-        "hatchet": "partial"
+        "hatchet": "partial",
+        "triggerdev": "no"
       }
     },
     {
@@ -1063,7 +1088,8 @@
         "apache-dolphinscheduler": "partial",
         "inngest": "no",
         "restate": "no",
-        "hatchet": "no"
+        "hatchet": "no",
+        "triggerdev": "partial"
       }
     }
   ]

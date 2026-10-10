@@ -1,7 +1,7 @@
 import { getAllCategories } from "@/utils/categories"
 import { getToolsDetails } from "@/utils/toolsDetails"
 import tools from "@/data/tools.json"
-import { SITE_URL, toolSlug } from "@/lib/site"
+import { SITE_URL, DATA_LAST_UPDATED, toolSlug } from "@/lib/site"
 
 function xmlEscape(s: string) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -62,6 +62,7 @@ ${all
   .map(
     (u) => `  <url>
     <loc>${xmlEscape(u.loc)}</loc>
+    <lastmod>${DATA_LAST_UPDATED}</lastmod>
     <priority>${u.priority}</priority>
   </url>`
   )

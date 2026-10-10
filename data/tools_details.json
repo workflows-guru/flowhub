@@ -2148,5 +2148,67 @@
     ],
     "installation": "# Install the Python SDK\npip install hatchet-sdk\n\n# Self-host Hatchet Lite (see docs) or create a token on Hatchet Cloud\nexport HATCHET_CLIENT_TOKEN=<your-token>",
     "quickStart": "from hatchet_sdk import Context, EmptyModel, Hatchet\n\nhatchet = Hatchet()\n\n\n@hatchet.task(name=\"SimpleTask\")\ndef simple(input: EmptyModel, ctx: Context) -> dict[str, str]:\n    return {\"message\": \"Hello, world!\"}\n\n\ndef main() -> None:\n    worker = hatchet.worker(\"test-worker\", workflows=[simple])\n    worker.start()\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  },
+  "triggerdev": {
+    "name": "Trigger.dev",
+    "slug": "triggerdev",
+    "description": "Trigger.dev is an open-source platform for building and running durable background tasks, cron jobs and AI agent workflows in TypeScript, with retries, queues and full observability.",
+    "longDescription": "Trigger.dev lets you write long-running background tasks as plain async TypeScript functions inside your existing codebase and deploy them to managed or self-hosted workers. Runs have no execution timeouts: the engine checkpoints a run while it waits (for a subtask, a delay or a human approval via waitpoint tokens) and restores it later, so you only pay for compute that is actually used. It provides automatic retries with configurable backoff, queues with concurrency limits, idempotency keys, cron schedules, batch triggering and real-time run updates streamed to your frontend. Every run is traced with OpenTelemetry and visible in a dashboard with logs and replay. Trigger.dev can be used through Trigger.dev Cloud or self-hosted with Docker or Kubernetes (Helm).",
+    "image": "/trigger-dev.jpg?height=120&width=120",
+    "logo": "/trigger-dev.jpg?height=80&width=80",
+    "tags": [
+      "TypeScript",
+      "Node.js",
+      "Serverless",
+      "Durable Execution",
+      "Task Queue",
+      "Open Source"
+    ],
+    "stars": 16514,
+    "forks": 1488,
+    "watchers": 16514,
+    "contributors": 154,
+    "license": "Apache-2.0",
+    "language": "TypeScript (platform and SDK); Python scripts via build extension",
+    "firstRelease": "2023",
+    "latestRelease": "4.7.3",
+    "website": "https://trigger.dev",
+    "github": "https://github.com/triggerdotdev/trigger.dev",
+    "documentation": "https://trigger.dev/docs",
+    "category": "event-driven",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Trigger.dev (Trigger Dev Ltd.) / community",
+    "usedBy": [],
+    "features": [
+      "Durable tasks written as async TypeScript functions with no timeouts",
+      "Checkpoint-restore while waiting on subtasks, delays or waitpoint tokens",
+      "Automatic retries with configurable backoff and error handling",
+      "Queues, concurrency limits and idempotency keys",
+      "Cron schedules, batch triggering and realtime run updates for frontends",
+      "OpenTelemetry tracing, logs and run replay in the dashboard",
+      "Managed Trigger.dev Cloud or self-hosted on Docker / Kubernetes"
+    ],
+    "pros": [
+      "Apache-2.0 license for the full platform, including self-hosting",
+      "Excellent developer experience for TypeScript/Node.js teams",
+      "No serverless timeouts for long-running and AI workloads",
+      "Strong built-in observability and realtime streaming"
+    ],
+    "cons": [
+      "TypeScript-first: other languages only via build extensions",
+      "Self-hosting has more moving parts than a single binary",
+      "Major version upgrades (v2 to v3 to v4) required migrations",
+      "No explicit DAG model for data-engineering style pipelines"
+    ],
+    "alternatives": [
+      "Inngest",
+      "Hatchet",
+      "Temporal",
+      "Restate",
+      "Windmill"
+    ],
+    "installation": "# Initialize Trigger.dev in an existing project\nnpx trigger.dev@latest init\n\n# Run the local dev worker\nnpx trigger.dev@latest dev",
+    "quickStart": "import { task, wait } from \"@trigger.dev/sdk\";\n\nexport const helloWorld = task({\n  id: \"hello-world\",\n  retry: { maxAttempts: 3 },\n  run: async (payload: { name: string }) => {\n    await wait.for({ seconds: 5 });\n    return { message: `Hello, ${payload.name}!` };\n  },\n});\n\n// Trigger it from your backend\n// await helloWorld.trigger({ name: \"world\" });\n"
   }
 }

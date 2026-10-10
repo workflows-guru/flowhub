@@ -11,7 +11,7 @@ import { getTools, type Tool } from "@/utils/tools"
 import { useSession, signIn, signOut } from "next-auth/react"
 import AppHeader from "@/components/app-header"
 import Seo from "@/components/seo"
-import { absoluteUrl } from "@/lib/site"
+import { absoluteUrl, DATA_LAST_UPDATED } from "@/lib/site"
 import SiteFooter from "@/components/site-footer"
 
 interface HomeProps {
@@ -126,6 +126,12 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
   const hasMoreTools = visibleTools.length < filteredTools.length
   const comparableCount = allTools.filter((tool: any) => tool.allow_compare !== false).length
   const comparisonCount = (comparableCount * (comparableCount - 1)) / 2
+  const lastUpdatedLabel = new Date(`${DATA_LAST_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  })
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags(prev =>
@@ -148,6 +154,7 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
           "@type": "WebSite",
           name: "FlowHub",
           url: absoluteUrl("/"),
+          dateModified: DATA_LAST_UPDATED,
         }}
       />
 
@@ -177,6 +184,10 @@ export default function Home({ categories, tools: allTools }: HomeProps) {
                     <span><strong className="font-semibold text-gray-900">{comparisonCount}</strong> comparisons</span>
                     <span className="text-gray-300">•</span>
                     <span>Open source &amp; managed</span>
+                    <span className="text-gray-300">•</span>
+                    <span>
+                      Updated <time dateTime={DATA_LAST_UPDATED}>{lastUpdatedLabel}</time>
+                    </span>
                   </div>
 
                   <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-5 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-700 text-transparent bg-clip-text">

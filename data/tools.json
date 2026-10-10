@@ -549,5 +549,22 @@
     "featured": false,
     "category": "event-driven",
     "allow_compare": true
+  },
+  {
+    "id": 34,
+    "name": "Trigger.dev",
+    "description": "Trigger.dev is an open-source platform for writing durable background jobs, scheduled tasks and AI agent workflows in TypeScript, with no timeouts.",
+    "tags": [
+      "Node.js",
+      "Open Source",
+      "Serverless",
+      "AI Agents"
+    ],
+    "stars": 16514,
+    "image": "/trigger-dev.jpg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "event-driven",
+    "allow_compare": true
   }
 ]
