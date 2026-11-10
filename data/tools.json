@@ -566,5 +566,39 @@
     "featured": false,
     "category": "event-driven",
     "allow_compare": true
+  },
+  {
+    "id": 35,
+    "name": "GitHub Actions",
+    "description": "GitHub's built-in CI/CD and automation platform: event-driven workflows defined in YAML, run on GitHub-hosted or self-hosted runners.",
+    "tags": [
+      "CI/CD",
+      "DevOps",
+      "YAML",
+      "Cloud"
+    ],
+    "stars": 6389,
+    "image": "/github-actions.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "ci-cd",
+    "allow_compare": false
+  },
+  {
+    "id": 36,
+    "name": "Woodpecker CI",
+    "description": "Woodpecker is a lightweight, open-source CI/CD engine where every pipeline step runs in a container, defined in simple YAML.",
+    "tags": [
+      "Go",
+      "CI/CD",
+      "Container",
+      "Open Source"
+    ],
+    "stars": 8153,
+    "image": "/woodpecker.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "ci-cd",
+    "allow_compare": false
   }
 ]
