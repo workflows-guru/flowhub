@@ -2340,5 +2340,129 @@
     ],
     "installation": "# docker-compose.yml: one server and one agent (GitHub forge example)\nservices:\n  woodpecker-server:\n    image: woodpeckerci/woodpecker-server:v3\n    ports: [\"8000:8000\"]\n    volumes: [\"woodpecker-server-data:/var/lib/woodpecker/\"]\n    environment:\n      - WOODPECKER_HOST=https://ci.example.com\n      - WOODPECKER_GITHUB=true\n      - WOODPECKER_GITHUB_CLIENT=<oauth-client-id>\n      - WOODPECKER_GITHUB_SECRET=<oauth-client-secret>\n      - WOODPECKER_AGENT_SECRET=<shared-secret>\n\n  woodpecker-agent:\n    image: woodpeckerci/woodpecker-agent:v3\n    depends_on: [woodpecker-server]\n    volumes: [\"/var/run/docker.sock:/var/run/docker.sock\"]\n    environment:\n      - WOODPECKER_SERVER=woodpecker-server:9000\n      - WOODPECKER_AGENT_SECRET=<shared-secret>\n\nvolumes:\n  woodpecker-server-data:\n\n# docker compose up -d",
     "quickStart": "# .woodpecker.yaml\nwhen:\n  - event: push\n    branch: main\n  - event: pull_request\n\nsteps:\n  - name: test\n    image: golang:1.23\n    commands:\n      - go test ./...\n\n  - name: build\n    image: golang:1.23\n    commands:\n      - go build -o app ./cmd/app\n"
+  },
+  "jarvis": {
+    "name": "Jarvis",
+    "slug": "jarvis",
+    "description": "Jarvis (usejarvis) is a source-available \"company workflow brain\" that turns repeated work into recurring workflows combining app integrations, AI steps and human approvals.",
+    "longDescription": "Jarvis pairs an AI assistant with a workflow engine: \"AI for judgement, code for repetition.\" You describe a recurring task in chat or edit it on a visual canvas, combining app integrations, branching, loops, AI steps and approval cards, then run it manually, on a schedule, or from event and webhook triggers. Workflow execution is handled by a vendored Activepieces engine running in a subprocess. Around the workflows, Jarvis keeps a memory vault of facts, goals and preferences, can control the desktop (browser, local apps, files, terminal, clipboard) through a Go sidecar, and talks to you over the dashboard, Telegram or Discord. Authority rules decide whether each action is allowed, needs approval, or is blocked. The brain is built with Bun and TypeScript and can be self-hosted on Linux, macOS, WSL2 or Docker, or used as a managed hosted service.",
+    "image": "/jarvis.png?height=120&width=120",
+    "logo": "/jarvis.png?height=80&width=80",
+    "tags": [
+      "TypeScript",
+      "AI Agents",
+      "Automation",
+      "Visual Builder",
+      "Human-in-the-Loop",
+      "Self-Hosted"
+    ],
+    "stars": 674,
+    "forks": 182,
+    "watchers": 10,
+    "contributors": 11,
+    "license": "Jarvis Source Available License 2.0 (RSALv2-based)",
+    "language": "TypeScript (Bun brain, React dashboard); Go desktop sidecar",
+    "firstRelease": "2026",
+    "latestRelease": "0.17.6",
+    "website": "https://usejarvis.dev",
+    "github": "https://github.com/vierisid/jarvis",
+    "documentation": "https://usejarvis.dev/docs/",
+    "category": "automation",
+    "trending": false,
+    "featured": false,
+    "maintainer": "usejarvis (vierisid) / community",
+    "usedBy": [],
+    "features": [
+      "Create recurring workflows from a chat description or on a visual canvas",
+      "App integrations, branching, loops, AI steps and approval steps",
+      "Manual, scheduled, event and webhook triggers",
+      "Workflow execution on a vendored Activepieces engine",
+      "Authority rules that allow, ask for approval, or block each action",
+      "Memory vault for facts, goals and preferences",
+      "Desktop control (browser, apps, files, terminal) via a Go sidecar; Telegram and Discord channels"
+    ],
+    "pros": [
+      "Combines LLM judgement with deterministic, repeatable workflow steps",
+      "Built-in human-in-the-loop approvals and permission rules",
+      "Self-hostable (Docker, Linux, macOS, WSL2) or available as managed hosting",
+      "LLM provider is configurable from the dashboard"
+    ],
+    "cons": [
+      "Source-available license, not OSI-approved open source",
+      "Young project (first released in 2026) with a small contributor base",
+      "Managed hosting is a paid subscription (from $29.99/month)",
+      "Requires Bun; desktop control needs a separately enrolled sidecar"
+    ],
+    "alternatives": [
+      "Activepieces",
+      "n8n",
+      "Superbot",
+      "CrewAI",
+      "Windmill"
+    ],
+    "installation": "# Install the brain (requires Bun 1.3.11+)\nbun install -g @usejarvis/brain\n\n# Or run it with Docker\ndocker run -d --name jarvis -p 127.0.0.1:3142:3142 \\\n  -v jarvis-data:/data ghcr.io/vierisid/jarvis:latest",
+    "quickStart": "# Start the brain in the background\njarvis start -d --no-open\n\n# Enroll this machine's desktop sidecar\njarvis enroll \"my-desktop\"\n\n# Open the dashboard at http://127.0.0.1:3142, set your LLM provider under\n# Settings > LLM, then describe a recurring task in chat, e.g.\n# \"When a Google Calendar meeting ends, draft a follow-up from the notes,\n#  ask me to approve it, then send it with Gmail.\"\n"
+  },
+  "superbot": {
+    "name": "Superbot",
+    "slug": "superbot",
+    "description": "Superbot is a hosted AI agent that can do anything you can do on your computer and runs your recurring tasks on a schedule across all your devices.",
+    "longDescription": "Superbot (superbot.gg) is a commercial AI agent platform available as a desktop app for macOS, Windows and Linux and on iPhone and Android. The agent can operate your computer, search and browse the web, make phone calls and send SMS, and create media. For automation, you can schedule recurring tasks and list, pause, change or delete your automations; scheduled runs are included on every plan. Superbot works inside Slack, Discord, Trello, Jira, Confluence, GitHub, Zapier and n8n, and can be driven programmatically through an OpenAPI-described HTTP API and a remote MCP server, where a job is sent as a plain-language intent. One API key gives access to many models, with pay-per-token API pricing alongside Free, Plus, Pro, Max and Teams subscriptions.",
+    "image": "/superbot.png?height=120&width=120",
+    "logo": "/superbot.png?height=80&width=80",
+    "tags": [
+      "AI Agents",
+      "Automation",
+      "Scheduling",
+      "MCP",
+      "APIs",
+      "Cloud"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "-",
+    "language": "-",
+    "firstRelease": "-",
+    "latestRelease": "-",
+    "website": "https://superbot.gg",
+    "github": "-",
+    "documentation": "https://superbot.gg/docs",
+    "category": "automation",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Superbot",
+    "usedBy": [],
+    "features": [
+      "General-purpose AI agent that can operate your computer and browse the web",
+      "Recurring tasks on a schedule, with list, pause, edit and delete controls",
+      "Desktop apps for macOS, Windows and Linux, plus iPhone and Android",
+      "Integrations with Slack, Discord, Trello, Jira, Confluence, GitHub, Zapier and n8n",
+      "HTTP API (OpenAPI spec) and remote MCP server that accept plain-language intents",
+      "Web search, browser sessions, phone calls, SMS and media generation",
+      "One API key for many models"
+    ],
+    "pros": [
+      "Very low setup: describe the job in plain words instead of building a flow",
+      "Scheduled runs included on every plan, including Free",
+      "Can be embedded in other agents and tools through MCP or the API",
+      "Runs across desktop and mobile devices"
+    ],
+    "cons": [
+      "Closed-source commercial service; no self-hosting",
+      "No explicit workflow definition (DAG, steps or versioning) to review or test",
+      "Agent-driven runs are less deterministic than coded workflows",
+      "Usage is metered by tokens and credits"
+    ],
+    "alternatives": [
+      "Jarvis",
+      "n8n",
+      "Pipedream",
+      "Activepieces",
+      "CrewAI"
+    ],
+    "installation": "# Desktop: sign up at https://superbot.gg/invite and download from https://superbot.gg/download\n\n# Linux agent install\ncurl -fsSL https://superbot.gg/bootstrap.sh | sh -s -- --agent\n\n# Sign in and check status\nsuperbot signin\nsuperbot status",
+    "quickStart": "# Send a job as a plain-language intent over the HTTP API\ncurl -G https://superbot.gg/answer \\\n  -H \"Authorization: Bearer $SUPERBOT_API_KEY\" \\\n  --data-urlencode \"intent=Every weekday at 9am, summarize new GitHub issues and post them to Slack\"\n\n# Or connect the MCP server https://superbot.gg/mcp and call the\n# `superbot` tool with {\"intent\": \"<the job, in plain words>\"}\n"
   }
 }

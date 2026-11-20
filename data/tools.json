@@ -600,5 +600,39 @@
     "featured": false,
     "category": "ci-cd",
     "allow_compare": false
+  },
+  {
+    "id": 37,
+    "name": "Jarvis",
+    "description": "Jarvis is a source-available AI workflow brain: describe recurring work in chat or build it on a visual canvas with integrations, AI steps and approvals.",
+    "tags": [
+      "TypeScript",
+      "AI Agents",
+      "Automation",
+      "Self-Hosted"
+    ],
+    "stars": 674,
+    "image": "/jarvis.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "automation",
+    "allow_compare": false
+  },
+  {
+    "id": 38,
+    "name": "Superbot",
+    "description": "Superbot is a hosted AI agent that uses your computer, browses the web and runs recurring tasks on a schedule across your devices, with an API and MCP server.",
+    "tags": [
+      "AI Agents",
+      "Automation",
+      "Cloud",
+      "APIs"
+    ],
+    "stars": "-",
+    "image": "/superbot.png?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "automation",
+    "allow_compare": false
   }
 ]
