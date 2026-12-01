@@ -161,7 +161,7 @@
     "github": "https://github.com/PrefectHQ/prefect",
     "documentation": "https://docs.prefect.io",
     "category": "data-pipelines",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "maintainer": "PrefectHQ / community",
     "usedBy": [
@@ -2464,5 +2464,252 @@
     ],
     "installation": "# Desktop: sign up at https://superbot.gg/invite and download from https://superbot.gg/download\n\n# Linux agent install\ncurl -fsSL https://superbot.gg/bootstrap.sh | sh -s -- --agent\n\n# Sign in and check status\nsuperbot signin\nsuperbot status",
     "quickStart": "# Send a job as a plain-language intent over the HTTP API\ncurl -G https://superbot.gg/answer \\\n  -H \"Authorization: Bearer $SUPERBOT_API_KEY\" \\\n  --data-urlencode \"intent=Every weekday at 9am, summarize new GitHub issues and post them to Slack\"\n\n# Or connect the MCP server https://superbot.gg/mcp and call the\n# `superbot` tool with {\"intent\": \"<the job, in plain words>\"}\n"
+  },
+  "zapier": {
+    "name": "Zapier",
+    "slug": "zapier",
+    "description": "Zapier is a commercial no-code automation platform that links thousands of SaaS apps through trigger-and-action workflows called Zaps.",
+    "longDescription": "Zapier is one of the most widely used automation services for business teams. A Zap starts from a trigger in one app (a new form response, a new row, an incoming email) and runs one or more actions in other apps. Multi-step Zaps add filters, Paths for branching, delays, the Formatter for data transformation, and Code by Zapier steps in JavaScript or Python. Around Zaps, Zapier offers Tables for storing data, Interfaces for building simple forms and portals, Webhooks by Zapier for custom HTTP integrations, and AI features including Zapier Agents and a Zapier MCP server that exposes its app actions to AI assistants. Developers can publish their own integrations with the Zapier Platform UI or the Zapier Platform CLI. Pricing is per task, with a Free plan and paid Professional, Team and Enterprise tiers.",
+    "image": "/zapier.svg?height=120&width=120",
+    "logo": "/zapier.svg?height=80&width=80",
+    "tags": [
+      "No-Code",
+      "Automation",
+      "Integration",
+      "iPaaS",
+      "AI Agents",
+      "Cloud"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary (commercial SaaS)",
+    "language": "-",
+    "firstRelease": "2012",
+    "latestRelease": "-",
+    "website": "https://zapier.com",
+    "github": "-",
+    "documentation": "https://help.zapier.com",
+    "category": "automation",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Zapier Inc.",
+    "usedBy": [],
+    "features": [
+      "Trigger-and-action workflows (Zaps) across thousands of app integrations",
+      "Multi-step Zaps with filters, Paths (branching), delays and Formatter steps",
+      "Code by Zapier steps in JavaScript or Python, and Webhooks by Zapier",
+      "Tables, Interfaces and Chatbots for data, forms and lightweight apps",
+      "Zapier Agents and a Zapier MCP server for AI-driven actions",
+      "Zapier Platform UI and CLI for building custom integrations",
+      "Team folders, shared app connections, SSO and admin controls on higher plans"
+    ],
+    "pros": [
+      "Largest catalog of ready-made SaaS integrations",
+      "Very fast to set up; usable by non-developers",
+      "Fully managed with no infrastructure to run",
+      "Free plan for simple, low-volume automations"
+    ],
+    "cons": [
+      "Closed-source SaaS; no self-hosting",
+      "Per-task pricing gets expensive at high volume",
+      "Limited control flow and debugging compared with code-first orchestrators",
+      "Not designed for long-running, data-heavy or latency-sensitive pipelines"
+    ],
+    "alternatives": [
+      "Make",
+      "Microsoft Power Automate",
+      "Workato",
+      "n8n",
+      "Pipedream"
+    ],
+    "installation": "# Zapier is fully hosted: sign up at https://zapier.com, no installation needed.\n\n# To build your own Zapier integration, install the Platform CLI (Node.js required)\nnpm install -g zapier-platform-cli\nzapier login",
+    "quickStart": "# Create, test and publish a private integration with the Platform CLI\nzapier init my-integration --template minimal\ncd my-integration\nnpm install\nzapier test\nzapier push\n\n# Or start a Zap from any system with a \"Catch Hook\" trigger\n# (Webhooks by Zapier) and post JSON to the generated URL:\ncurl -X POST https://hooks.zapier.com/hooks/catch/<account-id>/<hook-id>/ \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"email\": \"jane@example.com\", \"plan\": \"pro\"}'\n"
+  },
+  "make": {
+    "name": "Make",
+    "slug": "make",
+    "description": "Make (formerly Integromat) is a commercial visual automation platform for building multi-step scenarios that connect apps, APIs and AI.",
+    "longDescription": "Make, formerly Integromat and owned by Celonis, lets you design automations as scenarios on a visual canvas. Each scenario is a chain of modules (triggers, actions, searches) that pass data bundles to one another. Routers split a flow into branches with filters, iterators and aggregators process arrays item by item, and dedicated error-handler routes (resume, retry, rollback, ignore, break) control what happens when a step fails. Scenarios run on a schedule, instantly from webhooks, or on demand, and every run is recorded with the data each module handled, which makes debugging straightforward. Make also provides data stores, an HTTP module for any REST API, custom apps, AI modules and Make AI Agents. Usage is billed by credits (operations), with a Free plan and paid Core, Pro, Teams and Enterprise tiers.",
+    "image": "/make.svg?height=120&width=120",
+    "logo": "/make.svg?height=80&width=80",
+    "tags": [
+      "Low-Code",
+      "Automation",
+      "Integration",
+      "Visual Builder",
+      "iPaaS",
+      "Cloud"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary (commercial SaaS)",
+    "language": "-",
+    "firstRelease": "2016 (as Integromat; Make since 2022)",
+    "latestRelease": "-",
+    "website": "https://www.make.com",
+    "github": "-",
+    "documentation": "https://help.make.com",
+    "category": "low-code",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Make (Celonis)",
+    "usedBy": [],
+    "features": [
+      "Visual scenario builder with thousands of pre-built app modules",
+      "Routers with filters for branching logic",
+      "Iterators and aggregators for array and batch processing",
+      "Error-handler routes: resume, retry, rollback, ignore and break",
+      "Scheduled, webhook and on-demand scenario runs with detailed execution history",
+      "Data stores, HTTP and JSON modules, and custom apps",
+      "AI modules and Make AI Agents"
+    ],
+    "pros": [
+      "More control flow (branching, loops, error handling) than most no-code tools",
+      "Excellent run inspector that shows the data of every module",
+      "Usually cheaper than Zapier for multi-step, high-volume flows",
+      "Free plan for getting started"
+    ],
+    "cons": [
+      "Closed-source SaaS; no self-hosting",
+      "Credit-based billing per module run can be hard to predict",
+      "Complex scenarios become hard to read and version on a canvas",
+      "No native Git-based versioning or code review"
+    ],
+    "alternatives": [
+      "Zapier",
+      "Microsoft Power Automate",
+      "n8n",
+      "Workato",
+      "Activepieces"
+    ],
+    "installation": "# Make is fully hosted: sign up at https://www.make.com, no installation needed.\n# Choose a data region (for example EU or US) when creating your organization.",
+    "quickStart": "# 1. Create a scenario and add a \"Webhooks > Custom webhook\" trigger.\n# 2. Add modules, e.g. Router -> Google Sheets \"Add a row\" and Slack \"Create a message\".\n# 3. Turn the scenario on, then send data to the webhook URL Make generated:\ncurl -X POST https://hook.eu1.make.com/<webhook-id> \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"order_id\": 1042, \"total\": 99.5, \"country\": \"FR\"}'\n\n# 4. Open the scenario history to inspect the data passed through each module.\n"
+  },
+  "microsoft-power-automate": {
+    "name": "Microsoft Power Automate",
+    "slug": "microsoft-power-automate",
+    "description": "Microsoft Power Automate is a low-code workflow automation and RPA service in the Microsoft Power Platform.",
+    "longDescription": "Power Automate, previously Microsoft Flow, is Microsoft's automation service within the Power Platform. Cloud flows are automated (started by an event such as a new email or a SharePoint item), instant (started from a button, Teams or Power Apps) or scheduled, and they connect to Microsoft 365, Dynamics 365, Azure and hundreds of third-party services through more than 1,000 connectors, with custom connectors for any REST API. Desktop flows add robotic process automation (RPA) to drive Windows and web applications that have no API, in attended or unattended mode. Copilot can create and edit flows from natural-language descriptions, and process mining helps find what to automate. Solutions, environments, Dataverse and data loss prevention (DLP) policies provide application lifecycle management and governance for enterprise use. Licensing is per user or per flow, and many Microsoft 365 plans include standard connectors.",
+    "image": "/power-automate.svg?height=120&width=120",
+    "logo": "/power-automate.svg?height=80&width=80",
+    "tags": [
+      "Low-Code",
+      "Automation",
+      "RPA",
+      "Integration",
+      "Microsoft",
+      "Cloud"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary (commercial SaaS)",
+    "language": "-",
+    "firstRelease": "2016 (as Microsoft Flow; renamed 2019)",
+    "latestRelease": "-",
+    "website": "https://www.microsoft.com/power-platform/products/power-automate",
+    "github": "-",
+    "documentation": "https://learn.microsoft.com/power-automate/",
+    "category": "low-code",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Microsoft",
+    "usedBy": [],
+    "features": [
+      "Automated, instant and scheduled cloud flows",
+      "1,000+ connectors plus custom connectors for any REST API",
+      "Desktop flows for attended and unattended RPA on Windows",
+      "Approvals, conditions, loops, parallel branches and scopes for error handling",
+      "Copilot to create and edit flows from natural language",
+      "Process mining and task mining",
+      "Solutions, environments, Dataverse and DLP policies for ALM and governance"
+    ],
+    "pros": [
+      "Deep integration with Microsoft 365, Teams, SharePoint, Dynamics 365 and Azure",
+      "Combines API automation and RPA in one product",
+      "Often already included in existing Microsoft 365 licenses",
+      "Enterprise governance, security and compliance controls"
+    ],
+    "cons": [
+      "Closed-source; runs only in Microsoft cloud (desktop flows on Windows)",
+      "Premium connectors, RPA and unattended runs need extra licensing",
+      "Licensing model is complex",
+      "Expression language and debugging of large flows can be awkward"
+    ],
+    "alternatives": [
+      "Zapier",
+      "Make",
+      "Workato",
+      "UiPath",
+      "n8n"
+    ],
+    "installation": "# Cloud flows run in the browser: https://make.powerautomate.com\n\n# Power Automate for desktop (Windows), for RPA desktop flows\nwinget install Microsoft.PowerAutomateDesktop\n\n# Power Platform CLI, for exporting and deploying solutions that contain flows\ndotnet tool install --global Microsoft.PowerApps.CLI.Tool\npac auth create --environment https://<your-org>.crm.dynamics.com",
+    "quickStart": "# 1. In https://make.powerautomate.com create an \"Instant cloud flow\" with the\n#    trigger \"When an HTTP request is received\".\n# 2. Add actions, e.g. \"Post message in a chat or channel\" (Microsoft Teams)\n#    and \"Add a row into a table\" (Excel Online).\n# 3. Save the flow, copy the generated HTTP POST URL and call it:\ncurl -X POST \"<flow-http-post-url>\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"title\": \"Server CPU high\", \"severity\": \"warning\"}'\n\n# Move flows between environments as part of a solution\npac solution export --name MyFlows --path ./MyFlows.zip\npac solution import --path ./MyFlows.zip\n"
+  },
+  "circleci": {
+    "name": "CircleCI",
+    "slug": "circleci",
+    "description": "CircleCI is a commercial continuous integration and delivery platform that runs YAML-defined pipelines in the cloud or on self-hosted runners.",
+    "longDescription": "CircleCI is one of the longest-running hosted CI/CD services. Pipelines are defined in .circleci/config.yml as jobs (steps that run in an executor) and workflows (how jobs are ordered, fanned out, filtered and approved). Executors include Docker images, Linux, macOS, Windows, Arm and GPU virtual machines, and self-hosted runners for your own infrastructure. Orbs package reusable jobs, commands and executors that can be shared publicly or privately. Performance features include parallelism with test splitting by timing data, dependency caching, workspaces for passing files between jobs, and Docker layer caching. CircleCI integrates with GitHub, GitLab and Bitbucket, offers SSH access into failed jobs for debugging, and provides release and deployment tracking. A self-managed edition, CircleCI server, runs on Kubernetes. Pricing is credit-based, with a Free plan and paid Performance and Scale plans.",
+    "image": "/circleci.svg?height=120&width=120",
+    "logo": "/circleci.svg?height=80&width=80",
+    "tags": [
+      "CI/CD",
+      "YAML",
+      "DevOps",
+      "Docker",
+      "Cloud"
+    ],
+    "stars": "-",
+    "forks": "-",
+    "watchers": "-",
+    "contributors": "-",
+    "license": "Proprietary (commercial SaaS)",
+    "language": "-",
+    "firstRelease": "2011",
+    "latestRelease": "-",
+    "website": "https://circleci.com",
+    "github": "-",
+    "documentation": "https://circleci.com/docs/",
+    "category": "ci-cd",
+    "trending": false,
+    "featured": false,
+    "maintainer": "Circle Internet Services, Inc.",
+    "usedBy": [],
+    "features": [
+      "YAML pipelines (.circleci/config.yml) with jobs and workflows",
+      "Docker, Linux, macOS, Windows, Arm and GPU executors, plus self-hosted runners",
+      "Orbs: reusable, versioned packages of jobs, commands and executors",
+      "Parallelism with automatic test splitting by timing data",
+      "Dependency caching, workspaces and Docker layer caching",
+      "Approval jobs, branch and tag filters, scheduled pipelines",
+      "SSH into failed jobs, Insights dashboards, and a local CLI to validate config"
+    ],
+    "pros": [
+      "Fast builds with strong parallelism and caching",
+      "Wide range of executors, including macOS and GPU",
+      "Works with GitHub, GitLab and Bitbucket",
+      "Large public orb ecosystem"
+    ],
+    "cons": [
+      "Closed-source; self-hosting requires the paid CircleCI server edition",
+      "Credit-based pricing can be hard to forecast",
+      "Less tightly integrated with the repository than GitHub Actions or GitLab CI",
+      "Complex configs with many orbs and parameters can be hard to debug"
+    ],
+    "alternatives": [
+      "GitHub Actions",
+      "GitLabCI",
+      "Jenkins",
+      "Tekton",
+      "Woodpecker CI"
+    ],
+    "installation": "# CircleCI is hosted: sign up at https://circleci.com and connect your\n# GitHub, GitLab or Bitbucket repository.\n\n# Optional: local CLI to validate config and run jobs locally\nbrew install circleci\ncircleci setup\ncircleci config validate",
+    "quickStart": "# .circleci/config.yml\nversion: 2.1\n\njobs:\n  test:\n    docker:\n      - image: cimg/node:22.11\n    parallelism: 4\n    steps:\n      - checkout\n      - restore_cache:\n          keys:\n            - deps-{{ checksum \"package-lock.json\" }}\n      - run: npm ci\n      - save_cache:\n          key: deps-{{ checksum \"package-lock.json\" }}\n          paths:\n            - ~/.npm\n      - run: npx jest $(circleci tests glob \"test/**/*.test.js\" | circleci tests split --split-by=timings)\n\n  build:\n    docker:\n      - image: cimg/node:22.11\n    steps:\n      - checkout\n      - run: npm ci && npm run build\n\nworkflows:\n  test-and-build:\n    jobs:\n      - test\n      - build:\n          requires:\n            - test\n"
   }
 }

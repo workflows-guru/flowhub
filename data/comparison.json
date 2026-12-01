@@ -39,7 +39,11 @@
         "inngest": "partial",
         "restate": "no",
         "hatchet": "yes",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "no",
+        "make": "partial",
+        "microsoft-power-automate": "partial",
+        "circleci": "yes"
       }
     },
     {
@@ -81,7 +85,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "no",
+        "circleci": "yes"
       }
     },
     {
@@ -123,7 +131,11 @@
         "inngest": "no",
         "restate": "no",
         "hatchet": "partial",
-        "triggerdev": "no"
+        "triggerdev": "no",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -165,7 +177,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -207,7 +223,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -249,7 +269,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "partial"
       }
     },
     {
@@ -291,7 +315,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "partial",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "no"
       }
     },
     {
@@ -333,7 +361,11 @@
         "inngest": "yes",
         "restate": "partial",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -375,7 +407,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -417,7 +453,11 @@
         "inngest": "yes",
         "restate": "no",
         "hatchet": "partial",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "partial",
+        "make": "partial",
+        "microsoft-power-automate": "partial",
+        "circleci": "partial"
       }
     },
     {
@@ -459,7 +499,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "partial",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "no",
+        "circleci": "no"
       }
     },
     {
@@ -501,7 +545,11 @@
         "inngest": "partial",
         "restate": "partial",
         "hatchet": "no",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "no",
+        "circleci": "no"
       }
     },
     {
@@ -543,7 +591,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "no",
+        "microsoft-power-automate": "yes",
+        "circleci": "no"
       }
     },
     {
@@ -585,7 +637,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "partial",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -627,7 +683,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "partial",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -669,7 +729,11 @@
         "inngest": "partial",
         "restate": "yes",
         "hatchet": "partial",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -711,7 +775,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -753,7 +821,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "partial",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -795,7 +867,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -837,7 +913,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -879,7 +959,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -921,7 +1005,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "yes",
+        "make": "yes",
+        "microsoft-power-automate": "yes",
+        "circleci": "yes"
       }
     },
     {
@@ -963,7 +1051,11 @@
         "inngest": "partial",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "yes"
+        "triggerdev": "yes",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "no",
+        "circleci": "yes"
       }
     },
     {
@@ -1005,7 +1097,11 @@
         "inngest": "yes",
         "restate": "yes",
         "hatchet": "yes",
-        "triggerdev": "no"
+        "triggerdev": "no",
+        "zapier": "partial",
+        "make": "no",
+        "microsoft-power-automate": "partial",
+        "circleci": "yes"
       }
     },
     {
@@ -1047,7 +1143,11 @@
         "inngest": "partial",
         "restate": "yes",
         "hatchet": "partial",
-        "triggerdev": "no"
+        "triggerdev": "no",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "no",
+        "circleci": "no"
       }
     },
     {
@@ -1089,7 +1189,11 @@
         "inngest": "no",
         "restate": "no",
         "hatchet": "no",
-        "triggerdev": "partial"
+        "triggerdev": "partial",
+        "zapier": "no",
+        "make": "no",
+        "microsoft-power-automate": "partial",
+        "circleci": "yes"
       }
     }
   ]

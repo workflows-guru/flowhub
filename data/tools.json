@@ -27,7 +27,7 @@
     ],
     "stars": 24147,
     "image": "/prefect.svg?height=80&width=80",
-    "trending": true,
+    "trending": false,
     "featured": false,
     "category": "data-pipelines",
     "allow_compare": true
@@ -634,5 +634,76 @@
     "featured": false,
     "category": "automation",
     "allow_compare": false
+  },
+  {
+    "id": 39,
+    "name": "Zapier",
+    "description": "Zapier is a no-code automation platform that connects thousands of apps with trigger-and-action workflows (Zaps), plus tables, forms and AI agents.",
+    "tags": [
+      "No-Code",
+      "Automation",
+      "Integration",
+      "AI Agents",
+      "Cloud"
+    ],
+    "stars": "-",
+    "image": "/zapier.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "automation",
+    "allow_compare": true
+  },
+  {
+    "id": 40,
+    "name": "Make",
+    "description": "Make (formerly Integromat) is a visual automation platform for designing multi-step scenarios with routers, iterators and error handling across thousands of apps.",
+    "tags": [
+      "Low-Code",
+      "Automation",
+      "Integration",
+      "Visual Builder",
+      "Cloud"
+    ],
+    "stars": "-",
+    "image": "/make.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "low-code",
+    "allow_compare": true
+  },
+  {
+    "id": 41,
+    "name": "Microsoft Power Automate",
+    "description": "Microsoft Power Automate is a low-code platform for cloud flows across 1,000+ connectors and desktop RPA, deeply integrated with Microsoft 365, Dynamics 365 and Azure.",
+    "tags": [
+      "Low-Code",
+      "Automation",
+      "RPA",
+      "Integration",
+      "Cloud"
+    ],
+    "stars": "-",
+    "image": "/power-automate.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "low-code",
+    "allow_compare": true
+  },
+  {
+    "id": 42,
+    "name": "CircleCI",
+    "description": "CircleCI is a cloud CI/CD platform with YAML pipelines, reusable orbs, parallel test splitting and Linux, macOS, Windows, Arm and GPU executors.",
+    "tags": [
+      "CI/CD",
+      "YAML",
+      "DevOps",
+      "Cloud"
+    ],
+    "stars": "-",
+    "image": "/circleci.svg?height=80&width=80",
+    "trending": false,
+    "featured": false,
+    "category": "ci-cd",
+    "allow_compare": true
   }
 ]
