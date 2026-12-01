@@ -8,7 +8,7 @@
       "Open Source",
       "Data Pipeline"
     ],
-    "stars": 47440,
+    "stars": 47777,
     "image": "/apache-airflow.svg?height=80&width=80",
     "logo": "/apache-airflow.svg?height=80&width=80",
     "trending": false,
@@ -25,7 +25,7 @@
       "Cloud",
       "Data Pipeline"
     ],
-    "stars": 24147,
+    "stars": 24268,
     "image": "/prefect.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -41,7 +41,7 @@
       "Data Pipeline",
       "ML"
     ],
-    "stars": 16386,
+    "stars": 16502,
     "image": "/dagster.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -57,7 +57,7 @@
       "Container",
       "Cloud Native"
     ],
-    "stars": 17086,
+    "stars": 17132,
     "image": "/argo.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -73,7 +73,7 @@
       "Go",
       "Java"
     ],
-    "stars": 24306,
+    "stars": 24812,
     "image": "/temporal.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -89,7 +89,7 @@
       "Low-Code",
       "Automation"
     ],
-    "stars": 210013,
+    "stars": 212744,
     "image": "/n8n.svg?height=80&width=80",
     "trending": false,
     "featured": true,
@@ -105,7 +105,7 @@
       "Batch Processing",
       "ETL"
     ],
-    "stars": 18784,
+    "stars": 18798,
     "image": "/luigi.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -121,7 +121,7 @@
       "ML",
       "Data Processing"
     ],
-    "stars": 7832,
+    "stars": 7805,
     "image": "/flyte.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -137,7 +137,7 @@
       "Multi-Agent",
       "Python"
     ],
-    "stars": 60739,
+    "stars": 61407,
     "image": "/crewai.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -154,7 +154,7 @@
       "Orchestration",
       "Event Driven"
     ],
-    "stars": 30192,
+    "stars": 30414,
     "image": "/kestra.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -172,7 +172,7 @@
       "Stateful",
       "LangChain"
     ],
-    "stars": 44761,
+    "stars": 45665,
     "image": "/langgraph.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -190,7 +190,7 @@
       "Automation",
       "API"
     ],
-    "stars": 11783,
+    "stars": 11803,
     "image": "/pipedream.jpg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -225,7 +225,7 @@
       "Automation",
       "Plugins"
     ],
-    "stars": 26756,
+    "stars": 26835,
     "image": "/jenkins.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -259,7 +259,7 @@
       "Go",
       "Java"
     ],
-    "stars": 9547,
+    "stars": 9581,
     "image": "/cadence.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -276,7 +276,7 @@
       "Open Source",
       "Microservices"
     ],
-    "stars": 7934,
+    "stars": 7949,
     "image": "/elsa.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -293,7 +293,7 @@
       "Low-Code",
       "Microservices"
     ],
-    "stars": 4360,
+    "stars": 4370,
     "image": "/camunda.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -310,7 +310,7 @@
       "ML",
       "Open Source"
     ],
-    "stars": 4262,
+    "stars": 4275,
     "image": "/kubeflow.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -327,7 +327,7 @@
       "Open Source",
       "Cloud"
     ],
-    "stars": 10342,
+    "stars": 10376,
     "image": "/metaflow.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -343,7 +343,7 @@
       "ML",
       "Open Source"
     ],
-    "stars": 5639,
+    "stars": 5645,
     "image": "/zenml.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -360,7 +360,7 @@
       "Open Source",
       "Low-Code"
     ],
-    "stars": 6309,
+    "stars": 6349,
     "image": "/nifi.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -377,7 +377,7 @@
       "Data Pipeline",
       "Open Source"
     ],
-    "stars": 8846,
+    "stars": 8852,
     "image": "/mage.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -394,7 +394,7 @@
       "Container",
       "Open Source"
     ],
-    "stars": 9101,
+    "stars": 9119,
     "image": "/tekton.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -410,7 +410,7 @@
       "Microservices",
       "Open Source"
     ],
-    "stars": 32458,
+    "stars": 32530,
     "image": "/conductor.jpg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -443,7 +443,7 @@
       "Open Source",
       "Low-Code"
     ],
-    "stars": 18503,
+    "stars": 18798,
     "image": "/windmill.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -460,7 +460,7 @@
       "Automation",
       "Open Source"
     ],
-    "stars": 25465,
+    "stars": 25824,
     "image": "/activepieces.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -477,7 +477,7 @@
       "Container",
       "Open Source"
     ],
-    "stars": 7941,
+    "stars": 7945,
     "image": "/concourse.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -494,7 +494,7 @@
       "Data Pipeline",
       "Open Source"
     ],
-    "stars": 14553,
+    "stars": 14577,
     "image": "/dolphinscheduler.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -511,7 +511,7 @@
       "Serverless",
       "Automation"
     ],
-    "stars": 6032,
+    "stars": 6093,
     "image": "/inngest.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -526,7 +526,7 @@
       "Microservices",
       "Open Source"
     ],
-    "stars": 4688,
+    "stars": 4765,
     "image": "/restate.jpg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -543,7 +543,7 @@
       "Open Source",
       "Automation"
     ],
-    "stars": 8262,
+    "stars": 8377,
     "image": "/hatchet.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -560,7 +560,7 @@
       "Serverless",
       "AI Agents"
     ],
-    "stars": 16741,
+    "stars": 16857,
     "image": "/trigger-dev.jpg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -577,7 +577,7 @@
       "YAML",
       "Cloud"
     ],
-    "stars": 6389,
+    "stars": 6434,
     "image": "/github-actions.png?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -594,7 +594,7 @@
       "Container",
       "Open Source"
     ],
-    "stars": 8153,
+    "stars": 8308,
     "image": "/woodpecker.svg?height=80&width=80",
     "trending": false,
     "featured": false,
@@ -611,7 +611,7 @@
       "Automation",
       "Self-Hosted"
     ],
-    "stars": 674,
+    "stars": 677,
     "image": "/jarvis.png?height=80&width=80",
     "trending": false,
     "featured": false,
