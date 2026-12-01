@@ -107,6 +107,3 @@ Store them in [.env.local](cci:7://file:///Users/abdesslemamri/workflow-tools/.e
 - **Images**
   Re-enable Next Image optimization with appropriate remote patterns if needed.
 
-## License
-
-This repository may include third-party logos/names for identification. Add your chosen license (e.g., MIT) if applicable.
